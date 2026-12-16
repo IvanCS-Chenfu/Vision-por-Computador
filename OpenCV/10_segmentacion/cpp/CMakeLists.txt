@@ -14,3 +14,7 @@ target_link_libraries(umbralizacion PRIVATE ${OpenCV_LIBS})
 add_executable(segmentacion_regiones 2_segmentacion_regiones.cpp)
 target_include_directories(segmentacion_regiones PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(segmentacion_regiones PRIVATE ${OpenCV_LIBS})
+
+add_executable(componentes_contornos_hough 3_componentes_contornos_hough.cpp)
+target_include_directories(componentes_contornos_hough PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(componentes_contornos_hough PRIVATE ${OpenCV_LIBS})

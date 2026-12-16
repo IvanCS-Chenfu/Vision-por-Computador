@@ -1,0 +1,20 @@
+tipo,id,x_o_x1,y_o_y1,ancho_o_delta_x,alto_o_delta_y,area_o_radio,perimetro,centroide_x,centroide_y,relacion
+componente,1,197,37,117,117,8596,,255.00,95.00,
+componente,2,35,45,111,101,11211,,90.00,95.00,
+componente,3,65,205,79,79,3199,,104.00,244.00,
+contorno,0,65,205,79,79,3043.0,310.8,104.00,244.00,padre=-1
+contorno,1,35,45,111,101,11000.0,420.0,90.00,95.00,padre=-1
+contorno,2,197,37,117,117,10392.0,384.3,255.00,95.00,padre=-1
+contorno,3,229,69,53,53,2032.0,170.5,255.00,95.00,padre=2
+linea_hough,0,55,217,141,-99,,,,,segmento; extremo final x2 y2
+linea_hough,1,105,77,101,0,,,,,segmento; extremo final x2 y2
+linea_hough,2,54,212,141,-99,,,,,segmento; extremo final x2 y2
+linea_hough,3,255,183,0,-130,,,,,segmento; extremo final x2 y2
+linea_hough,4,260,185,0,-134,,,,,segmento; extremo final x2 y2
+linea_hough,5,105,72,99,0,,,,,segmento; extremo final x2 y2
+linea_hough,6,56,217,94,-66,,,,,segmento; extremo final x2 y2
+linea_hough,7,53,214,60,-43,,,,,segmento; extremo final x2 y2
+linea_hough,8,306,72,7,47,,,,,segmento; extremo final x2 y2
+linea_hough,9,379,116,5,-44,,,,,segmento; extremo final x2 y2
+circulo_hough,0,345,88,,,42,,345,88,centro y radio
+circulo_hough,1,345,217,,,30,,345,217,centro y radio
