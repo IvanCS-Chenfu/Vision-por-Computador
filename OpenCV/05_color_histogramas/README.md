@@ -69,3 +69,23 @@ cmake -S OpenCV/05_color_histogramas/cpp -B /tmp/cv-2-4
 cmake --build /tmp/cv-2-4
 /tmp/cv-2-4/convolucion_y_plantillas
 ```
+
+## Frecuencia espacial y transformada de Fourier (subapartado 2.5)
+
+[`5_transformada_fourier.py`](python/5_transformada_fourier.py) genera patrones sinusoidales de baja/alta frecuencia y dos orientaciones, muestra los picos de la DFT centrada y verifica una reconstrucción DFT/IDFT. Después compara la supresión de interferencia periódica con un notch gaussiano simétrico frente al suavizado espacial, y observa el ringing de filtros paso bajo ideal y gaussiano. Produce cuatro figuras con prefijo `5_`.
+
+Desde la raíz del repositorio:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/05_color_histogramas/python/5_transformada_fourier.py --output-dir OpenCV/assets/05_color_histogramas
+```
+
+El equivalente C++17 está en [`cpp/5_transformada_fourier.cpp`](cpp/5_transformada_fourier.cpp); comprueba ubicación de picos, reconstrucción, atenuación de la frecuencia interferente y respuesta de los filtros. Se compila con el proyecto CMake de esta carpeta:
+
+```bash
+cmake -S OpenCV/05_color_histogramas/cpp -B /tmp/cv-2-5
+cmake --build /tmp/cv-2-5
+/tmp/cv-2-5/transformada_fourier
+```
+
+Los resultados cuantitativos dependen de la escena sintética; eliminar una frecuencia también puede borrar estructura real que coincida con ella.

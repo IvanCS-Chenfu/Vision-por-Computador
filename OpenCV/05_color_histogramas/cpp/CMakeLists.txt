@@ -10,3 +10,7 @@ target_link_libraries(opencv_05_color_histogramas PRIVATE ${OpenCV_LIBS})
 add_executable(convolucion_y_plantillas 4_convolucion_y_plantillas.cpp)
 target_include_directories(convolucion_y_plantillas PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(convolucion_y_plantillas PRIVATE ${OpenCV_LIBS})
+
+add_executable(transformada_fourier 5_transformada_fourier.cpp)
+target_include_directories(transformada_fourier PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(transformada_fourier PRIVATE ${OpenCV_LIBS})

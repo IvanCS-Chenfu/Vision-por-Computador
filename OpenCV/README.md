@@ -54,3 +54,13 @@ Guarda cuatro figuras reproducibles en `OpenCV/assets/05_color_histogramas/`. El
 ## C++
 
 Los ejemplos C++ usan la instalación de desarrollo de OpenCV del sistema y se compilan mediante CMake o `pkg-config opencv4`; el entorno virtual Python no contiene bibliotecas C++.
+
+## Ejemplo de frecuencia espacial y transformada de Fourier (subapartado 2.5)
+
+Genera patrones con frecuencias conocidas, verifica la DFT/IDFT, elimina una interferencia periódica con un notch y compara ringing de máscaras de paso bajo:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/05_color_histogramas/python/5_transformada_fourier.py --output-dir OpenCV/assets/05_color_histogramas
+```
+
+Guarda cuatro figuras reproducibles en `OpenCV/assets/05_color_histogramas/`. El equivalente C++17 y sus comandos de compilación están descritos en el [README de ejemplos de OpenCV](05_color_histogramas/README.md).
