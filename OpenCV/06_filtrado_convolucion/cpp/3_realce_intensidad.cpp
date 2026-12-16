@@ -46,7 +46,7 @@ cv::Mat makeScene() {
     return image;
 }
 
-cv::Mat luminance(const cv::Mat& image) {
+cv::Mat lightness_lstar(const cv::Mat& image) {
     cv::Mat lab;
     cv::cvtColor(image, lab, cv::COLOR_BGR2Lab);
     std::vector<cv::Mat> channels;
@@ -108,7 +108,7 @@ struct Metrics {
 };
 
 Metrics measure(const cv::Mat& image) {
-    cv::Mat l = luminance(image);
+    cv::Mat l = lightness_lstar(image);
     const double low = percentile(l, 0.02);
     const double high = percentile(l, 0.98);
     const cv::Mat roi = l(kFlatRoi);
@@ -143,7 +143,7 @@ double hueShiftDegrees(const cv::Mat& original, const cv::Mat& transformed) {
 
 int main() {
     const cv::Mat input = makeScene();
-    const cv::Mat inputL = luminance(input);
+    const cv::Mat inputL = lightness_lstar(input);
     cv::Mat globalEqualized, claheL;
     cv::equalizeHist(inputL, globalEqualized);
     cv::createCLAHE(2.0, cv::Size(8, 8))->apply(inputL, claheL);
@@ -156,7 +156,7 @@ int main() {
         {"Estiramiento lineal P2-P98", replaceLuminance(input, percentileStretch(inputL))},
         {"Gamma (0.68)", replaceLuminance(input, gammaTransform(inputL))},
         {"Igualacion global", replaceLuminance(input, globalEqualized)},
-        {"CLAHE en luminancia", replaceLuminance(input, claheL)},
+        {"CLAHE en L* (Lab)", replaceLuminance(input, claheL)},
         {"Igualacion por canal BGR", cv::Mat()},
     };
     cv::merge(channels, results["Igualacion por canal BGR"]);
@@ -171,10 +171,10 @@ int main() {
     }
 
     const double originalNoise = measure(results.at("Original")).flatStd;
-    const double claheNoise = measure(results.at("CLAHE en luminancia")).flatStd;
+    const double claheNoise = measure(results.at("CLAHE en L* (Lab)")).flatStd;
     const double bgrHueShift = hueShiftDegrees(input, results.at("Igualacion por canal BGR"));
-    const double claheHueShift = hueShiftDegrees(input, results.at("CLAHE en luminancia"));
-    std::cout << "Cambio medio de matiz ROI roja: BGR=" << bgrHueShift << " grados; CLAHE luminancia="
+    const double claheHueShift = hueShiftDegrees(input, results.at("CLAHE en L* (Lab)"));
+    std::cout << "Cambio medio de matiz ROI roja: BGR=" << bgrHueShift << " grados; CLAHE en L*="
               << claheHueShift << " grados\n";
     if (!(claheNoise > originalNoise && bgrHueShift > claheHueShift)) {
         std::cerr << "La escena no mostro los efectos secundarios esperados.\n";

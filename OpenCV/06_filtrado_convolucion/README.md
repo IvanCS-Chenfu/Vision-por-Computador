@@ -60,7 +60,7 @@ El padding reflejado modela los bordes de esta demostración. Las métricas se o
 
 ## Contraste y realce de intensidad (subapartado 3.3)
 
-[`3_realce_intensidad.py`](python/3_realce_intensidad.py) crea una escena BGR reproducible con iluminación desigual, textura, una zona roja y un parche plano ruidoso. Compara estiramiento lineal por percentiles, gamma, igualación global, CLAHE sobre L* e igualación independiente de canales BGR. Guarda tres figuras: comparativa de resultados, curvas de transferencia e histogramas normalizados por su propio máximo; informa rango P2-P98, saturación, desviación del parche y cambio medio de matiz.
+[`3_realce_intensidad.py`](python/3_realce_intensidad.py) crea una escena BGR reproducible con iluminación desigual, textura, una zona roja y un parche plano ruidoso. Compara estiramiento lineal por percentiles, gamma, igualación global, CLAHE sobre el canal L* de CIELAB e igualación independiente de canales BGR. Guarda tres figuras: comparativa de resultados, curvas de transferencia e histogramas normalizados por su propio máximo; informa rango P2-P98, saturación, desviación del parche y cambio medio de matiz.
 
 Desde la raíz del repositorio:
 

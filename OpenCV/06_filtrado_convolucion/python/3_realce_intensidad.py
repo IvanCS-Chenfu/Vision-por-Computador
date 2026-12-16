@@ -48,11 +48,11 @@ def make_scene(height: int = 240, width: int = 320) -> np.ndarray:
     return np.clip(scene, 0, 255).astype(np.uint8)
 
 
-def luminance(image: np.ndarray) -> np.ndarray:
+def lightness_lstar(image: np.ndarray) -> np.ndarray:
     return cv2.cvtColor(image, cv2.COLOR_BGR2LAB)[:, :, 0]
 
 
-def replace_luminance(image: np.ndarray, new_l: np.ndarray) -> np.ndarray:
+def replace_lstar(image: np.ndarray, new_l: np.ndarray) -> np.ndarray:
     lab = cv2.cvtColor(image, cv2.COLOR_BGR2LAB)
     lab[:, :, 0] = new_l
     return cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
@@ -67,7 +67,7 @@ def percentile_stretch(channel: np.ndarray) -> np.ndarray:
 
 
 def make_results(image: np.ndarray) -> dict[str, np.ndarray]:
-    l_channel = luminance(image)
+    l_channel = lightness_lstar(image)
     gamma_l = np.clip(np.rint(255.0 * (l_channel / 255.0) ** 0.68), 0, 255).astype(np.uint8)
     equalized_l = cv2.equalizeHist(l_channel)
     clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
@@ -76,16 +76,16 @@ def make_results(image: np.ndarray) -> dict[str, np.ndarray]:
     channels_equalized = cv2.merge([cv2.equalizeHist(c) for c in cv2.split(image)])
     return {
         "Original": image,
-        "Estiramiento lineal P2–P98": replace_luminance(image, percentile_stretch(l_channel)),
-        "Gamma (0,68)": replace_luminance(image, gamma_l),
-        "Igualación global": replace_luminance(image, equalized_l),
-        "CLAHE en luminancia": replace_luminance(image, clahe_l),
+        "Estiramiento lineal P2–P98": replace_lstar(image, percentile_stretch(l_channel)),
+        "Gamma (0,68)": replace_lstar(image, gamma_l),
+        "Igualación global": replace_lstar(image, equalized_l),
+        "CLAHE en L* (Lab)": replace_lstar(image, clahe_l),
         "Igualación por canal BGR": channels_equalized,
     }
 
 
 def metrics(image: np.ndarray) -> tuple[float, float, float]:
-    l_channel = luminance(image)
+    l_channel = lightness_lstar(image)
     p2, p98 = np.percentile(l_channel, (2, 98))
     saturation = 100.0 * np.mean((l_channel <= 2) | (l_channel >= 253))
     noise_std = float(np.std(l_channel[FLAT_ROI]))
@@ -160,7 +160,7 @@ def plot_histograms(results: dict[str, np.ndarray], path: Path) -> None:
     selected = list(results.items())[:5]
     hists = []
     for _, image in selected:
-        hist = cv2.calcHist([luminance(image)], [0], None, [256], [0, 256]).ravel()
+        hist = cv2.calcHist([lightness_lstar(image)], [0], None, [256], [0, 256]).ravel()
         smooth = cv2.GaussianBlur(hist.reshape(-1, 1), (1, 9), 2.0).ravel()
         hists.append(smooth / max(float(smooth.max()), 1.0))
     cv2.rectangle(canvas, (left, top), (left + plot_w, top + plot_h), (40, 45, 50), 1)
@@ -186,7 +186,7 @@ def print_metrics(results: dict[str, np.ndarray]) -> None:
         value_range, noise_std, saturation = metrics(image)
         print(f"{name:<31} {value_range:>8.1f}         {noise_std:>8.2f}        {saturation:>8.2f}")
     print(f"Cambio medio de matiz (ROI roja): por canal BGR = {hue_shift_degrees(results['Original'], results['Igualación por canal BGR']):.1f}°")
-    print(f"Cambio medio de matiz (ROI roja): CLAHE luminancia = {hue_shift_degrees(results['Original'], results['CLAHE en luminancia']):.1f}°")
+    print(f"Cambio medio de matiz (ROI roja): CLAHE en L* = {hue_shift_degrees(results['Original'], results['CLAHE en L* (Lab)']):.1f}°")
 
 
 def main() -> None:
@@ -202,7 +202,7 @@ def main() -> None:
     panels = [panel(name, image) for name, image in results.items()]
     save_grid(panels, 3, output_dir / "3_Comparativa_Realce.png")
 
-    input_l = luminance(scene)
+    input_l = lightness_lstar(scene)
     low, high = np.percentile(input_l, (2, 98))
     linear_curve = np.clip((np.arange(256, dtype=np.float32) - low) * (255.0 / (high - low)), 0, 255)
     gamma_curve = 255.0 * (np.arange(256, dtype=np.float32) / 255.0) ** 0.68
@@ -216,10 +216,10 @@ def main() -> None:
     plot_histograms(results, output_dir / "3_Histogramas_Comparados.png")
     print_metrics(results)
     flat_original = metrics(results["Original"])[1]
-    flat_clahe = metrics(results["CLAHE en luminancia"])[1]
+    flat_clahe = metrics(results["CLAHE en L* (Lab)"])[1]
     assert flat_clahe > flat_original, "La escena no mostró amplificación del ruido en el parche plano"
     assert hue_shift_degrees(results["Original"], results["Igualación por canal BGR"]) > hue_shift_degrees(
-        results["Original"], results["CLAHE en luminancia"]
+        results["Original"], results["CLAHE en L* (Lab)"]
     ), "La escena no mostró el cambio de matiz esperado al igualar cada canal"
     print(f"Figuras guardadas en: {output_dir}")
 
