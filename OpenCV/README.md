@@ -11,6 +11,16 @@ python3 -m venv .venv
 
 Los paquetes Python y NumPy están fijados en `requirements.txt`. El `.gitignore` de la raíz del repositorio excluye `.venv/` y `__pycache__/`.
 
+## Ejemplo de color (subapartado 2.1)
+
+Desde la raíz del repositorio, ejecuta el generador y comparador de espacios de color:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/05_color_histogramas/python/1_comparar_espacios_color.py
+```
+
+Guarda las dos escenas sintéticas y las figuras comparativas en `OpenCV/assets/05_color_histogramas/`.
+
 ## C++
 
 Los ejemplos C++ usan la instalación de desarrollo de OpenCV del sistema y se compilan mediante CMake o `pkg-config opencv4`; el entorno virtual Python no contiene bibliotecas C++.

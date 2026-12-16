@@ -16,4 +16,14 @@ cmake --build build/05_color_histogramas
 ./build/05_color_histogramas/opencv_05_color_histogramas
 ```
 
-> Ajusta los nombres/rutas de entrada descritos en el código. Las imágenes y vídeos seleccionados para la wiki se guardarán en `../assets/05_color_histogramas/` cuando se prepare la fase visual.
+## Comparar espacios y umbrales de color (subapartado 2.1)
+
+[`1_comparar_espacios_color.py`](python/1_comparar_espacios_color.py) genera una escena sintética reproducible con una pieza roja, un parche gris poco saturado, distractores azul/verde, sombra y reflejo. Crea también una variante con iluminación desigual y dominante cálido. Compara máscaras BGR, HSV (H sola y H con mínimo de S) y Lab, y guarda las entradas y las figuras en `../assets/05_color_histogramas/`.
+
+Desde la raíz del repositorio:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/05_color_histogramas/python/1_comparar_espacios_color.py
+```
+
+Los umbrales son didácticos y se ajustaron a esta escena sintética; no son universales.

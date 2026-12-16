@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Canales y espacios de color habituales en OpenCV</title>
+  <desc id="desc">Una imagen BGR se puede reordenar como RGB o convertir a gris, HSV y CIELAB. El matiz HSV es circular, la saturación ayuda a descartar grises y Lab separa luminosidad de dos ejes cromáticos. Ninguna conversión elimina sombras ni reflejos de la captura.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#37566f"/>
+    </marker>
+    <linearGradient id="hue" x1="0" x2="1">
+      <stop offset="0%" stop-color="#ff2020"/><stop offset="17%" stop-color="#ffff00"/>
+      <stop offset="34%" stop-color="#20dd20"/><stop offset="50%" stop-color="#00dddd"/>
+      <stop offset="67%" stop-color="#3030ff"/><stop offset="84%" stop-color="#df20df"/>
+      <stop offset="100%" stop-color="#ff2020"/>
+    </linearGradient>
+    <linearGradient id="gray" x1="0" x2="1">
+      <stop offset="0%" stop-color="#555"/><stop offset="100%" stop-color="#eee"/>
+    </linearGradient>
+    <style>
+      .bg { fill: #f7f9fc; }
+      .card { fill: #fff; stroke: #34536d; stroke-width: 2.5; rx: 17; }
+      .bgr { fill: #e7f2ff; stroke: #1769aa; }
+      .hsv { fill: #fff3df; stroke: #a96400; }
+      .lab { fill: #e8f5ee; stroke: #28774a; }
+      .title { font: 700 28px sans-serif; fill: #12263a; }
+      .head { font: 700 21px sans-serif; fill: #12263a; }
+      .body { font: 17px sans-serif; fill: #293b4d; }
+      .small { font: 15px sans-serif; fill: #3c5268; }
+      .arrow { fill: none; stroke: #37566f; stroke-width: 3; marker-end: url(#arrow); }
+      .warn { fill: #fff4d8; stroke: #ad7413; stroke-width: 2; rx: 13; }
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="700" rx="20"/>
+  <text class="title" x="600" y="48" text-anchor="middle">Cambiar de espacio reorganiza los valores de color</text>
+
+  <rect class="card bgr" x="38" y="118" width="235" height="300"/>
+  <text class="head" x="155" y="158" text-anchor="middle">Entrada OpenCV</text>
+  <text class="head" x="155" y="190" text-anchor="middle">BGR</text>
+  <rect x="72" y="218" width="166" height="94" rx="8" fill="#eceff3" stroke="#9aa7b4"/>
+  <circle cx="119" cy="265" r="31" fill="#e42a2a"/>
+  <rect x="159" y="237" width="61" height="55" rx="5" fill="#3789d5"/>
+  <text class="body" x="155" y="350" text-anchor="middle">B · G · R</text>
+  <text class="small" x="155" y="380" text-anchor="middle">uint8: cada canal 0–255</text>
+
+  <path class="arrow" d="M273 268 H315"/>
+  <path class="arrow" d="M315 268 V160 H348"/>
+  <path class="arrow" d="M315 268 H733"/>
+  <path class="arrow" d="M315 268 V463 H348"/>
+
+  <rect class="card" x="350" y="93" width="355" height="185"/>
+  <text class="head" x="527" y="130" text-anchor="middle">Gris</text>
+  <rect x="390" y="153" width="275" height="25" rx="5" fill="url(#gray)"/>
+  <text class="small" x="527" y="208" text-anchor="middle">Un valor de intensidad por píxel.</text>
+  <text class="small" x="527" y="239" text-anchor="middle">OpenCV: COLOR_BGR2GRAY</text>
+
+  <rect class="card hsv" x="735" y="93" width="425" height="185"/>
+  <text class="head" x="947" y="130" text-anchor="middle">HSV</text>
+  <rect x="775" y="153" width="345" height="25" rx="5" fill="url(#hue)"/>
+  <text class="body" x="790" y="217">H · matiz (circular; rojo junto a 0 y 179)</text>
+  <text class="body" x="790" y="245">S · saturación</text>
+  <text class="body" x="965" y="245">V · valor</text>
+
+  <rect class="card lab" x="350" y="365" width="810" height="185"/>
+  <text class="head" x="755" y="404" text-anchor="middle">CIELAB (Lab)</text>
+  <rect x="392" y="430" width="206" height="28" rx="5" fill="url(#gray)"/>
+  <text class="body" x="620" y="451">L* · luminosidad</text>
+  <text class="body" x="392" y="495">a* · verde ↔ rojo</text>
+  <text class="body" x="664" y="495">b* · azul ↔ amarillo</text>
+  <text class="small" x="755" y="526" text-anchor="middle">OpenCV uint8 codifica a* y b* con desplazamiento; consulta los rangos de la conversión.</text>
+
+  <rect class="warn" x="98" y="590" width="1004" height="74"/>
+  <text class="head" x="600" y="621" text-anchor="middle">La conversión no corrige la captura</text>
+  <text class="body" x="600" y="649" text-anchor="middle">Sombras, reflejos, exposición y balance de blancos siguen condicionando los canales y cualquier umbral.</text>
+</svg>
