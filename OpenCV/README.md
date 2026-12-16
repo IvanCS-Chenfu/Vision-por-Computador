@@ -41,6 +41,16 @@ OpenCV/.venv/bin/python OpenCV/05_color_histogramas/python/3_histogramas_roi_lut
 
 Guarda la escena y tres figuras en `OpenCV/assets/05_color_histogramas/`.
 
+## Ejemplo de convolución, correlación y plantillas (subapartado 2.4)
+
+Compara la respuesta de correlación y convolución, varios tratamientos de borde y la búsqueda de una plantilla ante cambios de posición, brillo, giro y escala:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/05_color_histogramas/python/4_convolucion_y_plantillas.py
+```
+
+Guarda cuatro figuras reproducibles en `OpenCV/assets/05_color_histogramas/`. El ejemplo C++17 se compila con el CMake indicado en `OpenCV/05_color_histogramas/README.md`.
+
 ## C++
 
 Los ejemplos C++ usan la instalación de desarrollo de OpenCV del sistema y se compilan mediante CMake o `pkg-config opencv4`; el entorno virtual Python no contiene bibliotecas C++.

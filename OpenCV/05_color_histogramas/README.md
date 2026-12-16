@@ -51,3 +51,21 @@ OpenCV/.venv/bin/python OpenCV/05_color_histogramas/python/3_histogramas_roi_lut
 ```
 
 El script no usa imágenes externas y guarda cuatro figuras con prefijo `3_` en `OpenCV/assets/05_color_histogramas/`.
+
+## Convolución, correlación y plantillas (subapartado 2.4)
+
+[`4_convolucion_y_plantillas.py`](python/4_convolucion_y_plantillas.py) ilustra la inversión del kernel, respuestas de kernels de suma 1 y 0, bordes y mapas de `TM_CCOEFF_NORMED` ante cambios controlados de posición, brillo, giro y escala. Genera cuatro figuras con prefijo `4_` y comprueba las respuestas numéricas.
+
+Desde la raíz del repositorio:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/05_color_histogramas/python/4_convolucion_y_plantillas.py
+```
+
+El equivalente C++17 está en [`cpp/4_convolucion_y_plantillas.cpp`](cpp/4_convolucion_y_plantillas.cpp). Se compila con el proyecto CMake de esta carpeta y comprueba el filtro manual, la separabilidad gaussiana y la localización ante cambios de posición y apariencia:
+
+```bash
+cmake -S OpenCV/05_color_histogramas/cpp -B /tmp/cv-2-4
+cmake --build /tmp/cv-2-4
+/tmp/cv-2-4/convolucion_y_plantillas
+```

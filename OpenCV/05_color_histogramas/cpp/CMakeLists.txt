@@ -6,3 +6,7 @@ find_package(OpenCV REQUIRED)
 add_executable(opencv_05_color_histogramas main.cpp)
 target_include_directories(opencv_05_color_histogramas PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(opencv_05_color_histogramas PRIVATE ${OpenCV_LIBS})
+
+add_executable(convolucion_y_plantillas 4_convolucion_y_plantillas.cpp)
+target_include_directories(convolucion_y_plantillas PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(convolucion_y_plantillas PRIVATE ${OpenCV_LIBS})
