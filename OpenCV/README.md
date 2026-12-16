@@ -31,6 +31,16 @@ OpenCV/.venv/bin/python OpenCV/05_color_histogramas/python/2_vecindades_mascaras
 
 Guarda cuatro figuras reproducibles en `OpenCV/assets/05_color_histogramas/`.
 
+## Ejemplo de histogramas y LUT (subapartado 2.3)
+
+Compara histogramas normalizados global/ROI, dos imágenes distintas con igual histograma exacto y el efecto de una LUT lineal por tramos:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/05_color_histogramas/python/3_histogramas_roi_lut.py
+```
+
+Guarda la escena y tres figuras en `OpenCV/assets/05_color_histogramas/`.
+
 ## C++
 
 Los ejemplos C++ usan la instalación de desarrollo de OpenCV del sistema y se compilan mediante CMake o `pkg-config opencv4`; el entorno virtual Python no contiene bibliotecas C++.

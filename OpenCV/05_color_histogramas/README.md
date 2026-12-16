@@ -39,3 +39,15 @@ OpenCV/.venv/bin/python OpenCV/05_color_histogramas/python/2_vecindades_mascaras
 ```
 
 El script no necesita imágenes de entrada y guarda cuatro figuras con prefijo `2_` en `OpenCV/assets/05_color_histogramas/`.
+
+## Histogramas, ROI y LUT (subapartado 2.3)
+
+[`3_histogramas_roi_lut.py`](python/3_histogramas_roi_lut.py) crea una escena sintética y calcula distribuciones normalizadas global y de ROI. Construye franjas y mosaico con los mismos conteos por intensidad, aplica una LUT lineal por tramos y muestra el recorte de niveles resultante.
+
+Desde la raíz del repositorio:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/05_color_histogramas/python/3_histogramas_roi_lut.py
+```
+
+El script no usa imágenes externas y guarda cuatro figuras con prefijo `3_` en `OpenCV/assets/05_color_histogramas/`.
