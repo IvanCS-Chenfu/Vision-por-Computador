@@ -18,3 +18,7 @@ target_link_libraries(filtrado_frecuencial PRIVATE ${OpenCV_LIBS})
 add_executable(realce_intensidad 3_realce_intensidad.cpp)
 target_include_directories(realce_intensidad PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(realce_intensidad PRIVATE ${OpenCV_LIBS})
+
+add_executable(gradientes_bordes 4_gradientes_bordes.cpp)
+target_include_directories(gradientes_bordes PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(gradientes_bordes PRIVATE ${OpenCV_LIBS})

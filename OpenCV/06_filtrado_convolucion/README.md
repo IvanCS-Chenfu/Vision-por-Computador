@@ -77,3 +77,24 @@ cmake --build /tmp/cv-3-3
 ```
 
 Los generadores aleatorios de Python y C++ son distintos; se esperan tendencias similares, no valores idénticos. Las métricas describen esta escena sintética y no son criterios universales de calidad.
+
+## Subapartado 3.4 — Derivadas, gradientes y detección de bordes
+
+`4_gradientes_bordes.py` genera una escena con formas de distintas orientaciones y contrastes, detalle fino y un parche uniforme con ruido. Visualiza Sobel `Ix/Iy` con signo, magnitud y dirección del gradiente, Laplaciana antes y después de suavizar, y contornos de referencia. Compara 9 salidas de Canny al variar el suavizado gaussiano y los umbrales. Informa precisión, recall y F1 frente a la máscara sintética con tolerancia de 2 px y el porcentaje de píxeles detectados en el parche uniforme.
+
+Desde la raíz de este apartado:
+
+```bash
+../../.venv/bin/python 4_gradientes_bordes.py
+```
+
+La versión C++17 calcula los rangos con signo de las derivadas, ejecuta las mismas nueve combinaciones e informa las métricas. Puede recibir una desviación de ruido distinta como argumento:
+
+```bash
+cmake -S cpp -B /tmp/cv-3-4
+cmake --build /tmp/cv-3-4
+/tmp/cv-3-4/gradientes_bordes
+/tmp/cv-3-4/gradientes_bordes 10
+```
+
+Las figuras se producen con Python. Las dos versiones usan ruido determinista, pero generadores distintos; sus métricas no tienen que coincidir. Las medidas son diagnósticos de esta escena rasterizada, no una recomendación universal para datos reales.
