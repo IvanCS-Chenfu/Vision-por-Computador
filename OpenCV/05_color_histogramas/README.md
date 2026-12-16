@@ -27,3 +27,15 @@ OpenCV/.venv/bin/python OpenCV/05_color_histogramas/python/1_comparar_espacios_c
 ```
 
 Los umbrales son didácticos y se ajustaron a esta escena sintética; no son universales.
+
+## Vecindades, máscaras y ROI (subapartado 2.2)
+
+[`2_vecindades_mascaras_roi.py`](python/2_vecindades_mascaras_roi.py) construye una máscara con bloques que se tocan en diagonal y compara sus componentes con conectividad 4/8. Combina formas con AND/OR/NOT, muestra una ROI como recorte y como máscara sobre el marco original, y compara vecindades de borde con constante, replicación y reflexión `BORDER_REFLECT_101`.
+
+Desde la raíz del repositorio:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/05_color_histogramas/python/2_vecindades_mascaras_roi.py
+```
+
+El script no necesita imágenes de entrada y guarda cuatro figuras con prefijo `2_` en `OpenCV/assets/05_color_histogramas/`.

@@ -21,6 +21,16 @@ OpenCV/.venv/bin/python OpenCV/05_color_histogramas/python/1_comparar_espacios_c
 
 Guarda las dos escenas sintéticas y las figuras comparativas en `OpenCV/assets/05_color_histogramas/`.
 
+## Ejemplo de vecindades y ROI (subapartado 2.2)
+
+Compara componentes diagonales bajo conectividad 4/8, operaciones entre máscaras, coordenadas antes y después de recortar una ROI, y tres formas de completar una vecindad en el borde:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/05_color_histogramas/python/2_vecindades_mascaras_roi.py
+```
+
+Guarda cuatro figuras reproducibles en `OpenCV/assets/05_color_histogramas/`.
+
 ## C++
 
 Los ejemplos C++ usan la instalación de desarrollo de OpenCV del sistema y se compilan mediante CMake o `pkg-config opencv4`; el entorno virtual Python no contiene bibliotecas C++.
