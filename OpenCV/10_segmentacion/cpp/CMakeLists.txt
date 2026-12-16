@@ -18,3 +18,7 @@ target_link_libraries(segmentacion_regiones PRIVATE ${OpenCV_LIBS})
 add_executable(componentes_contornos_hough 3_componentes_contornos_hough.cpp)
 target_include_directories(componentes_contornos_hough PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(componentes_contornos_hough PRIVATE ${OpenCV_LIBS})
+
+add_executable(morfologia_matematica 4_morfologia_matematica.cpp)
+target_include_directories(morfologia_matematica PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(morfologia_matematica PRIVATE ${OpenCV_LIBS})

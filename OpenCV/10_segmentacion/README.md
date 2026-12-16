@@ -58,3 +58,23 @@ cmake --build /tmp/cv-4-3 --target componentes_contornos_hough
 ```
 
 En la escena de ejemplo hay tres componentes con conectividad 8, cuatro contornos (incluida la frontera interior del anillo), diez segmentos y dos círculos. Las áreas de píxel y de contorno no son idénticas y las propuestas Hough dependen de la versión y los parámetros; los resultados no miden rendimiento general.
+
+## Subapartado 4.4 — Morfología matemática
+
+`python/4_morfologia_matematica.py` y `cpp/4_morfologia_matematica.cpp` crean una máscara determinista con un hueco, trazos finos, objetos cercanos y puntos aislados. Comparan erosión, dilatación, apertura y cierre con elementos rectangulares, en cruz y elípticos de 3, 7 y 15 píxeles, además del gradiente morfológico. Para cada resultado registran área de píxeles, perímetro externo y componentes con conectividad 8.
+
+Python genera una comparativa, una figura de hit-or-miss/esqueleto/envolvente convexa, una animación GIF que recorre los píxeles de salida al erosionar y dilatar con un elemento 3×3, y un CSV:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/10_segmentacion/python/4_morfologia_matematica.py --output-dir OpenCV/assets/10_segmentacion
+```
+
+C++17 calcula y escribe las mismas métricas en CSV:
+
+```bash
+cmake -S OpenCV/10_segmentacion/cpp -B /tmp/cv-4-4
+cmake --build /tmp/cv-4-4 --target morfologia_matematica
+/tmp/cv-4-4/morfologia_matematica OpenCV/assets/10_segmentacion
+```
+
+Las comparativas usan una escena distinta de la animación para que se vean cambios de escala y topología. Las medidas son propias del patrón sintético, no umbrales universales para limpiar imágenes.
