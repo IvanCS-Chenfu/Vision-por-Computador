@@ -14,3 +14,7 @@ target_link_libraries(ruido_filtrado_espacial PRIVATE ${OpenCV_LIBS})
 add_executable(filtrado_frecuencial 2_filtrado_frecuencial.cpp)
 target_include_directories(filtrado_frecuencial PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(filtrado_frecuencial PRIVATE ${OpenCV_LIBS})
+
+add_executable(realce_intensidad 3_realce_intensidad.cpp)
+target_include_directories(realce_intensidad PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(realce_intensidad PRIVATE ${OpenCV_LIBS})

@@ -57,3 +57,23 @@ cmake --build /tmp/cv-3-2
 ```
 
 El padding reflejado modela los bordes de esta demostración. Las métricas se obtienen con una escena sintética y parámetros fijos.
+
+## Contraste y realce de intensidad (subapartado 3.3)
+
+[`3_realce_intensidad.py`](python/3_realce_intensidad.py) crea una escena BGR reproducible con iluminación desigual, textura, una zona roja y un parche plano ruidoso. Compara estiramiento lineal por percentiles, gamma, igualación global, CLAHE sobre L* e igualación independiente de canales BGR. Guarda tres figuras: comparativa de resultados, curvas de transferencia e histogramas normalizados por su propio máximo; informa rango P2-P98, saturación, desviación del parche y cambio medio de matiz.
+
+Desde la raíz del repositorio:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/06_filtrado_convolucion/python/3_realce_intensidad.py --output-dir OpenCV/assets/06_filtrado_convolucion
+```
+
+El [ejemplo C++17](cpp/3_realce_intensidad.cpp) compara las mismas transformaciones y registra métricas equivalentes por consola.
+
+```bash
+cmake -S OpenCV/06_filtrado_convolucion/cpp -B /tmp/cv-3-3
+cmake --build /tmp/cv-3-3
+/tmp/cv-3-3/realce_intensidad
+```
+
+Los generadores aleatorios de Python y C++ son distintos; se esperan tendencias similares, no valores idénticos. Las métricas describen esta escena sintética y no son criterios universales de calidad.
