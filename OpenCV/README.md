@@ -74,3 +74,13 @@ OpenCV/.venv/bin/python OpenCV/06_filtrado_convolucion/python/1_ruido_filtrado_e
 ```
 
 Guarda tres figuras en `OpenCV/assets/06_filtrado_convolucion/`. El ejemplo C++17 y sus comandos están en el [README de filtrado y convolución](06_filtrado_convolucion/README.md).
+
+## Ejemplo de filtrado en el dominio frecuencial (subapartado 3.2)
+
+Visualiza cuatro máscaras y compara respuesta ideal/gaussiana, filtrado espacial equivalente y efecto del padding reflejado:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/06_filtrado_convolucion/python/2_filtrado_frecuencial.py --output-dir OpenCV/assets/06_filtrado_convolucion
+```
+
+Guarda cuatro figuras reproducibles en `OpenCV/assets/06_filtrado_convolucion/`. El ejemplo C++17 y sus comprobaciones se describen en el [README de filtrado y convolución](06_filtrado_convolucion/README.md).

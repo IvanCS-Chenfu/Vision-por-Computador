@@ -37,3 +37,23 @@ cmake --build /tmp/cv-3-1
 ```
 
 El RMSE se calcula frente a la escena limpia sintética. Los parámetros no son universales, y el promedio de capturas requiere escena estática, alineación y ruido independiente.
+
+## Filtrado en el dominio frecuencial (subapartado 3.2)
+
+[`2_filtrado_frecuencial.py`](python/2_filtrado_frecuencial.py) visualiza máscaras paso bajo ideal y gaussiana, paso alto y rechazo de banda. Compara los resultados de máscaras frecuenciales con un gaussiano espacial, dibuja el perfil de una arista y contrasta una DFT circular con padding reflejado y filtrado espacial reflejado. Genera cuatro figuras con prefijo `2_`.
+
+Desde la raíz del repositorio:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/06_filtrado_convolucion/python/2_filtrado_frecuencial.py --output-dir OpenCV/assets/06_filtrado_convolucion
+```
+
+El [ejemplo C++17](cpp/2_filtrado_frecuencial.cpp) comprueba RMSE interior, ringing del paso ideal y contaminación del borde opuesto. Se compila con el proyecto CMake de esta carpeta:
+
+```bash
+cmake -S OpenCV/06_filtrado_convolucion/cpp -B /tmp/cv-3-2
+cmake --build /tmp/cv-3-2
+/tmp/cv-3-2/filtrado_frecuencial
+```
+
+El padding reflejado modela los bordes de esta demostración. Las métricas se obtienen con una escena sintética y parámetros fijos.
