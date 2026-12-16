@@ -1,0 +1,5 @@
+metodo,regiones_predichas,media_iou_mejor_asignacion
+Umbral + componentes,1,0.25120500782472616
+Watershed: 2 semillas,2,0.9704796999385912
+Watershed: 1 semilla,1,0.24825441157801192
+Watershed: 4 semillas,4,0.5364097692688723

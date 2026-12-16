@@ -10,3 +10,7 @@ target_link_libraries(opencv_10_segmentacion PRIVATE ${OpenCV_LIBS})
 add_executable(umbralizacion 1_umbralizacion.cpp)
 target_include_directories(umbralizacion PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(umbralizacion PRIVATE ${OpenCV_LIBS})
+
+add_executable(segmentacion_regiones 2_segmentacion_regiones.cpp)
+target_include_directories(segmentacion_regiones PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(segmentacion_regiones PRIVATE ${OpenCV_LIBS})
