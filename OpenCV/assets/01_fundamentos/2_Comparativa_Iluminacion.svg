@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1190" role="img" aria-labelledby="title desc">
+  <title id="title">Comparación esquemática de geometrías de iluminación</title>
+  <desc id="desc">Seis esquemas muestran luz frontal, lateral, de campo oscuro, contraluz, coaxial y difusa, junto con el efecto buscado y su principal límite.</desc>
+  <defs>
+    <marker id="ray" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L10 5L0 10z" fill="#d08a24"/></marker>
+    <marker id="view" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L10 5L0 10z" fill="#2875a8"/></marker>
+    <marker id="return" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L10 5L0 10z" fill="#3e9b71"/></marker>
+    <style>
+      .bg{fill:#f4f7fb}.title{font:700 34px sans-serif;fill:#172b42}.subtitle{font:18px sans-serif;fill:#465a70}
+      .card{fill:#fff;stroke:#bfccda;stroke-width:2;rx:18}.head{fill:#e7f0fb}.name{font:700 22px sans-serif;fill:#173b63}
+      .small{font:15px sans-serif;fill:#536579}.label{font:700 14px sans-serif;fill:#536579;letter-spacing:.5px}
+      .body{font:17px sans-serif;fill:#273a4e}.effect{font:700 17px sans-serif;fill:#245a45}
+      .cam{fill:#dcecf7;stroke:#2875a8;stroke-width:3;rx:6}.lens{fill:#2875a8}.lamp{fill:#fff0c8;stroke:#d08a24;stroke-width:3;rx:7}
+      .ray{fill:none;stroke:#d08a24;stroke-width:3;marker-end:url(#ray)}.view{fill:none;stroke:#2875a8;stroke-width:3;marker-end:url(#view)}
+      .returned{fill:none;stroke:#3e9b71;stroke-width:3;marker-end:url(#return)}.dashed{stroke-dasharray:8 7}
+      .sample{fill:#aebdca;stroke:#536579;stroke-width:2}.surface{stroke:#536579;stroke-width:4}.scratch{stroke:#bf5a55;stroke-width:5;stroke-linecap:round}
+      .note{fill:#fff8df;stroke:#dfc36c;stroke-width:2;rx:12}.notetext{font:16px sans-serif;fill:#4a3b13}
+    </style>
+  </defs>
+  <rect class="bg" width="1600" height="1190" rx="24"/>
+  <text class="title" x="55" y="65">La geometría de la luz cambia qué rasgos destacan</text>
+  <text class="subtitle" x="55" y="99">Esquemas conceptuales: cámara en azul, iluminación en ámbar y retorno útil hacia la cámara en verde.</text>
+
+  <!-- Luz frontal -->
+  <g transform="translate(45 135)">
+    <rect class="card" width="485" height="470"/>
+    <path class="head" d="M18 0H467Q485 0 485 18V58H0V18Q0 0 18 0Z"/><text class="name" x="22" y="38">1 · Frontal / campo claro</text>
+    <rect class="cam" x="215" y="82" width="56" height="34"/><circle class="lens" cx="243" cy="119" r="9"/><text class="small" x="280" y="105">cámara</text>
+    <rect class="lamp" x="55" y="145" width="78" height="28"/><text class="small" x="48" y="137">fuente amplia</text>
+    <path class="ray" d="M92 175L170 270"/><path class="returned" d="M205 264L249 135"/>
+    <path class="ray dashed" d="M110 177L210 264"/><path class="returned dashed" d="M218 265L258 137"/>
+    <rect class="sample" x="145" y="270" width="195" height="26"/><path class="surface" d="M145 270H340"/>
+    <text class="label" x="22" y="330">BUSCA</text><text class="effect" x="85" y="330">apariencia general uniforme en piezas mates</text>
+    <text class="body" x="22" y="367"><tspan x="22">En superficies brillantes, el reflejo directo</tspan><tspan x="22" dy="24">puede crear zonas saturadas.</tspan></text>
+    <text class="small" x="22" y="435">Comprueba uniformidad, brillos y contraste.</text>
+  </g>
+
+  <!-- Luz lateral -->
+  <g transform="translate(557 135)">
+    <rect class="card" width="485" height="470"/>
+    <path class="head" d="M18 0H467Q485 0 485 18V58H0V18Q0 0 18 0Z"/><text class="name" x="22" y="38">2 · Lateral rasante</text>
+    <rect class="cam" x="215" y="82" width="56" height="34"/><circle class="lens" cx="243" cy="119" r="9"/><text class="small" x="280" y="105">cámara</text>
+    <rect class="lamp" x="48" y="230" width="76" height="28"/><text class="small" x="42" y="222">luz baja</text>
+    <path class="ray" d="M125 242L220 269"/><path class="returned" d="M249 262L249 136"/>
+    <rect class="sample" x="145" y="270" width="195" height="26"/><path class="surface" d="M145 270H215L228 249L241 270H340"/>
+    <path d="M228 274L263 295H228Z" fill="#6b7b8c" opacity=".35"/>
+    <text class="label" x="22" y="330">BUSCA</text><text class="effect" x="85" y="330">relieve, rebabas o grabados</text>
+    <text class="body" x="22" y="367"><tspan x="22">Sombras y brillos dan forma al relieve;</tspan><tspan x="22" dy="24">otro ángulo puede revelar rasgos distintos.</tspan></text>
+    <text class="small" x="22" y="435">Comprueba orientación de la luz respecto al rasgo.</text>
+  </g>
+
+  <!-- Campo oscuro -->
+  <g transform="translate(1069 135)">
+    <rect class="card" width="485" height="470"/>
+    <path class="head" d="M18 0H467Q485 0 485 18V58H0V18Q0 0 18 0Z"/><text class="name" x="22" y="38">3 · Campo oscuro</text>
+    <rect class="cam" x="215" y="82" width="56" height="34"/><circle class="lens" cx="243" cy="119" r="9"/><text class="small" x="280" y="105">cámara</text>
+    <rect class="lamp" x="40" y="245" width="78" height="26"/><text class="small" x="38" y="237">haz rasante</text>
+    <path class="ray" d="M119 257L314 273"/><path class="returned" d="M238 250L248 136"/>
+    <rect class="sample" x="145" y="270" width="195" height="26"/><path class="surface" d="M145 270H216L228 249L241 270H340"/>
+    <path class="scratch" d="M226 267L234 256L241 267"/>
+    <text class="label" x="22" y="330">BUSCA</text><text class="effect" x="85" y="330">arañazos y defectos dispersores</text>
+    <text class="body" x="22" y="367"><tspan x="22">El fondo queda oscuro; los defectos que</tspan><tspan x="22" dy="24">dispersan luz hacia la cámara aparecen claros.</tspan></text>
+    <text class="small" x="22" y="435">Comprueba acabado, orientación y transparencia.</text>
+  </g>
+
+  <!-- Contraluz -->
+  <g transform="translate(45 630)">
+    <rect class="card" width="485" height="470"/>
+    <path class="head" d="M18 0H467Q485 0 485 18V58H0V18Q0 0 18 0Z"/><text class="name" x="22" y="38">4 · Contraluz</text>
+    <rect class="cam" x="215" y="82" width="56" height="34"/><circle class="lens" cx="243" cy="119" r="9"/><text class="small" x="280" y="105">cámara</text>
+    <rect class="sample" x="195" y="220" width="100" height="75" rx="15"/><rect x="214" y="238" width="62" height="42" fill="#f4f7fb" stroke="#536579" stroke-width="2"/>
+    <rect class="lamp" x="130" y="320" width="230" height="28"/><text class="small" x="194" y="372">panel luminoso detrás</text>
+    <path class="ray" d="M175 316L207 282"/><path class="ray" d="M315 316L283 282"/>
+    <path class="view" d="M243 208L243 135"/>
+    <text class="label" x="22" y="395">BUSCA</text><text class="effect" x="85" y="395">contorno, huecos y dimensiones</text>
+    <text class="body" x="22" y="427">La silueta gana contraste; la textura superficial</text><text class="body" x="22" y="450">deja de ser visible.</text>
+  </g>
+
+  <!-- Coaxial -->
+  <g transform="translate(557 630)">
+    <rect class="card" width="485" height="470"/>
+    <path class="head" d="M18 0H467Q485 0 485 18V58H0V18Q0 0 18 0Z"/><text class="name" x="22" y="38">5 · Coaxial</text>
+    <rect class="cam" x="215" y="82" width="56" height="34"/><circle class="lens" cx="243" cy="119" r="9"/><text class="small" x="280" y="105">cámara</text>
+    <rect class="lamp" x="302" y="145" width="75" height="25"/><text class="small" x="300" y="137">fuente</text>
+    <path d="M285 133L303 151L285 169Z" fill="#d7e5ef" stroke="#2875a8" stroke-width="2"/>
+    <path class="ray" d="M302 157L287 157L250 205"/><path class="returned" d="M250 205L250 136"/>
+    <rect class="sample" x="145" y="220" width="195" height="35"/><path class="surface" d="M145 220H340"/>
+    <path class="scratch" d="M228 219L236 207L244 219"/>
+    <text class="label" x="22" y="300">BUSCA</text><text class="effect" x="85" y="300">defectos en planos reflectantes</text>
+    <text class="body" x="22" y="337"><tspan x="22">La luz va por el eje de cámara: planos</tspan><tspan x="22" dy="24">alineados devuelven luz; inclinaciones o</tspan><tspan x="22" dy="24">defectos pueden cambiar ese retorno.</tspan></text>
+    <text class="small" x="22" y="435">No elimina reflejos: usa su dirección para crear contraste.</text>
+  </g>
+
+  <!-- Difusa -->
+  <g transform="translate(1069 630)">
+    <rect class="card" width="485" height="470"/>
+    <path class="head" d="M18 0H467Q485 0 485 18V58H0V18Q0 0 18 0Z"/><text class="name" x="22" y="38">6 · Difusa / domo</text>
+    <rect class="cam" x="215" y="82" width="56" height="34"/><circle class="lens" cx="243" cy="119" r="9"/><text class="small" x="280" y="105">cámara</text>
+    <path d="M137 253A108 108 0 0 1 349 253" fill="#fff0c8" stroke="#d08a24" stroke-width="8"/>
+    <path class="ray" d="M160 186L205 255"/><path class="ray" d="M243 155L243 249"/><path class="ray" d="M326 186L281 255"/>
+    <rect class="sample" x="160" y="265" width="166" height="27" rx="10"/><path class="surface" d="M160 265H326"/>
+    <path class="returned dashed" d="M205 255L240 137"/><path class="returned dashed" d="M281 255L250 137"/>
+    <text class="label" x="22" y="330">BUSCA</text><text class="effect" x="85" y="330">superficies curvas o brillantes</text>
+    <text class="body" x="22" y="367"><tspan x="22">Varias direcciones suavizan brillos y sombras;</tspan><tspan x="22" dy="24">también pueden reducir textura direccional.</tspan></text>
+    <text class="small" x="22" y="435">Comprueba si se conserva el contraste del defecto.</text>
+  </g>
+
+  <rect class="note" x="45" y="1125" width="1510" height="42"/>
+  <text class="notetext" x="800" y="1152" text-anchor="middle">Esquema orientativo: el efecto depende de la forma, el material, la orientación y la exposición.</text>
+</svg>
