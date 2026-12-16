@@ -17,3 +17,17 @@ cmake --build build/01_fundamentos
 ```
 
 > Ajusta los nombres/rutas de entrada descritos en el código. Las imágenes y vídeos seleccionados para la wiki se guardarán en `../assets/01_fundamentos/` cuando se prepare la fase visual.
+
+## Inspeccionar una imagen de 16 bits (subapartado 1.3)
+
+Desde la raíz del repositorio, ejecuta el programa Python con el entorno descrito en [`OpenCV/README.md`](../README.md):
+
+```bash
+OpenCV/.venv/bin/python OpenCV/01_fundamentos/python/3_inspeccionar_imagen.py \
+  OpenCV/assets/01_fundamentos/3_Entrada_16bits.png \
+  OpenCV/assets/01_fundamentos/3_Resultado_8bits.png
+```
+
+La entrada sintética tiene tamaño `320 × 240`, tipo `uint16` y rango `[7000, 23024]`. El programa informa dimensiones, canales, tipo y rango, y guarda una conversión lineal `uint8` de rango `[0, 255]`. El archivo de origen no se modifica.
+
+La versión C++ equivalente está en `cpp/3_inspeccionar_imagen.cpp`; usa la instalación de OpenCV C++ disponible en el sistema.
