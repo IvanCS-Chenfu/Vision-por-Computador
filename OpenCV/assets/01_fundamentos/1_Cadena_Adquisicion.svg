@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 760" role="img" aria-labelledby="title desc">
+  <title id="title">Cadena de adquisición de una imagen</title>
+  <desc id="desc">Seis etapas desde la escena hasta la matriz que recibe el algoritmo. Cada etapa muestra una fuente de variación y una comprobación.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#526579"/>
+    </marker>
+    <style>
+      .bg { fill: #f5f8fc; }
+      .title { font: 700 34px sans-serif; fill: #15283f; }
+      .subtitle { font: 18px sans-serif; fill: #42566d; }
+      .card { fill: #fff; stroke: #b8c7d8; stroke-width: 2; rx: 18; }
+      .head { fill: #e7f0fb; }
+      .step { font: 700 21px sans-serif; fill: #173b63; }
+      .body { font: 17px sans-serif; fill: #26394d; }
+      .label { font: 700 15px sans-serif; fill: #526579; letter-spacing: .5px; }
+      .arrow { stroke: #526579; stroke-width: 3; marker-end: url(#arrow); }
+      .band { fill: #e8edf3; rx: 12; }
+      .bandtext { font: 700 17px sans-serif; fill: #33475e; }
+      .note { fill: #fff8df; stroke: #dfc36c; stroke-width: 2; rx: 14; }
+      .notetext { font: 18px sans-serif; fill: #4a3b13; }
+    </style>
+  </defs>
+  <rect class="bg" width="1700" height="760" rx="24"/>
+  <text class="title" x="60" y="66">De la escena a los datos que recibe el algoritmo</text>
+  <text class="subtitle" x="60" y="101">Cada etapa puede cambiar la imagen. Las comprobaciones ayudan a localizar el origen de una diferencia.</text>
+
+  <g transform="translate(55 145)">
+    <rect class="card" width="240" height="390"/>
+    <path class="head" d="M18 0 H222 Q240 0 240 18 V72 H0 V18 Q0 0 18 0"/>
+    <text class="step" x="20" y="45">1 · Escena y luz</text>
+    <text class="label" x="20" y="116">VARIACIÓN</text>
+    <text class="body" x="20" y="145"><tspan x="20">Iluminación, material,</tspan><tspan x="20" dy="25">sombras o movimiento.</tspan></text>
+    <text class="label" x="20" y="228">COMPROBAR</text>
+    <text class="body" x="20" y="257"><tspan x="20">Observar la escena y</tspan><tspan x="20" dy="25">la estabilidad de la luz.</tspan></text>
+  </g>
+  <line class="arrow" x1="300" y1="340" x2="333" y2="340"/>
+
+  <g transform="translate(340 145)">
+    <rect class="card" width="240" height="390"/>
+    <path class="head" d="M18 0 H222 Q240 0 240 18 V72 H0 V18 Q0 0 18 0"/>
+    <text class="step" x="20" y="45">2 · Óptica</text>
+    <text class="label" x="20" y="116">VARIACIÓN</text>
+    <text class="body" x="20" y="145"><tspan x="20">Enfoque, apertura,</tspan><tspan x="20" dy="25">distorsión o desenfoque.</tspan></text>
+    <text class="label" x="20" y="228">COMPROBAR</text>
+    <text class="body" x="20" y="257"><tspan x="20">Revisar nitidez, campo</tspan><tspan x="20" dy="25">de visión y encuadre.</tspan></text>
+  </g>
+  <line class="arrow" x1="585" y1="340" x2="618" y2="340"/>
+
+  <g transform="translate(625 145)">
+    <rect class="card" width="240" height="390"/>
+    <path class="head" d="M18 0 H222 Q240 0 240 18 V72 H0 V18 Q0 0 18 0"/>
+    <text class="step" x="20" y="45">3 · Sensor</text>
+    <text class="label" x="20" y="116">VARIACIÓN</text>
+    <text class="body" x="20" y="145"><tspan x="20">Exposición, respuesta</tspan><tspan x="20" dy="25">espectral y ruido.</tspan></text>
+    <text class="label" x="20" y="228">COMPROBAR</text>
+    <text class="body" x="20" y="257"><tspan x="20">Buscar saturación, ruido</tspan><tspan x="20" dy="25">y desenfoque por movimiento.</tspan></text>
+  </g>
+  <line class="arrow" x1="870" y1="340" x2="903" y2="340"/>
+
+  <g transform="translate(910 145)">
+    <rect class="card" width="240" height="390"/>
+    <path class="head" d="M18 0 H222 Q240 0 240 18 V72 H0 V18 Q0 0 18 0"/>
+    <text class="step" x="20" y="45">4 · Lectura y ADC</text>
+    <text class="label" x="20" y="116">VARIACIÓN</text>
+    <text class="body" x="20" y="145"><tspan x="20">Ganancia, cuantificación</tspan><tspan x="20" dy="25">y lectura electrónica.</tspan></text>
+    <text class="label" x="20" y="228">COMPROBAR</text>
+    <text class="body" x="20" y="257"><tspan x="20">Consultar profundidad de</tspan><tspan x="20" dy="25">bits, rango y nivel de negro.</tspan></text>
+  </g>
+  <line class="arrow" x1="1155" y1="340" x2="1188" y2="340"/>
+
+  <g transform="translate(1195 145)">
+    <rect class="card" width="240" height="390"/>
+    <path class="head" d="M18 0 H222 Q240 0 240 18 V72 H0 V18 Q0 0 18 0"/>
+    <text class="step" x="20" y="45">5 · Cámara / ISP</text>
+    <text class="label" x="20" y="116">VARIACIÓN</text>
+    <text class="body" x="20" y="145"><tspan x="20">Demosaicing, color, tono,</tspan><tspan x="20" dy="25">reducción de ruido o códec.</tspan></text>
+    <text class="label" x="20" y="228">COMPROBAR</text>
+    <text class="body" x="20" y="257"><tspan x="20">Identificar si la salida es</tspan><tspan x="20" dy="25">RAW o ya está procesada.</tspan></text>
+  </g>
+  <line class="arrow" x1="1440" y1="340" x2="1473" y2="340"/>
+
+  <g transform="translate(1480 145)">
+    <rect class="card" width="165" height="390"/>
+    <path class="head" d="M18 0 H147 Q165 0 165 18 V72 H0 V18 Q0 0 18 0"/>
+    <text class="step" x="14" y="36"><tspan x="14">6 · Matriz y</tspan><tspan x="14" dy="25">algoritmo</tspan></text>
+    <text class="label" x="14" y="116">VARIACIÓN</text>
+    <text class="body" x="14" y="145"><tspan x="14">Tamaño, canales,</tspan><tspan x="14" dy="25">tipo y formato.</tspan></text>
+    <text class="label" x="14" y="228">COMPROBAR</text>
+    <text class="body" x="14" y="257"><tspan x="14">Inspeccionar la matriz</tspan><tspan x="14" dy="25">que usa el programa.</tspan></text>
+  </g>
+
+  <rect class="band" x="55" y="570" width="240" height="48"/>
+  <rect class="band" x="340" y="570" width="810" height="48"/>
+  <rect class="band" x="1195" y="570" width="450" height="48"/>
+  <text class="bandtext" x="175" y="601" text-anchor="middle">ESCENA</text>
+  <text class="bandtext" x="745" y="601" text-anchor="middle">CAPTURA</text>
+  <text class="bandtext" x="1420" y="601" text-anchor="middle">REPRESENTACIÓN</text>
+
+  <rect class="note" x="55" y="650" width="1590" height="70"/>
+  <text class="notetext" x="850" y="693" text-anchor="middle">El algoritmo no observa el objeto directamente: procesa los datos que sobreviven a toda la cadena.</text>
+</svg>
