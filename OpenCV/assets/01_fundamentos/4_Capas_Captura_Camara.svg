@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="670" viewBox="0 0 1200 670" role="img" aria-labelledby="title desc">
+  <title id="title">Capas de adquisición de vídeo desde la cámara a la aplicación</title>
+  <desc id="desc">La cámara produce cuadros, que atraviesan una conexión física y un estándar de transporte. Un controlador, frame grabber o SDK los entrega a una API de adquisición que los presenta a la aplicación. GenICam aporta convenciones y APIs para cámaras compatibles y no sustituye al transporte.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#35536f"/>
+    </marker>
+    <style>
+      .bg { fill: #f7f9fc; }
+      .box { fill: #ffffff; stroke: #35536f; stroke-width: 2.5; rx: 15; }
+      .accent { fill: #e7f2ff; stroke: #1769aa; }
+      .green { fill: #e8f5ee; stroke: #28774a; }
+      .orange { fill: #fff3df; stroke: #a96400; }
+      .title { font: 700 25px sans-serif; fill: #12263a; }
+      .head { font: 700 19px sans-serif; fill: #12263a; }
+      .body { font: 16px sans-serif; fill: #293b4d; }
+      .small { font: 14px sans-serif; fill: #3c5268; }
+      .link { fill: none; stroke: #35536f; stroke-width: 3; marker-end: url(#arrow); }
+      .dashed { fill: none; stroke: #8b5a00; stroke-width: 2.5; stroke-dasharray: 8 7; }
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="670" rx="20"/>
+  <text class="title" x="600" y="46" text-anchor="middle">Del sensor al programa: varias capas intervienen en la captura</text>
+
+  <rect class="box accent" x="40" y="108" width="205" height="170"/>
+  <text class="head" x="142" y="142" text-anchor="middle">1 · Cámara</text>
+  <text class="body" x="142" y="178" text-anchor="middle">Sensor + electrónica</text>
+  <text class="body" x="142" y="205" text-anchor="middle">produce cuadros</text>
+  <text class="small" x="142" y="244" text-anchor="middle">formato · disparo</text>
+
+  <rect class="box" x="290" y="108" width="205" height="170"/>
+  <text class="head" x="392" y="142" text-anchor="middle">2 · Enlace físico</text>
+  <text class="body" x="392" y="178" text-anchor="middle">cable · conector</text>
+  <text class="body" x="392" y="205" text-anchor="middle">bus o medio</text>
+  <text class="small" x="392" y="244" text-anchor="middle">USB · Ethernet · coaxial</text>
+
+  <rect class="box orange" x="540" y="108" width="220" height="170"/>
+  <text class="head" x="650" y="142" text-anchor="middle">3 · Transporte</text>
+  <text class="body" x="650" y="178" text-anchor="middle">reglas de datos</text>
+  <text class="body" x="650" y="205" text-anchor="middle">control y señales</text>
+  <text class="small" x="650" y="244" text-anchor="middle">GigE / USB3 Vision · CXP</text>
+
+  <rect class="box" x="805" y="108" width="180" height="170"/>
+  <text class="head" x="895" y="142" text-anchor="middle">4 · Adquisición</text>
+  <text class="body" x="895" y="178" text-anchor="middle">backend del SO</text>
+  <text class="body" x="895" y="205" text-anchor="middle">driver · frame grabber</text>
+  <text class="small" x="895" y="244" text-anchor="middle">SDK / GenTL producer</text>
+
+  <rect class="box green" x="1030" y="108" width="145" height="170"/>
+  <text class="head" x="1102" y="142" text-anchor="middle">5 · API</text>
+  <text class="body" x="1102" y="178" text-anchor="middle">VideoCapture</text>
+  <text class="body" x="1102" y="205" text-anchor="middle">o SDK</text>
+  <text class="small" x="1102" y="244" text-anchor="middle">cuadros a la app</text>
+
+  <path class="link" d="M245 193 H281"/>
+  <path class="link" d="M495 193 H531"/>
+  <path class="link" d="M760 193 H796"/>
+  <path class="link" d="M985 193 H1021"/>
+
+  <rect class="box" x="145" y="354" width="910" height="104"/>
+  <text class="head" x="600" y="390" text-anchor="middle">Ejemplos: un estándar puede abarcar más de una capa</text>
+  <text class="body" x="600" y="425" text-anchor="middle">USB 3.x ≠ USB3 Vision · Ethernet ≠ GigE Vision · Camera Link / CoaXPress suelen usar frame grabber</text>
+
+  <rect class="box orange" x="282" y="508" width="636" height="105"/>
+  <text class="head" x="600" y="546" text-anchor="middle">GenICam: API y convenciones para dispositivos compatibles</text>
+  <text class="body" x="600" y="580" text-anchor="middle">Facilita el control común; no transporta por sí mismo los píxeles por el cable.</text>
+  <path class="dashed" d="M900 508 V476 H895 V286"/>
+</svg>
