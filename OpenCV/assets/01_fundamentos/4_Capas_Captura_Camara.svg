@@ -16,7 +16,7 @@
       .body { font: 16px sans-serif; fill: #293b4d; }
       .small { font: 14px sans-serif; fill: #3c5268; }
       .link { fill: none; stroke: #35536f; stroke-width: 3; marker-end: url(#arrow); }
-      .dashed { fill: none; stroke: #8b5a00; stroke-width: 2.5; stroke-dasharray: 8 7; }
+      .dashed { fill: none; stroke: #8b5a00; stroke-width: 2.5; stroke-dasharray: 8 7; marker-end: url(#arrow); }
     </style>
   </defs>
   <rect class="bg" width="1200" height="670" rx="20"/>
@@ -64,5 +64,5 @@
   <rect class="box orange" x="282" y="508" width="636" height="105"/>
   <text class="head" x="600" y="546" text-anchor="middle">GenICam: API y convenciones para dispositivos compatibles</text>
   <text class="body" x="600" y="580" text-anchor="middle">Facilita el control común; no transporta por sí mismo los píxeles por el cable.</text>
-  <path class="dashed" d="M900 508 V476 H895 V286"/>
+  <path class="dashed" d="M918 560 H1100 V284"/>
 </svg>
