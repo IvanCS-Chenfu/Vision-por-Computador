@@ -6,3 +6,7 @@ find_package(OpenCV REQUIRED)
 add_executable(opencv_06_filtrado_convolucion main.cpp)
 target_include_directories(opencv_06_filtrado_convolucion PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(opencv_06_filtrado_convolucion PRIVATE ${OpenCV_LIBS})
+
+add_executable(ruido_filtrado_espacial 1_ruido_filtrado_espacial.cpp)
+target_include_directories(ruido_filtrado_espacial PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(ruido_filtrado_espacial PRIVATE ${OpenCV_LIBS})

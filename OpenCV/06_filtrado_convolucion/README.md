@@ -16,4 +16,24 @@ cmake --build build/06_filtrado_convolucion
 ./build/06_filtrado_convolucion/opencv_06_filtrado_convolucion
 ```
 
-> Ajusta los nombres/rutas de entrada descritos en el código. Las imágenes y vídeos seleccionados para la wiki se guardarán en `../assets/06_filtrado_convolucion/` cuando se prepare la fase visual.
+> Los esqueletos `main.py` y `cpp/main.cpp` leen `input.jpg`. El ejemplo autónomo del subapartado 3.1 no necesita una imagen externa y guarda sus figuras en `OpenCV/assets/06_filtrado_convolucion/`.
+
+## Ruido y filtrado espacial (subapartado 3.1)
+
+[`1_ruido_filtrado_espacial.py`](python/1_ruido_filtrado_espacial.py) genera ruido gaussiano e impulsivo sobre una escena sintética y compara media, gaussiano, mediana y bilateral. También promedia cinco capturas independientes de una escena estática. Registra RMSE global y sobre una región con barras finas y genera tres figuras con prefijo `1_`.
+
+Desde la raíz del repositorio:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/06_filtrado_convolucion/python/1_ruido_filtrado_espacial.py --output-dir OpenCV/assets/06_filtrado_convolucion
+```
+
+El [ejemplo C++17](cpp/1_ruido_filtrado_espacial.cpp) reproduce las degradaciones, los filtros y las comprobaciones numéricas. Se compila con el proyecto CMake de esta carpeta:
+
+```bash
+cmake -S OpenCV/06_filtrado_convolucion/cpp -B /tmp/cv-3-1
+cmake --build /tmp/cv-3-1
+/tmp/cv-3-1/ruido_filtrado_espacial
+```
+
+El RMSE se calcula frente a la escena limpia sintética. Los parámetros no son universales, y el promedio de capturas requiere escena estática, alineación y ruido independiente.

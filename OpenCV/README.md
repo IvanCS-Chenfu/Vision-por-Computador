@@ -64,3 +64,13 @@ OpenCV/.venv/bin/python OpenCV/05_color_histogramas/python/5_transformada_fourie
 ```
 
 Guarda cuatro figuras reproducibles en `OpenCV/assets/05_color_histogramas/`. El equivalente C++17 y sus comandos de compilación están descritos en el [README de ejemplos de OpenCV](05_color_histogramas/README.md).
+
+## Ejemplo de ruido y filtrado espacial (subapartado 3.1)
+
+Compara cuatro filtros ante ruido gaussiano e impulsivo y comprueba el efecto de promediar cinco tomas de una escena estática:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/06_filtrado_convolucion/python/1_ruido_filtrado_espacial.py --output-dir OpenCV/assets/06_filtrado_convolucion
+```
+
+Guarda tres figuras en `OpenCV/assets/06_filtrado_convolucion/`. El ejemplo C++17 y sus comandos están en el [README de filtrado y convolución](06_filtrado_convolucion/README.md).
