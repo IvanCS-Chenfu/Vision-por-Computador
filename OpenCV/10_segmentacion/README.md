@@ -2,18 +2,26 @@
 
 Código didáctico asociado al apartado correspondiente de la wiki. Las versiones Python y C++ persiguen el mismo objetivo conceptual; no tienen por qué ser traducciones línea por línea.
 
-## Ejecutar Python
+## Base del apartado
+
+`main.py` y `cpp/main.cpp` son esqueletos asociados al tema.
+
+## Subapartado 4.1 — Umbralización
+
+Los ejemplos autónomos comparan umbral global, Otsu, adaptativo por media/gaussiano y `inRange` en HSV. Usan escenas sintéticas con máscaras de referencia para registrar precisión, recall, F1, IoU y falsos positivos sobre fondo.
+
+Python genera dos figuras y un CSV:
 
 ```bash
-python3 10_segmentacion/python/main.py
+OpenCV/.venv/bin/python OpenCV/10_segmentacion/python/1_umbralizacion.py --output-dir OpenCV/assets/10_segmentacion
 ```
 
-## Compilar C++
+C++17 imprime las mismas medidas:
 
 ```bash
-cmake -S 10_segmentacion/cpp -B build/10_segmentacion
-cmake --build build/10_segmentacion
-./build/10_segmentacion/opencv_10_segmentacion
+cmake -S OpenCV/10_segmentacion/cpp -B /tmp/cv-4-1
+cmake --build /tmp/cv-4-1
+/tmp/cv-4-1/umbralizacion
 ```
 
-> Ajusta los nombres/rutas de entrada descritos en el código. Las imágenes y vídeos seleccionados para la wiki se guardarán en `../assets/10_segmentacion/` cuando se prepare la fase visual.
+Las figuras se guardan en `OpenCV/assets/10_segmentacion/`; los resultados corresponden únicamente a las escenas preparadas para el experimento.

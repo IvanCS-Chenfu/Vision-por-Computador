@@ -6,3 +6,7 @@ find_package(OpenCV REQUIRED)
 add_executable(opencv_10_segmentacion main.cpp)
 target_include_directories(opencv_10_segmentacion PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(opencv_10_segmentacion PRIVATE ${OpenCV_LIBS})
+
+add_executable(umbralizacion 1_umbralizacion.cpp)
+target_include_directories(umbralizacion PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(umbralizacion PRIVATE ${OpenCV_LIBS})
