@@ -177,7 +177,12 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path, help="Carpeta para las figuras y el CSV")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
-    output_dir = args.output_dir or root / "Figuras" / "4_Segmentacion_Y_Descripcion_De_Regiones"
+    if args.output_dir:
+        output_dir = args.output_dir
+    elif root.name == "OpenCV":
+        output_dir = root / "assets" / "10_segmentacion"
+    else:
+        output_dir = root / "Figuras" / "4_Segmentacion_Y_Descripcion_De_Regiones"
     output_dir.mkdir(parents=True, exist_ok=True)
     scene = make_scenes()
     results = intensity_results(scene)
