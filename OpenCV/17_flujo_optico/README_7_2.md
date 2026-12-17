@@ -34,7 +34,3 @@ Ambas versiones producen la secuencia, las figuras de trayectorias/recuentos y d
 - `2_eventos_tracks.csv`: estado por track y cuadro (`detectado`, `seguido` o causa de descarte) y error forward–backward cuando está definido.
 
 Los valores de error no son probabilidades de confianza. Una redetección inicia un track nuevo y no restablece una identidad a través de la oclusión.
-
-## Vídeo
-
-El [guion de grabación](2_guion_video.md) describe una narración breve apoyada en las figuras. El vídeo queda pendiente de grabación por el usuario.

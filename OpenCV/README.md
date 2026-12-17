@@ -135,4 +135,4 @@ cmake --build /tmp/cv-7-2 --target seguimiento_lucas_kanade
 /tmp/cv-7-2/seguimiento_lucas_kanade OpenCV/assets/17_flujo_optico
 ```
 
-Consulta el [README del ejemplo](17_flujo_optico/README_7_2.md). El [guion](17_flujo_optico/2_guion_video.md) prepara el vídeo que grabará el usuario.
+Consulta el [README del ejemplo](17_flujo_optico/README_7_2.md), con comandos, figuras y CSV del ejercicio.

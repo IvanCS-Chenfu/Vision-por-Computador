@@ -37,7 +37,7 @@ Python genera la figura comparativa y C++17 produce la pareja de entrada. Ambos 
 
 ## Ejercicio 7.2 — Lucas–Kanade disperso
 
-Genera una secuencia sintética con cambios de velocidad y oclusión, sigue esquinas por cuadros, comprueba los tracks y redetecta puntos cuando quedan pocos. Consulta el [README 7.2](README_7_2.md) y el [guion de grabación](2_guion_video.md).
+Genera una secuencia sintética con cambios de velocidad y oclusión, sigue esquinas por cuadros, comprueba los tracks y redetecta puntos cuando quedan pocos. Consulta el [README 7.2](README_7_2.md) para interpretar figuras y CSV.
 
 ```bash
 OpenCV/.venv/bin/python OpenCV/17_flujo_optico/python/2_seguimiento_lucas_kanade.py
@@ -46,4 +46,4 @@ cmake --build /tmp/cv-7-2 --target seguimiento_lucas_kanade
 /tmp/cv-7-2/seguimiento_lucas_kanade OpenCV/assets/17_flujo_optico
 ```
 
-Python genera las figuras y ambos programas producen resumen y eventos CSV. Los recuentos pueden variar ligeramente entre builds de OpenCV. El vídeo final queda pendiente de grabación por el usuario.
+Python genera las figuras y ambos programas producen resumen y eventos CSV. Los recuentos pueden variar ligeramente entre builds de OpenCV.
