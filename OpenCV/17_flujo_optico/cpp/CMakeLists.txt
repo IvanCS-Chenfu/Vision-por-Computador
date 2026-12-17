@@ -10,3 +10,7 @@ target_link_libraries(opencv_17_flujo_optico PRIVATE ${OpenCV_LIBS})
 add_executable(campo_movimiento_flujo 1_campo_movimiento_flujo.cpp)
 target_include_directories(campo_movimiento_flujo PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(campo_movimiento_flujo PRIVATE ${OpenCV_LIBS})
+
+add_executable(seguimiento_lucas_kanade 2_seguimiento_lucas_kanade.cpp)
+target_include_directories(seguimiento_lucas_kanade PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(seguimiento_lucas_kanade PRIVATE ${OpenCV_LIBS})

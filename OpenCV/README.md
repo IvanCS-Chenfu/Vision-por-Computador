@@ -123,3 +123,16 @@ cmake --build /tmp/cv-7-1 --target campo_movimiento_flujo
 ```
 
 Python genera la figura comparativa; C++17 escribe una pareja de entrada con traslación conocida. Ninguno estima flujo: el propósito es reconocer los supuestos y ambigüedades. Consulta el [README del ejemplo 7.1](17_flujo_optico/README_7_1.md).
+
+## Seguimiento disperso Lucas–Kanade (subapartado 7.2)
+
+Sigue esquinas en una secuencia sintética con movimiento suave, rápido y oclusión; contrasta los estados y las nuevas detecciones:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/17_flujo_optico/python/2_seguimiento_lucas_kanade.py
+cmake -S OpenCV/17_flujo_optico/cpp -B /tmp/cv-7-2
+cmake --build /tmp/cv-7-2 --target seguimiento_lucas_kanade
+/tmp/cv-7-2/seguimiento_lucas_kanade OpenCV/assets/17_flujo_optico
+```
+
+Consulta el [README del ejemplo](17_flujo_optico/README_7_2.md). El [guion](17_flujo_optico/2_guion_video.md) prepara el vídeo que grabará el usuario.
