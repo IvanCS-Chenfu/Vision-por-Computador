@@ -43,3 +43,15 @@ cmake --build build/09_transformaciones_geometricas --target pose_pnp
 ```
 
 Consulta el [README 5.4](OpenCV/09_transformaciones_geometricas/README_5_4.md) para interpretar los resultados sintéticos.
+
+
+Para comparar Harris, Shi–Tomasi y FAST en escenas controladas y variar sus parámetros:
+
+```bash
+python3 OpenCV/13_esquinas/python/1_detectores_puntos.py
+cmake -S OpenCV/13_esquinas/cpp -B build/13_esquinas
+cmake --build build/13_esquinas
+./build/13_esquinas/opencv_13_esquinas
+```
+
+Consulta el [README 6.1](OpenCV/13_esquinas/README_6_1.md) para interpretar figuras, recuentos y límites.

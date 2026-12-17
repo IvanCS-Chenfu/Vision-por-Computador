@@ -1,0 +1,13 @@
+detector,parametro,puntos,celdas_4x4_ocupadas,region_plana,region_borde_recto,region_esquina,region_textura,region_textura_desenfocada,region_ruido
+Harris,0.005,399,12,0,0,4,70,0,325
+Harris,0.01,301,12,0,0,4,70,0,227
+Harris,0.02,140,12,0,0,4,70,0,66
+Harris,0.04,82,10,0,0,4,70,0,8
+Shi-Tomasi,0.005,522,12,0,0,4,70,42,406
+Shi-Tomasi,0.01,480,12,0,0,4,70,0,406
+Shi-Tomasi,0.03,477,12,0,0,4,70,0,403
+Shi-Tomasi,0.08,380,12,0,0,4,70,0,306
+FAST,5,4645,6,0,0,0,0,252,4393
+FAST,10,4277,6,0,0,0,0,196,4081
+FAST,20,2956,4,0,0,0,0,0,2956
+FAST,40,679,4,0,0,0,0,0,679
