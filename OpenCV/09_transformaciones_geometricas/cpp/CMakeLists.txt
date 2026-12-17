@@ -18,3 +18,7 @@ target_link_libraries(modelo_camara PRIVATE ${OpenCV_LIBS})
 add_executable(calibracion_camara 3_calibracion_camara.cpp)
 target_include_directories(calibracion_camara PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(calibracion_camara PRIVATE ${OpenCV_LIBS})
+
+add_executable(pose_pnp 4_pose_pnp.cpp)
+target_include_directories(pose_pnp PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(pose_pnp PRIVATE ${OpenCV_LIBS})

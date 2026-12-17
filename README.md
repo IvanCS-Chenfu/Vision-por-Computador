@@ -32,3 +32,14 @@ El código de terceros no se copia en este repositorio. La referencia canónica 
 ## Wiki
 
 La versión lista para publicar está en la carpeta hermana `../wiki` dentro del paquete entregado. El script `../subir_wiki.sh` realiza una copia de seguridad local, muestra el diff y solo publica tras confirmación explícita.
+
+
+Para estimar una pose 3D–2D y comparar PnP con RANSAC ante correspondencias erróneas:
+
+```bash
+python3 OpenCV/09_transformaciones_geometricas/python/4_pose_pnp.py
+cmake --build build/09_transformaciones_geometricas --target pose_pnp
+./build/09_transformaciones_geometricas/pose_pnp
+```
+
+Consulta el [README 5.4](OpenCV/09_transformaciones_geometricas/README_5_4.md) para interpretar los resultados sintéticos.

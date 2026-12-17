@@ -1,0 +1,3 @@
+metodo,error_rotacion_grados,error_traslacion_unidades,rmse_observaciones_px,rmse_correspondencias_correctas_px,rmse_inliers_px,inliers
+PnP,117.415336021,3.889956663,152.125152588,113.586204529,,
+PnP-RANSAC-refinado,0.217105257,0.004790196,115.799194336,0.596818328,0.596818328,48

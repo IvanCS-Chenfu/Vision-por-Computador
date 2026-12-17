@@ -52,3 +52,16 @@ cmake --build build/09_transformaciones_geometricas --target calibracion_camara
 ```
 
 El [README del ejemplo](README_5_3.md) detalla las imágenes de entrada, partición, salidas y límites de las métricas.
+
+
+## Pose desde correspondencias 2D–3D (5.4)
+
+El ejemplo genera 60 puntos no coplanares, los proyecta con la calibración guardada en 5.3, añade ruido y 12 correspondencias erróneas. Compara PnP ordinario con `solvePnPRansac` y un refinamiento sobre inliers. Python crea la figura de resultados y el diagrama pose/odometría/SLAM; ambos lenguajes generan CSV con métricas, poses y reproyecciones. Los generadores aleatorios son deterministas dentro de cada lenguaje, pero producen muestras distintas.
+
+```bash
+python3 OpenCV/09_transformaciones_geometricas/python/4_pose_pnp.py
+cmake --build build/09_transformaciones_geometricas --target pose_pnp
+./build/09_transformaciones_geometricas/pose_pnp
+```
+
+El [README del ejemplo](README_5_4.md) explica la escena sintética y sus límites.
