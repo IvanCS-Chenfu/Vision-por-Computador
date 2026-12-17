@@ -84,3 +84,16 @@ OpenCV/.venv/bin/python OpenCV/06_filtrado_convolucion/python/2_filtrado_frecuen
 ```
 
 Guarda cuatro figuras reproducibles en `OpenCV/assets/06_filtrado_convolucion/`. El ejemplo C++17 y sus comprobaciones se describen en el [README de filtrado y convolución](06_filtrado_convolucion/README.md).
+
+## Matching de descriptores (subapartado 6.3)
+
+Compara vecinos BF, KNN/ratio y cross-check para SIFT y ORB; incluye una escena sintética de patrones repetidos y correlación de plantilla:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/16_matching_homografia/python/main.py
+cmake -S OpenCV/16_matching_homografia/cpp -B /tmp/cv-6-3
+cmake --build /tmp/cv-6-3 --target opencv_16_matching_homografia
+/tmp/cv-6-3/opencv_16_matching_homografia /tmp/cv-6-3-cpp
+```
+
+Python produce las figuras y el CSV; C++17 produce las imágenes de entrada y métricas equivalentes. El [README de matching](16_matching_homografia/README.md) explica las salidas y aclara que la transformación de referencia solo etiqueta la escena; no hay estimación geométrica hasta 6.4.
