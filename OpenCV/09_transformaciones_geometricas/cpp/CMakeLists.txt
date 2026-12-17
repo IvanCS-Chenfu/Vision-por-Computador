@@ -6,3 +6,7 @@ find_package(OpenCV REQUIRED)
 add_executable(opencv_09_transformaciones_geometricas main.cpp)
 target_include_directories(opencv_09_transformaciones_geometricas PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(opencv_09_transformaciones_geometricas PRIVATE ${OpenCV_LIBS})
+
+add_executable(transformaciones_coordenadas 1_transformaciones_coordenadas.cpp)
+target_include_directories(transformaciones_coordenadas PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(transformaciones_coordenadas PRIVATE ${OpenCV_LIBS})
