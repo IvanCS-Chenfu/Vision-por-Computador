@@ -1,0 +1,8 @@
+escenario,modelo,umbral_px,correspondencias,inliers,precision_inliers_pct,recall_inliers_pct,sampson_mediana,sampson_unidad,sampson_p90,holdout_sampson_mediana,holdout_sampson_p90
+volumen_3d,F_RANSAC,1.000000,180,125,100.00,89.29,0.056461,px2,0.252906,,
+volumen_3d,F_RANSAC,2.000000,180,136,100.00,97.14,0.072929,px2,0.386670,,
+volumen_3d,F_RANSAC,4.000000,180,138,100.00,98.57,0.425861,px2,4.856481,,
+volumen_3d,E_RANSAC_con_K,1.5,180,137,100.00,97.86,0.103678,px2,0.668516,,
+plano_vs_puntos_3d_reservados,epipolo_real,,120,120,,,0.020615,px2,0.083346,0.017670,0.071832
+plano_vs_puntos_3d_reservados,epipolo_centro_imagen,,120,120,,,0.019849,px2,0.092532,2.863528,43.359729
+plano_vs_puntos_3d_reservados,epipolo_borde,,120,120,,,0.016774,px2,0.114020,0.969485,6.001771

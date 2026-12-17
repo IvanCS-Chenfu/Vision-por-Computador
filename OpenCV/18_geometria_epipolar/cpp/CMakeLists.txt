@@ -6,3 +6,7 @@ find_package(OpenCV REQUIRED)
 add_executable(opencv_18_geometria_epipolar main.cpp)
 target_include_directories(opencv_18_geometria_epipolar PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(opencv_18_geometria_epipolar PRIVATE ${OpenCV_LIBS})
+
+add_executable(geometria_epipolar 1_geometria_epipolar.cpp)
+target_include_directories(geometria_epipolar PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(geometria_epipolar PRIVATE ${OpenCV_LIBS})

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+<rect width="1200" height="560" fill="#fbfcfe"/>
+<text x="600" y="42" text-anchor="middle" font-family="sans-serif" font-size="27" font-weight="bold" fill="#172b4d">Geometría epipolar de dos vistas</text>
+<polygon points="210,370 530,325 665,120 365,170" fill="#65b5e8" fill-opacity="0.16" stroke="#3984bd" stroke-width="2"/>
+<text x="400" y="255" font-family="sans-serif" font-size="16" fill="#24618f">plano epipolar</text>
+<line x1="220" y1="365" x2="810" y2="365" stroke="#58677c" stroke-width="3"/>
+<text x="500" y="398" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#37465a">baseline</text>
+<polygon points="275,285 335,300 335,430 275,415" fill="#fff" stroke="#283b55" stroke-width="3"/>
+<polygon points="875,285 935,300 935,430 875,415" fill="#fff" stroke="#283b55" stroke-width="3"/>
+<text x="300" y="455" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#172b4d">imagen 1</text>
+<text x="900" y="455" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#172b4d">imagen 2</text>
+<circle cx="220" cy="365" r="10" fill="#ef8f24"/><circle cx="810" cy="365" r="10" fill="#ef8f24"/>
+<text x="205" y="345" font-family="sans-serif" font-size="18" fill="#172b4d">C₁</text><text x="810" y="345" font-family="sans-serif" font-size="18" fill="#172b4d">C₂</text>
+<circle cx="665" cy="120" r="9" fill="#cb3b4b"/><text x="680" y="112" font-family="sans-serif" font-size="17" fill="#172b4d">P (punto 3D)</text>
+<line x1="220" y1="365" x2="665" y2="120" stroke="#2d6c9e" stroke-width="2"/><line x1="810" y1="365" x2="665" y2="120" stroke="#2d6c9e" stroke-width="2"/>
+<circle cx="300" cy="366" r="7" fill="#3b9b62"/><circle cx="900" cy="366" r="7" fill="#3b9b62"/>
+<line x1="279" y1="329" x2="332" y2="390" stroke="#bd4653" stroke-width="4"/><line x1="878" y1="330" x2="934" y2="390" stroke="#bd4653" stroke-width="4"/>
+<text x="286" y="315" font-family="sans-serif" font-size="16" fill="#bd4653">l₁</text><text x="910" y="315" font-family="sans-serif" font-size="16" fill="#bd4653">l₂</text>
+<text x="300" y="480" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#526277">epipolo e₁</text><text x="900" y="480" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#526277">epipolo e₂</text>
+<text x="600" y="520" text-anchor="middle" font-family="serif" font-size="22" fill="#172b4d">x₂ᵀ F x₁ = 0  ·  una correspondencia válida debe quedar sobre su línea epipolar</text>
+</svg>
