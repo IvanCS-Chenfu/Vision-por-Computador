@@ -99,7 +99,7 @@ def summarize(method: str, scenario: str, window: str, flow: np.ndarray,
         "metodo": method,
         "ventana_px": window,
         "muestras_validas": int(len(errors)),
-        "cobertura_imagen_pct": f"{100.0 * valid.mean():.2f}" if method == "Farneback_denso"
+        "muestras_evaluables_pct_imagen": f"{100.0 * valid.mean():.2f}" if method == "Farneback_denso"
         else f"{100.0 * len(errors) / image_size:.2f}",
         "error_endpoint_medio_px": f"{float(np.mean(errors)):.4f}",
         "error_endpoint_mediano_px": f"{float(np.median(errors)):.4f}",
@@ -146,7 +146,7 @@ def sparse_lk(first: np.ndarray, second: np.ndarray, ground_truth: np.ndarray,
         "metodo": "LucasKanade_dispersa",
         "ventana_px": "21",
         "muestras_validas": int(evaluated.sum()),
-        "cobertura_imagen_pct": f"{100.0 * evaluated.sum() / (WIDTH * HEIGHT):.2f}",
+        "muestras_evaluables_pct_imagen": f"{100.0 * evaluated.sum() / (WIDTH * HEIGHT):.2f}",
         "error_endpoint_medio_px": f"{float(np.mean(errors)):.4f}",
         "error_endpoint_mediano_px": f"{float(np.median(errors)):.4f}",
         "error_endpoint_p90_px": f"{float(np.percentile(errors, 90)):.4f}",
@@ -222,10 +222,10 @@ def make_error_chart(path: Path, rows: list[dict[str, object]]) -> None:
 def make_metric_table(path: Path, rows: list[dict[str, object]]) -> None:
     width, height = 1120, 390
     image = np.full((height, width, 3), 250, np.uint8)
-    cv2.putText(image, "Resumen de flujo: error y cobertura sobre referencia valida",
+    cv2.putText(image, "Resumen de flujo: error y muestras evaluables",
                 (32, 38), cv2.FONT_HERSHEY_SIMPLEX, .68, (20, 20, 20), 1, cv2.LINE_AA)
     columns = [(28, "Escenario"), (295, "Metodo / ventana"), (590, "Muestras"),
-               (735, "Cobertura (%)"), (880, "EPE medio (px)"), (1010, "EPE p90 (px)")]
+               (735, "Muestras eval. (%)"), (880, "EPE medio (px)"), (1010, "EPE p90 (px)")]
     for x, label in columns:
         cv2.putText(image, label, (x, 82), cv2.FONT_HERSHEY_SIMPLEX,
                     .43, (35, 35, 35), 1, cv2.LINE_AA)
@@ -235,14 +235,14 @@ def make_metric_table(path: Path, rows: list[dict[str, object]]) -> None:
     for row in selected:
         values = [str(row["escenario"]),
                   "Lucas-Kanade" if row["metodo"] == "LucasKanade_dispersa" else "Farneback / 21 px",
-                  str(row["muestras_validas"]), str(row["cobertura_imagen_pct"]),
+                  str(row["muestras_validas"]), str(row["muestras_evaluables_pct_imagen"]),
                   str(row["error_endpoint_medio_px"]), str(row["error_endpoint_p90_px"])]
         for (x, _), value in zip(columns, values):
             cv2.putText(image, value, (x, y), cv2.FONT_HERSHEY_SIMPLEX,
                         .43, (35, 35, 35), 1, cv2.LINE_AA)
         cv2.line(image, (28, y + 13), (1090, y + 13), (220, 220, 220), 1)
         y += 42
-    cv2.putText(image, "La cobertura se calcula sobre la imagen completa; la mascara excluye zonas sin correspondencia valida.",
+    cv2.putText(image, "Porcentaje de imagen evaluado: pixeles densos con referencia valida o tracks LK evaluables.",
                 (28, height - 23), cv2.FONT_HERSHEY_SIMPLEX, .41, (55, 55, 55), 1, cv2.LINE_AA)
     cv2.imwrite(str(path), image)
 
@@ -264,7 +264,7 @@ def run(output_dir: Path) -> list[dict[str, object]]:
         visual_rows.append((name, first, second, default_flow, ground_truth, valid, sparse_image))
 
     fieldnames = ["escenario", "metodo", "ventana_px", "muestras_validas",
-                  "cobertura_imagen_pct", "error_endpoint_medio_px",
+                  "muestras_evaluables_pct_imagen", "error_endpoint_medio_px",
                   "error_endpoint_mediano_px", "error_endpoint_p90_px"]
     with (output_dir / "3_metricas_flujo_denso.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=fieldnames, lineterminator="\n")

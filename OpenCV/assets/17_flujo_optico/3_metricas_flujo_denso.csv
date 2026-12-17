@@ -1,4 +1,4 @@
-escenario,metodo,ventana_px,muestras_validas,cobertura_imagen_pct,error_endpoint_medio_px,error_endpoint_mediano_px,error_endpoint_p90_px
+escenario,metodo,ventana_px,muestras_validas,muestras_evaluables_pct_imagen,error_endpoint_medio_px,error_endpoint_mediano_px,error_endpoint_p90_px
 traslacion,Farneback_denso,9,224360,97.38,0.0058,0.0005,0.0018
 traslacion,Farneback_denso,21,224360,97.38,0.0029,0.0002,0.0012
 traslacion,Farneback_denso,35,224360,97.38,0.0021,0.0001,0.0022

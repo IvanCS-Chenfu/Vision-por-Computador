@@ -133,10 +133,11 @@ float percentile(std::vector<float> values, double fraction) {
 }
 
 void writeRow(std::ofstream& out, const std::string& scenario, const std::string& method,
-              const std::string& window, const std::vector<float>& errors, double coverage) {
+              const std::string& window, const std::vector<float>& errors,
+              double evaluatedImagePercent) {
     const double mean = std::accumulate(errors.begin(), errors.end(), 0.0) / errors.size();
     out << scenario << ',' << method << ',' << window << ',' << errors.size() << ','
-        << std::fixed << std::setprecision(2) << coverage << ','
+        << std::fixed << std::setprecision(2) << evaluatedImagePercent << ','
         << std::setprecision(4) << mean << ',' << percentile(errors, .5) << ','
         << percentile(errors, .9) << '\n';
 }
@@ -144,7 +145,7 @@ void writeRow(std::ofstream& out, const std::string& scenario, const std::string
 void writeMetrics(const fs::path& output, const std::vector<Scenario>& scenarios) {
     std::ofstream csv(output / "3_metricas_flujo_denso.csv");
     csv.imbue(std::locale::classic());
-    csv << "escenario,metodo,ventana_px,muestras_validas,cobertura_imagen_pct,error_endpoint_medio_px,error_endpoint_mediano_px,error_endpoint_p90_px\n";
+    csv << "escenario,metodo,ventana_px,muestras_validas,muestras_evaluables_pct_imagen,error_endpoint_medio_px,error_endpoint_mediano_px,error_endpoint_p90_px\n";
     for (const auto& scene : scenarios) {
         for (int window : kWindows) {
             cv::Mat flow;
