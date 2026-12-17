@@ -1,0 +1,11 @@
+descriptor,transformacion,puntos_comunes,dimension,tipo,distancia,distancia_mediana,distancia_media,distancia_min,distancia_max
+SIFT,base,6,128,float32,L2,0.0,0.0,0.0,0.0
+SIFT,rotacion_30,6,128,float32,L2,12.541894035489639,12.134847769522928,8.602325267042627,15.7797338380595
+SIFT,escala_1_25,6,128,float32,L2,21.318924975950623,23.952487978168246,10.488088481701515,47.0
+SIFT,brillo_contraste,6,128,float32,L2,2.118033988749895,2.397055391240294,1.4142135623730951,4.0
+SIFT,desenfoque,6,128,float32,L2,43.25958265136905,40.838350193902606,17.549928774784245,61.204574992397426
+ORB,base,6,32,uint8,Hamming,0.0,0.0,0.0,0.0
+ORB,rotacion_30,6,32,uint8,Hamming,16.0,14.0,7.0,18.0
+ORB,escala_1_25,6,32,uint8,Hamming,45.0,59.0,20.0,130.0
+ORB,brillo_contraste,6,32,uint8,Hamming,0.0,1.1666666666666667,0.0,6.0
+ORB,desenfoque,6,32,uint8,Hamming,11.0,11.166666666666666,2.0,22.0

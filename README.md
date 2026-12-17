@@ -55,3 +55,14 @@ cmake --build build/13_esquinas
 ```
 
 Consulta el [README 6.1](OpenCV/13_esquinas/README_6_1.md) para interpretar figuras, recuentos y límites.
+
+Para medir la distancia entre descriptores SIFT y ORB del mismo keypoint bajo cambios de rotación, escala, brillo/contraste y desenfoque:
+
+```bash
+python3 OpenCV/14_sift/python/2_descriptores_locales.py
+cmake -S OpenCV/14_sift/cpp -B build/14_sift
+cmake --build build/14_sift
+./build/14_sift/opencv_14_sift /tmp/cv-6-2-cpp
+```
+
+Consulta el [README 6.2](OpenCV/14_sift/README_6_2.md) para leer la configuración y las distancias sin confundir L2 con Hamming.
