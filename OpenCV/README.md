@@ -110,3 +110,16 @@ cmake --build /tmp/cv-6-4 --target opencv_16_ransac_homografia
 ```
 
 Python genera las figuras y C++17 las entradas y métricas. El [README del ejemplo](16_matching_homografia/README_6_4.md) explica los casos sintéticos y por qué un match verdadero en otro plano puede ser outlier de la homografía dominante.
+
+## Campo de movimiento y flujo óptico (subapartado 7.1)
+
+Compara sintéticamente traslación, expansión, oclusión, ausencia de textura, problema de apertura y cambio global de iluminación:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/17_flujo_optico/python/1_campo_movimiento_flujo.py
+cmake -S OpenCV/17_flujo_optico/cpp -B /tmp/cv-7-1
+cmake --build /tmp/cv-7-1 --target campo_movimiento_flujo
+/tmp/cv-7-1/campo_movimiento_flujo OpenCV/assets/17_flujo_optico
+```
+
+Python genera la figura comparativa; C++17 escribe una pareja de entrada con traslación conocida. Ninguno estima flujo: el propósito es reconocer los supuestos y ambigüedades. Consulta el [README del ejemplo 7.1](17_flujo_optico/README_7_1.md).

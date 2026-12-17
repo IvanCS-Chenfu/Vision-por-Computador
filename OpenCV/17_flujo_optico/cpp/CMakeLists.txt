@@ -6,3 +6,7 @@ find_package(OpenCV REQUIRED)
 add_executable(opencv_17_flujo_optico main.cpp)
 target_include_directories(opencv_17_flujo_optico PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(opencv_17_flujo_optico PRIVATE ${OpenCV_LIBS})
+
+add_executable(campo_movimiento_flujo 1_campo_movimiento_flujo.cpp)
+target_include_directories(campo_movimiento_flujo PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(campo_movimiento_flujo PRIVATE ${OpenCV_LIBS})

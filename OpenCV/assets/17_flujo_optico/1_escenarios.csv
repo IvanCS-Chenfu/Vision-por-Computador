@@ -1,0 +1,7 @@
+escenario,u_px,v_px,textura_informativa,constancia_brillo,lectura
+traslacion_texturada,12,0,alta,si,caso ideal de brillo constante
+expansion_radial,variable,variable,alta,si,campo dependiente de la posición
+objeto_y_occlusion,por regiones,por regiones,parcial,no,movimiento relativo y zonas sin correspondencia
+region_sin_textura,indeterminado,indeterminado,nula,si,sin gradiente no hay restricción local
+borde_vertical_apertura,observable,ambiguo,unidimensional,si,se observa la componente normal al borde
+cambio_iluminacion,0,0,alta,no,la intensidad cambia aunque no haya movimiento
