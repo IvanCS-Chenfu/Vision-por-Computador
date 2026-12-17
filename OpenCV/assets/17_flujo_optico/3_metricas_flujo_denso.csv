@@ -1,0 +1,9 @@
+escenario,metodo,ventana_px,muestras_validas,cobertura_imagen_pct,error_endpoint_medio_px,error_endpoint_mediano_px,error_endpoint_p90_px
+traslacion,Farneback_denso,9,224360,97.38,0.0058,0.0005,0.0018
+traslacion,Farneback_denso,21,224360,97.38,0.0029,0.0002,0.0012
+traslacion,Farneback_denso,35,224360,97.38,0.0021,0.0001,0.0022
+traslacion,LucasKanade_dispersa,21,180,0.08,0.0047,0.0003,0.0010
+capas_y_occlusion,Farneback_denso,9,224272,97.34,4.9376,0.0000,28.6918
+capas_y_occlusion,Farneback_denso,21,224272,97.34,4.1672,0.0000,28.0391
+capas_y_occlusion,Farneback_denso,35,224272,97.34,3.8668,0.0000,27.9613
+capas_y_occlusion,LucasKanade_dispersa,21,173,0.08,5.7333,0.0002,29.1553

@@ -47,3 +47,16 @@ cmake --build /tmp/cv-7-2 --target seguimiento_lucas_kanade
 ```
 
 Python genera las figuras y ambos programas producen resumen y eventos CSV. Los recuentos pueden variar ligeramente entre builds de OpenCV.
+
+## Ejercicio 7.3 — Farnebäck denso
+
+Compara un campo denso y tracks Lucas–Kanade sobre una traslación conocida y un objeto móvil con oclusión. Python genera las figuras HSV, los mapas de error y las métricas; C++17 calcula los errores para Farnebäck y Lucas–Kanade.
+
+```bash
+OpenCV/.venv/bin/python OpenCV/17_flujo_optico/python/3_flujo_optico_denso.py
+cmake -S OpenCV/17_flujo_optico/cpp -B /tmp/cv-7-3
+cmake --build /tmp/cv-7-3 --target flujo_optico_denso
+/tmp/cv-7-3/flujo_optico_denso /tmp/cv-7-3-cpp
+```
+
+Las figuras Python y el CSV se guardan en `OpenCV/assets/17_flujo_optico/`; la ejecución C++ escribe su CSV en `/tmp/cv-7-3-cpp` para conservar por separado los resultados de ese build. El [README 7.3](README_7_3.md) explica máscaras, escala visual y métricas.

@@ -136,3 +136,16 @@ cmake --build /tmp/cv-7-2 --target seguimiento_lucas_kanade
 ```
 
 Consulta el [README del ejemplo](17_flujo_optico/README_7_2.md), con comandos, figuras y CSV del ejercicio.
+
+## Flujo óptico denso Farnebäck (subapartado 7.3)
+
+Compara el campo denso con tracks dispersos sobre movimiento sintético conocido y regiones ocluidas:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/17_flujo_optico/python/3_flujo_optico_denso.py
+cmake -S OpenCV/17_flujo_optico/cpp -B /tmp/cv-7-3
+cmake --build /tmp/cv-7-3 --target flujo_optico_denso
+/tmp/cv-7-3/flujo_optico_denso /tmp/cv-7-3-cpp
+```
+
+Consulta el [README del ejemplo 7.3](17_flujo_optico/README_7_3.md) para interpretar figuras, CSV y cobertura.
