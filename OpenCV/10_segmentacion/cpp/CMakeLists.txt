@@ -22,3 +22,7 @@ target_link_libraries(componentes_contornos_hough PRIVATE ${OpenCV_LIBS})
 add_executable(morfologia_matematica 4_morfologia_matematica.cpp)
 target_include_directories(morfologia_matematica PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(morfologia_matematica PRIVATE ${OpenCV_LIBS})
+
+add_executable(descriptores_forma_region 5_descriptores_forma_region.cpp)
+target_include_directories(descriptores_forma_region PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(descriptores_forma_region PRIVATE ${OpenCV_LIBS})

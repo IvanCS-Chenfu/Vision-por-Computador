@@ -78,3 +78,23 @@ cmake --build /tmp/cv-4-4 --target morfologia_matematica
 ```
 
 Las comparativas usan una escena distinta de la animación para que se vean cambios de escala y topología. Las medidas son propias del patrón sintético, no umbrales universales para limpiar imágenes.
+
+## Subapartado 4.5 — Representación y descriptores de forma y región
+
+`python/5_descriptores_forma_region.py` y `cpp/5_descriptores_forma_region.cpp` crean una silueta cóncava con un hueco, un triángulo cóncavo y una elipse. Para cada máscara generan variantes trasladadas, rotadas, escaladas, reducidas de resolución y perturbadas en el borde. Registran área, perímetro, centroide, relación de aspecto de la caja, compacidad, componentes, huecos y siete momentos de Hu con escala logarítmica.
+
+Python produce una figura de representaciones de la misma silueta, otra con las seis variantes y un CSV con las 18 combinaciones:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/10_segmentacion/python/5_descriptores_forma_region.py --output-dir OpenCV/assets/10_segmentacion
+```
+
+C++17 calcula las mismas medidas y escribe el CSV:
+
+```bash
+cmake -S OpenCV/10_segmentacion/cpp -B /tmp/cv-4-5
+cmake --build /tmp/cv-4-5 --target descriptores_forma_region
+/tmp/cv-4-5/descriptores_forma_region OpenCV/assets/10_segmentacion
+```
+
+Las comparaciones muestran invariancias aproximadas y sensibilidad a la representación digital; no se usan para entrenar ni evaluar un clasificador.
