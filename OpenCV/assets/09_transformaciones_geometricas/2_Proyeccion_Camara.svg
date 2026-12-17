@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
+<title id="title">De un punto 3D a un píxel y de vuelta a un rayo</title>
+<desc id="desc">Transformación de coordenadas mundo a cámara, proyección pinhole, conversión con intrínsecos y retroproyección que deja indeterminada la profundidad.</desc>
+<defs>
+ <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#34495e"/></marker>
+ <marker id="blueArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2878b5"/></marker>
+ <marker id="orangeArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d97823"/></marker>
+ <style>
+ text { font-family: 'DejaVu Sans', sans-serif; fill:#243447; }
+ .title {font-size:30px;font-weight:700} .sub {font-size:17px;fill:#536579}
+ .head {font-size:19px;font-weight:700} .label {font-size:15px} .small {font-size:13px;fill:#536579}
+ .eq {font-family: 'DejaVu Sans Mono', monospace;font-size:17px;fill:#123c5a}
+ .card {fill:#fff;stroke:#d2dbe4;stroke-width:2;rx:16}
+ </style>
+</defs>
+<rect width="1280" height="760" fill="#f3f6f9"/>
+<text x="40" y="52" class="title">Formación de imagen: mundo → cámara → píxel</text>
+<text x="40" y="82" class="sub">Modelo pinhole ideal. Las lentes reales añaden distorsión y efectos ópticos.</text>
+
+<!-- Flujo algebraico -->
+<rect x="40" y="112" width="205" height="104" class="card"/>
+<text x="62" y="145" class="head">1. Punto en mundo</text>
+<text x="62" y="178" class="eq">P_w = (X_w,Y_w,Z_w)</text>
+<line x1="252" y1="164" x2="304" y2="164" stroke="#34495e" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="315" y="112" width="255" height="104" class="card"/>
+<text x="338" y="145" class="head">2. Marco de cámara</text>
+<text x="338" y="178" class="eq">P_c = R P_w + t</text>
+<line x1="577" y1="164" x2="630" y2="164" stroke="#34495e" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="640" y="112" width="255" height="104" class="card"/>
+<text x="663" y="145" class="head">3. Perspectiva</text>
+<text x="663" y="178" class="eq">x = X_c/Z_c, y = Y_c/Z_c</text>
+<line x1="902" y1="164" x2="955" y2="164" stroke="#34495e" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="965" y="112" width="275" height="104" class="card"/>
+<text x="988" y="145" class="head">4. Coordenadas de píxel</text>
+<text x="988" y="178" class="eq">[u,v,1]ᵀ ∼ K[x,y,1]ᵀ</text>
+
+<!-- Geometría -->
+<rect x="40" y="240" width="760" height="400" class="card"/>
+<text x="65" y="275" class="head">Corte Y_c-Z_c del marco de cámara</text>
+<line x1="150" y1="420" x2="735" y2="420" stroke="#52677c" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="690" y="449" class="label">+Z_c (hacia la escena)</text>
+<!-- centro óptico y ejes -->
+<circle cx="150" cy="420" r="9" fill="#213f5b"/>
+<text x="72" y="468" class="label">Centro óptico</text>
+<line x1="150" y1="420" x2="150" y2="535" stroke="#228b62" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="82" y="559" class="small">+Y_c (abajo)</text>
+<!-- plano virtual, punto y rayo -->
+<line x1="310" y1="330" x2="310" y2="610" stroke="#6e8aa3" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="258" y="315" class="small">Plano virtual</text><text x="278" y="337" class="small">focal f</text>
+<line x1="150" y1="420" x2="655" y2="478" stroke="#2878b5" stroke-width="3" marker-end="url(#blueArrow)"/>
+<circle cx="655" cy="478" r="10" fill="#2878b5"/>
+<text x="669" y="483" class="label">P_c</text>
+<circle cx="310" cy="438" r="8" fill="#d97823"/>
+<text x="326" y="443" class="small">intersección con el plano</text>
+<line x1="150" y1="420" x2="310" y2="438" stroke="#d97823" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="380" y="568" class="eq">x_n = X_c/Z_c ; y_n = Y_c/Z_c</text>
+<text x="380" y="597" class="small">La división por Z explica que puntos lejanos se proyecten más cerca del centro.</text>
+
+<!-- Píxel y rayo inverso -->
+<rect x="825" y="240" width="415" height="400" class="card"/>
+<text x="850" y="275" class="head">Un píxel no determina la distancia</text>
+<rect x="880" y="320" width="300" height="190" fill="#f8fbfd" stroke="#8399ad" stroke-width="2"/>
+<line x1="1030" y1="320" x2="1030" y2="510" stroke="#b4c1cc" stroke-width="1"/>
+<line x1="880" y1="415" x2="1180" y2="415" stroke="#b4c1cc" stroke-width="1"/>
+<circle cx="1030" cy="415" r="7" fill="#536579"/>
+<text x="1042" y="435" class="small">punto principal (c_x,c_y)</text>
+<circle cx="1165.0" cy="447.6" r="10" fill="#d97823" stroke="white" stroke-width="3"/>
+<text x="850" y="540" class="eq">píxel ≈ (607.9, 322.4)</text>
+<text x="850" y="575" class="label">Retroproyectar: el punto puede estar en</text>
+<text x="850" y="604" class="eq">P_c(λ) = λ K⁻¹[u,v,1]ᵀ</text>
+
+<!-- Matrices y caveat -->
+<rect x="40" y="660" width="1200" height="70" rx="14" fill="#e6eef5" stroke="#c6d4e0" stroke-width="1.5"/>
+<text x="62" y="691" class="eq">K = [[f_x, 0, c_x], [0, f_y, c_y], [0, 0, 1]]</text>
+<text x="62" y="715" class="small">f_x,f_y se expresan en píxeles. La distorsión de lente se modela aparte; la profundidad de campo es un fenómeno óptico adicional.</text>
+</svg>

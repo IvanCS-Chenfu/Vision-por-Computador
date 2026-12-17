@@ -10,3 +10,7 @@ target_link_libraries(opencv_09_transformaciones_geometricas PRIVATE ${OpenCV_LI
 add_executable(transformaciones_coordenadas 1_transformaciones_coordenadas.cpp)
 target_include_directories(transformaciones_coordenadas PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(transformaciones_coordenadas PRIVATE ${OpenCV_LIBS})
+
+add_executable(modelo_camara 2_modelo_camara.cpp)
+target_include_directories(modelo_camara PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(modelo_camara PRIVATE ${OpenCV_LIBS})

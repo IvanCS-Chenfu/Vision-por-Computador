@@ -27,3 +27,15 @@ cmake --build build/09_transformaciones_geometricas --target transformaciones_co
 ```
 
 Las figuras y el CSV se guardan en `assets/09_transformaciones_geometricas/`. El [README del ejemplo](README_5_1.md) documenta cada salida y permite elegir otra carpeta para Python.
+
+## Modelo de cámara y proyección (5.2)
+
+El ejemplo transforma un punto desde el mundo al marco de cámara y lo proyecta con el modelo pinhole. Comprueba el cálculo manual frente a `projectPoints` y genera dos puntos distintos sobre el mismo rayo inverso para demostrar la ambigüedad de profundidad. Python genera el diagrama SVG y la figura PNG; Python y C++17 escriben el CSV.
+
+```bash
+python3 09_transformaciones_geometricas/python/2_modelo_camara.py
+cmake --build build/09_transformaciones_geometricas --target modelo_camara
+./build/09_transformaciones_geometricas/modelo_camara
+```
+
+El ejemplo usa una cámara ideal sin distorsión y parámetros conocidos; no estima profundidad ni calibra una cámara. El [README del ejemplo](README_5_2.md) describe sus convenciones y salidas.
