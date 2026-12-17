@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="t d">
+<title id="t">Cobertura de imágenes para calibración</title>
+<desc id="d">Comparación de un patrón observado en varias posiciones, escalas e inclinaciones con capturas redundantes concentradas en el centro.</desc>
+<defs><style>text{font-family:DejaVu Sans,sans-serif;fill:#25384b}.title{font-size:28px;font-weight:700}.head{font-size:21px;font-weight:700}.lab{font-size:15px}.small{font-size:13px;fill:#617286}.frame{fill:#fff;stroke:#71869b;stroke-width:2}.board{fill:#dce8f1;stroke:#326b92;stroke-width:2}.bad{fill:#f6e5dc;stroke:#aa5535;stroke-width:2}</style></defs>
+<rect width="1200" height="620" fill="#f2f5f8"/><text x="40" y="48" class="title">Qué debe aportar el conjunto de vistas</text>
+<rect x="35" y="80" width="545" height="480" rx="18" fill="#fff" stroke="#d5dee7" stroke-width="2"/>
+<text x="62" y="120" class="head">Cobertura útil</text><text x="62" y="147" class="small">Mover e inclinar el tablero por el sensor y variar su tamaño aparente.</text>
+<rect x="70" y="180" width="470" height="300" class="frame"/>
+<path d="M70 280H540M70 380H540M226 180V480M383 180V480" stroke="#e1e7ed"/>
+<g class="board"><polygon points="92,204 188,211 182,273 87,264"/><polygon points="374,202 451,194 459,251 380,260"/><polygon points="249,348 339,337 353,404 263,417"/><polygon points="101,407 177,397 182,451 108,460"/><polygon points="422,343 514,352 507,416 414,407"/></g>
+<text x="79" y="510" class="lab">Esquinas + centro, distintas orientaciones y escalas</text><text x="79" y="535" class="small">Varias vistas semejantes no sustituyen esta diversidad.</text>
+<rect x="620" y="80" width="545" height="480" rx="18" fill="#fff" stroke="#d5dee7" stroke-width="2"/>
+<text x="648" y="120" class="head">Cobertura débil</text><text x="648" y="147" class="small">Tablero siempre pequeño, frontal y en la misma zona.</text>
+<rect x="655" y="180" width="470" height="300" class="frame"/>
+<path d="M655 280H1125M655 380H1125M811 180V480M968 180V480" stroke="#e1e7ed"/>
+<g class="bad"><polygon points="823,284 956,284 956,375 823,375"/><polygon points="826,286 959,286 959,377 826,377"/><polygon points="820,282 953,282 953,373 820,373"/></g>
+<text x="664" y="510" class="lab">Menos información para separar parámetros</text><text x="664" y="535" class="small">La distorsión periférica puede quedar pobremente observada.</text>
+</svg>

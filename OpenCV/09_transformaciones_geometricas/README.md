@@ -39,3 +39,16 @@ cmake --build build/09_transformaciones_geometricas --target modelo_camara
 ```
 
 El ejemplo usa una cámara ideal sin distorsión y parámetros conocidos; no estima profundidad ni calibra una cámara. El [README del ejemplo](README_5_2.md) describe sus convenciones y salidas.
+
+
+## Calibración y corrección de distorsión (5.3)
+
+El ejemplo calibra con nueve vistas de un tablero y reserva cuatro imágenes para evaluar los parámetros globales con nuevas observaciones. Python produce figuras de cobertura, residuos por vista y corrección; Python y C++17 guardan YAML con la calibración y CSV con residuos por esquina, vista y zona. El tamaño físico de los cuadrados no está documentado: las traslaciones quedan en unidades del tablero.
+
+```bash
+python3 OpenCV/09_transformaciones_geometricas/python/3_calibracion_camara.py
+cmake --build build/09_transformaciones_geometricas --target calibracion_camara
+./build/09_transformaciones_geometricas/calibracion_camara
+```
+
+El [README del ejemplo](README_5_3.md) detalla las imágenes de entrada, partición, salidas y límites de las métricas.

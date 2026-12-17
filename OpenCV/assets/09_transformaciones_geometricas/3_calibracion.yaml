@@ -1,0 +1,37 @@
+%YAML:1.0
+---
+camera_matrix: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [ 5.3788543510558679e+02, 0., 3.4013525182739772e+02, 0.,
+       5.3811636821239881e+02, 2.3694673992796774e+02, 0., 0., 1. ]
+distortion_coefficients: !!opencv-matrix
+   rows: 1
+   cols: 5
+   dt: d
+   data: [ -2.7690100573406135e-01, 5.0385985372244493e-02,
+       2.1581225784663449e-03, -4.0511298567302118e-04,
+       5.3422744083209656e-02 ]
+image_width: 640
+image_height: 480
+pattern_inner_corners:
+   - 9
+   - 6
+square_size_in_board_units: 1.
+rms_calibracion_px: 4.5270478863225078e-01
+training_images:
+   - "3_left01.jpg"
+   - "3_left02.jpg"
+   - "3_left03.jpg"
+   - "3_left04.jpg"
+   - "3_left05.jpg"
+   - "3_left06.jpg"
+   - "3_left07.jpg"
+   - "3_left08.jpg"
+   - "3_left09.jpg"
+validation_images:
+   - "3_left11.jpg"
+   - "3_left12.jpg"
+   - "3_left13.jpg"
+   - "3_left14.jpg"

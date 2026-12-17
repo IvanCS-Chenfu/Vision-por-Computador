@@ -14,3 +14,7 @@ target_link_libraries(transformaciones_coordenadas PRIVATE ${OpenCV_LIBS})
 add_executable(modelo_camara 2_modelo_camara.cpp)
 target_include_directories(modelo_camara PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(modelo_camara PRIVATE ${OpenCV_LIBS})
+
+add_executable(calibracion_camara 3_calibracion_camara.cpp)
+target_include_directories(calibracion_camara PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(calibracion_camara PRIVATE ${OpenCV_LIBS})
