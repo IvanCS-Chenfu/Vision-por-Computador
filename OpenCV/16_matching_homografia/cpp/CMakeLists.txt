@@ -6,3 +6,7 @@ find_package(OpenCV REQUIRED)
 add_executable(opencv_16_matching_homografia main.cpp 3_matching_descriptores.cpp)
 target_include_directories(opencv_16_matching_homografia PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(opencv_16_matching_homografia PRIVATE ${OpenCV_LIBS})
+
+add_executable(opencv_16_ransac_homografia 4_main.cpp 4_ransac_homografia.cpp)
+target_include_directories(opencv_16_ransac_homografia PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(opencv_16_ransac_homografia PRIVATE ${OpenCV_LIBS})

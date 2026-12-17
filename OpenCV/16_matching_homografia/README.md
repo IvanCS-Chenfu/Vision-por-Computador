@@ -30,3 +30,16 @@ En Python 3.12 con OpenCV 4.14.0, el ratio test retuvo 228/711 matches SIFT (114
 El error de localización de plantilla compara el centro de la caja devuelta con el centro proyectado de la región original. Tras rotar y escalar, la plantilla continúa siendo cuadrada y de tamaño fijo, por lo que este error es una referencia aproximada, no la coincidencia exacta de los contornos transformados.
 
 La tabla de la wiki explica la relación entre candidatos retenidos y precisión. Para una decisión real hay que considerar el tipo de descriptor, la escena, el coste y la consistencia geométrica posterior.
+
+## RANSAC y homografía entre imágenes (6.4)
+
+El segundo ejemplo estima una homografía para el plano proyectado y para una escena con fondo y objeto cercano. Distingue outliers de una homografía dominante de correspondencias que pueden ser válidas en otro plano.
+
+```bash
+OpenCV/.venv/bin/python OpenCV/16_matching_homografia/python/4_ransac_homografia.py
+cmake -S OpenCV/16_matching_homografia/cpp -B /tmp/cv-6-4
+cmake --build /tmp/cv-6-4 --target opencv_16_ransac_homografia
+/tmp/cv-6-4/opencv_16_ransac_homografia /tmp/cv-6-4-cpp
+```
+
+Python genera las figuras y el CSV; C++17 escribe entradas y métricas equivalentes. Consulta [README_6_4](README_6_4.md) para interpretar umbrales, salidas y límites. Las imágenes son sintéticas y sus transformaciones conocidas se usan solo como referencia de evaluación.

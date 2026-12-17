@@ -97,3 +97,16 @@ cmake --build /tmp/cv-6-3 --target opencv_16_matching_homografia
 ```
 
 Python produce las figuras y el CSV; C++17 produce las imágenes de entrada y métricas equivalentes. El [README de matching](16_matching_homografia/README.md) explica las salidas y aclara que la transformación de referencia solo etiqueta la escena; no hay estimación geométrica hasta 6.4.
+
+## RANSAC y homografía (subapartado 6.4)
+
+Compara la estimación robusta en un plano transformado y en una escena con paralaje; incluye los resultados para SIFT/ORB y un barrido de umbral:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/16_matching_homografia/python/4_ransac_homografia.py
+cmake -S OpenCV/16_matching_homografia/cpp -B /tmp/cv-6-4
+cmake --build /tmp/cv-6-4 --target opencv_16_ransac_homografia
+/tmp/cv-6-4/opencv_16_ransac_homografia /tmp/cv-6-4-cpp
+```
+
+Python genera las figuras y C++17 las entradas y métricas. El [README del ejemplo](16_matching_homografia/README_6_4.md) explica los casos sintéticos y por qué un match verdadero en otro plano puede ser outlier de la homografía dominante.
