@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="470" viewBox="0 0 1080 470" role="img" aria-labelledby="title desc">
+  <title id="title">Imagen RGB-D, nube de puntos y malla triangular</title>
+  <desc id="desc">Tres representaciones conceptuales de una misma escena. RGB-D mantiene una rejilla por píxel con color y profundidad; la nube muestra muestras 3D coloreadas sin caras; la malla conecta vértices mediante triángulos.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f7ff"/><stop offset="1" stop-color="#e8f4f3"/></linearGradient>
+    <linearGradient id="depth" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2849a4"/><stop offset=".52" stop-color="#35a5ba"/><stop offset="1" stop-color="#f3cb62"/></linearGradient>
+    <linearGradient id="sphere" gradientUnits="userSpaceOnUse" x1="440" y1="300" x2="640" y2="160"><stop offset="0" stop-color="#315bd5"/><stop offset=".48" stop-color="#18a5a1"/><stop offset="1" stop-color="#f0aa39"/></linearGradient>
+    <linearGradient id="mesh" gradientUnits="userSpaceOnUse" x1="785" y1="300" x2="990" y2="160"><stop offset="0" stop-color="#315bd5"/><stop offset=".48" stop-color="#18a5a1"/><stop offset="1" stop-color="#f0aa39"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#233b58" flood-opacity=".12"/></filter>
+    <clipPath id="depthClip"><rect x="72" y="178" width="112" height="112" rx="8"/></clipPath>
+    <clipPath id="cloudClip"><ellipse cx="540" cy="233" rx="102" ry="70"/></clipPath>
+    <clipPath id="meshClip"><ellipse cx="885" cy="233" rx="102" ry="70"/></clipPath>
+  </defs>
+  <rect width="1080" height="470" rx="24" fill="url(#bg)"/>
+  <text x="540" y="49" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="25" font-weight="700" fill="#18324b">Tres representaciones de una escena 3D</text>
+  <text x="540" y="76" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="14" fill="#557086">Cada una organiza la información de forma distinta</text>
+
+  <g filter="url(#shadow)">
+    <rect x="38" y="103" width="310" height="318" rx="18" fill="#fff"/>
+    <rect x="385" y="103" width="310" height="318" rx="18" fill="#fff"/>
+    <rect x="732" y="103" width="310" height="318" rx="18" fill="#fff"/>
+  </g>
+  <g font-family="Inter,Arial,sans-serif" fill="#18324b">
+    <text x="193" y="139" text-anchor="middle" font-size="18" font-weight="700">Imagen RGB-D</text>
+    <text x="540" y="139" text-anchor="middle" font-size="18" font-weight="700">Nube de puntos</text>
+    <text x="887" y="139" text-anchor="middle" font-size="18" font-weight="700">Malla triangular</text>
+  </g>
+
+  <!-- RGB grid -->
+  <g transform="translate(72 178)">
+    <rect width="112" height="112" rx="8" fill="#dce7ed"/>
+    <rect x="10" y="10" width="92" height="92" rx="4" fill="#8ba8bc"/>
+    <path d="M10 72 L36 49 L55 67 L77 36 L102 63 V102 H10Z" fill="#d68f58"/>
+    <path d="M10 82 L43 62 L67 82 L91 52 L102 60 V102 H10Z" fill="#537b78"/>
+    <g stroke="#fff" stroke-opacity=".75" stroke-width="1">
+      <path d="M28 10V102 M47 10V102 M66 10V102 M85 10V102 M10 28H102 M10 47H102 M10 66H102 M10 85H102"/>
+    </g>
+  </g>
+  <text x="128" y="309" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#587185">RGB</text>
+
+  <!-- Depth grid -->
+  <g clip-path="url(#depthClip)">
+    <rect x="72" y="178" width="112" height="112" fill="url(#depth)"/>
+    <path d="M82 250 L108 227 L127 245 L149 216 L174 241 V280 H82Z" fill="#eed36d" opacity=".8"/>
+    <path d="M82 260 L113 241 L136 260 L160 230 L174 239 V280 H82Z" fill="#ee8d56" opacity=".78"/>
+  </g>
+  <g stroke="#fff" stroke-opacity=".72" stroke-width="1">
+    <path d="M94 178V290 M116 178V290 M138 178V290 M160 178V290 M72 200H184 M72 222H184 M72 244H184 M72 266H184"/>
+  </g>
+  <text x="240" y="197" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="#587185">Profundidad</text>
+  <rect x="236" y="207" width="16" height="71" rx="8" fill="url(#depth)"/>
+  <text x="260" y="218" font-family="Inter,Arial,sans-serif" font-size="11" fill="#587185">lejos</text>
+  <text x="260" y="278" font-family="Inter,Arial,sans-serif" font-size="11" fill="#587185">cerca</text>
+  <text x="193" y="329" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#31536b">Rejilla 2D por píxel</text>
+  <text x="193" y="351" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" fill="#587185">color + medida de profundidad</text>
+  <text x="193" y="372" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" fill="#587185">píxeles válidos según el sensor</text>
+
+  <!-- Point cloud, no connecting edges -->
+  <ellipse cx="540" cy="233" rx="105" ry="73" fill="#f2f7fa"/>
+  <g clip-path="url(#cloudClip)" fill="url(#sphere)" stroke="#fff" stroke-width="1.5">
+    <circle cx="450" cy="230" r="6"/><circle cx="462" cy="204" r="6"/><circle cx="478" cy="187" r="6"/><circle cx="498" cy="173" r="6"/><circle cx="522" cy="166" r="6"/><circle cx="548" cy="164" r="6"/><circle cx="574" cy="169" r="6"/><circle cx="598" cy="181" r="6"/><circle cx="617" cy="199" r="6"/><circle cx="630" cy="222" r="6"/>
+    <circle cx="448" cy="250" r="6"/><circle cx="467" cy="238" r="6"/><circle cx="484" cy="219" r="6"/><circle cx="503" cy="204" r="6"/><circle cx="527" cy="196" r="6"/><circle cx="552" cy="194" r="6"/><circle cx="578" cy="199" r="6"/><circle cx="600" cy="213" r="6"/><circle cx="619" cy="232" r="6"/><circle cx="630" cy="253" r="6"/>
+    <circle cx="458" cy="273" r="6"/><circle cx="476" cy="260" r="6"/><circle cx="495" cy="247" r="6"/><circle cx="519" cy="238" r="6"/><circle cx="543" cy="235" r="6"/><circle cx="567" cy="240" r="6"/><circle cx="589" cy="250" r="6"/><circle cx="610" cy="266" r="6"/><circle cx="620" cy="280" r="6"/>
+    <circle cx="480" cy="291" r="6"/><circle cx="502" cy="280" r="6"/><circle cx="527" cy="274" r="6"/><circle cx="553" cy="274" r="6"/><circle cx="578" cy="282" r="6"/><circle cx="596" cy="294" r="6"/>
+  </g>
+  <text x="540" y="329" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#31536b">Muestras en (x, y, z)</text>
+  <text x="540" y="351" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" fill="#587185">atributos opcionales por punto</text>
+  <text x="540" y="372" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" fill="#587185">sin caras ni conectividad implícita</text>
+
+  <!-- Triangle mesh -->
+  <ellipse cx="885" cy="233" rx="105" ry="73" fill="#f2f7fa"/>
+  <g clip-path="url(#meshClip)" fill="url(#mesh)" fill-opacity=".48" stroke="#3b7187" stroke-width="1.5">
+    <path d="M780 233 L810 195 L837 225Z M810 195 L851 177 L837 225Z M851 177 L891 166 L879 215Z M891 166 L930 177 L915 222Z M930 177 L962 201 L945 239Z M962 201 L990 235 L945 239Z"/>
+    <path d="M780 233 L837 225 L811 264Z M837 225 L879 215 L868 260Z M879 215 L915 222 L910 265Z M915 222 L945 239 L949 278Z M945 239 L990 235 L974 275Z"/>
+    <path d="M811 264 L837 225 L868 260Z M811 264 L842 294 L868 260Z M868 260 L910 265 L888 302Z M868 260 L888 302 L842 294Z M910 265 L949 278 L930 306Z M910 265 L930 306 L888 302Z M949 278 L974 275 L960 302Z"/>
+  </g>
+  <g fill="#244c66">
+    <circle cx="780" cy="233" r="3"/><circle cx="810" cy="195" r="3"/><circle cx="837" cy="225" r="3"/><circle cx="851" cy="177" r="3"/><circle cx="879" cy="215" r="3"/><circle cx="891" cy="166" r="3"/><circle cx="915" cy="222" r="3"/><circle cx="930" cy="177" r="3"/><circle cx="945" cy="239" r="3"/><circle cx="962" cy="201" r="3"/><circle cx="990" cy="235" r="3"/><circle cx="811" cy="264" r="3"/><circle cx="842" cy="294" r="3"/><circle cx="868" cy="260" r="3"/><circle cx="888" cy="302" r="3"/><circle cx="910" cy="265" r="3"/><circle cx="930" cy="306" r="3"/><circle cx="949" cy="278" r="3"/><circle cx="960" cy="302" r="3"/><circle cx="974" cy="275" r="3"/>
+  </g>
+  <text x="887" y="329" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="#31536b">Vértices + caras</text>
+  <text x="887" y="351" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" fill="#587185">triángulos conectan los vértices</text>
+  <text x="887" y="372" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" fill="#587185">la superficie queda representada</text>
+  <text x="540" y="447" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" fill="#6b8494">Esquema conceptual: en un sensor real, RGB y profundidad requieren correspondencia espacial conocida.</text>
+</svg>
