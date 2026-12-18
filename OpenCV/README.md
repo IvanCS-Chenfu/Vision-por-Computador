@@ -149,3 +149,16 @@ cmake --build /tmp/cv-7-3 --target flujo_optico_denso
 ```
 
 Consulta el [README del ejemplo 7.3](17_flujo_optico/README_7_3.md) para interpretar figuras, CSV y cobertura.
+
+## Correspondencia estéreo y mapas de disparidad (subapartado 8.3)
+
+Compara StereoBM y StereoSGBM en un par rectificado con disparidad conocida, regiones de baja textura/repetición y oclusiones:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/19_estereo/python/3_correspondencia_estereo.py
+cmake -S OpenCV/19_estereo/cpp -B /tmp/cv-8-3
+cmake --build /tmp/cv-8-3 --target correspondencia_estereo
+/tmp/cv-8-3/correspondencia_estereo OpenCV/assets/19_estereo
+```
+
+Consulta el [README del ejemplo 8.3](19_estereo/README_8_3.md) para interpretar escalas, máscaras y métricas.

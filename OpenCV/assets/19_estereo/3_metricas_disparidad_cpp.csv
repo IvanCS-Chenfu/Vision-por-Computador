@@ -1,0 +1,5 @@
+metodo,tamano_ventana_px,rango_disparidad_px,muestras_referencia,cobertura_pct,error_medio_px,error_p90_px,acierto_1px_pct_referencia
+StereoBM,5,0..31,82744,83.905782,0.082315,0.125000,83.601228
+StereoSGBM,5,0..31,82744,98.653679,0.028507,0.000000,98.281446
+StereoBM,11,0..31,82744,83.029585,0.052866,0.062500,82.770956
+StereoSGBM,11,0..31,82744,98.584792,0.038981,0.000000,98.055448
