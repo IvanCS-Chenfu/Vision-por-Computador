@@ -162,3 +162,16 @@ cmake --build /tmp/cv-8-3 --target correspondencia_estereo
 ```
 
 Consulta el [README del ejemplo 8.3](19_estereo/README_8_3.md) para interpretar escalas, máscaras y métricas.
+
+## Triangulación, profundidad e incertidumbre (subapartado 8.4)
+
+Reproyecta disparidad a 3D con `Q`, triangula puntos aislados y compara el error al perturbar disparidad y calibración:
+
+```bash
+OpenCV/.venv/bin/python OpenCV/19_estereo/python/4_triangulacion_y_profundidad.py
+cmake -S OpenCV/19_estereo/cpp -B /tmp/cv-8-4
+cmake --build /tmp/cv-8-4 --target triangulacion_y_profundidad
+/tmp/cv-8-4/triangulacion_y_profundidad OpenCV/assets/19_estereo
+```
+
+Consulta el [README del ejemplo 8.4](19_estereo/README_8_4.md) para interpretar unidades, máscaras, métricas y nubes PLY.

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="900" height="520" fill="#fbfcfe"/>
+<text x="450" y="38" text-anchor="middle" font-family="sans-serif" font-size="23" font-weight="bold" fill="#243247">Triangulación: la incertidumbre crece con la distancia</text>
+<line x1="180" y1="435" x2="700" y2="435" stroke="#34495e" stroke-width="4"/>
+<circle cx="300" cy="435" r="9" fill="#1777b8"/><circle cx="580" cy="435" r="9" fill="#e67e22"/>
+<text x="285" y="468" font-family="sans-serif" font-size="16" fill="#1777b8">Cámara izquierda</text>
+<text x="565" y="468" font-family="sans-serif" font-size="16" fill="#bd6415">Cámara derecha</text>
+<line x1="300" y1="455" x2="580" y2="455" stroke="#34495e" stroke-width="1.5"/><line x1="300" y1="448" x2="300" y2="462" stroke="#34495e"/><line x1="580" y1="448" x2="580" y2="462" stroke="#34495e"/>
+<text x="440" y="480" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#34495e">baseline B</text>
+<polygon points="300,435 438,210 456,220" fill="#f2c94c" opacity=".28"/>
+<line x1="300" y1="435" x2="448" y2="215" stroke="#1777b8" stroke-width="2.5"/>
+<line x1="580" y1="435" x2="448" y2="215" stroke="#e67e22" stroke-width="2.5"/>
+<circle cx="448" cy="215" r="7" fill="#2a9d8f"/><text x="466" y="210" font-family="sans-serif" font-size="16" fill="#176f65">punto cercano</text>
+<line x1="300" y1="435" x2="412" y2="90" stroke="#1777b8" stroke-width="2.5"/>
+<line x1="580" y1="435" x2="412" y2="90" stroke="#e67e22" stroke-width="2.5"/>
+<line x1="580" y1="435" x2="397" y2="96" stroke="#bd6415" stroke-width="1.5" stroke-dasharray="7,6"/>
+<line x1="580" y1="435" x2="427" y2="84" stroke="#bd6415" stroke-width="1.5" stroke-dasharray="7,6"/>
+<polygon points="401,84 425,84 425,98 401,98" fill="#e76f51" opacity=".32"/>
+<circle cx="412" cy="90" r="7" fill="#2a9d8f"/><text x="430" y="82" font-family="sans-serif" font-size="16" fill="#176f65">punto lejano</text>
+<text x="596" y="155" font-family="sans-serif" font-size="15" fill="#9a4f18">rayo dentro del margen</text>
+<text x="596" y="176" font-family="sans-serif" font-size="15" fill="#9a4f18">de error de imagen</text>
+<text x="60" y="110" font-family="sans-serif" font-size="16" fill="#34495e">Una incertidumbre angular similar</text>
+<text x="60" y="133" font-family="sans-serif" font-size="16" fill="#34495e">produce más dispersión en Z</text>
+<text x="60" y="156" font-family="sans-serif" font-size="16" fill="#34495e">cuando los rayos son casi paralelos.</text>
+<line x1="62" y1="188" x2="100" y2="188" stroke="#1777b8" stroke-width="3"/><text x="110" y="194" font-family="sans-serif" font-size="14" fill="#34495e">rayo izquierda</text>
+<line x1="62" y1="214" x2="100" y2="214" stroke="#e67e22" stroke-width="3"/><text x="110" y="220" font-family="sans-serif" font-size="14" fill="#34495e">rayo derecha</text>
+<line x1="62" y1="240" x2="100" y2="240" stroke="#bd6415" stroke-width="2" stroke-dasharray="7,6"/><text x="110" y="246" font-family="sans-serif" font-size="14" fill="#34495e">correspondencia ± error</text>
+<text x="450" y="510" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#586779">Esquema cualitativo: la triangulación requiere correspondencia y geometría de cámara calibrada.</text>
+</svg>

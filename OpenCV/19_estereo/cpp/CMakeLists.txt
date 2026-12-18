@@ -14,3 +14,7 @@ target_link_libraries(calibracion_estereo PRIVATE ${OpenCV_LIBS})
 add_executable(correspondencia_estereo 3_correspondencia_estereo.cpp)
 target_include_directories(correspondencia_estereo PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(correspondencia_estereo PRIVATE ${OpenCV_LIBS})
+
+add_executable(triangulacion_y_profundidad 4_triangulacion_y_profundidad.cpp)
+target_include_directories(triangulacion_y_profundidad PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(triangulacion_y_profundidad PRIVATE ${OpenCV_LIBS})
