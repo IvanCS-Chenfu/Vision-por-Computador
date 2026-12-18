@@ -43,3 +43,39 @@ Para mostrar la nube y las normales:
 ```
 
 Ambas implementaciones aceptan `--salida CARPETA` para cambiar el destino de los archivos generados. No necesitan datasets externos.
+
+## Subapartado 1.2 — Sistemas de coordenadas y transformaciones
+
+El ejemplo usa una nube asimétrica de cinco puntos en el marco local C y dos transformaciones rígidas: `T_BC` lleva coordenadas de C a B y `T_AB` lleva de B a A. Comprueba que transformar en dos pasos coincide con `T_AC = T_AB @ T_BC`, aplica la inversa para recuperar la nube y verifica que cambiar el orden da otro resultado. La convención es mano derecha, metros y vectores columna.
+
+### Python
+
+Desde esta carpeta:
+
+```bash
+../../.venv/bin/python 2_transformaciones_marcos.py
+```
+
+Se escriben las nubes antes y después de la transformación y la matriz `T_AC` dentro de `salidas/`. Las aserciones comprueban composición, inversión, ortonormalidad y orientación de la rotación. Para abrir el visor con la nube expresada en A y los marcos A y C:
+
+```bash
+../../.venv/bin/python 2_transformaciones_marcos.py --visualizar
+```
+
+### C++
+
+Desde esta carpeta y con el entorno C++ descrito en el [README de Nubes de puntos](../../README.md):
+
+```bash
+LIBROOT="$(realpath ../../.deps/libcxx-runtime/usr)"
+LIBCXX="$LIBROOT/lib/x86_64-linux-gnu"
+OPEN3D="$(realpath ../../.deps/open3d-devel-linux-x86_64-cxx11-abi-0.19.0)"
+cmake -S . -B build-transformaciones \
+  -DOpen3D_ROOT="$OPEN3D" \
+  -DCMAKE_EXE_LINKER_FLAGS="-Wl,--no-as-needed -L$LIBCXX -Wl,-rpath,$LIBCXX -lc++ -lc++abi -lunwind -Wl,--as-needed"
+cmake --build build-transformaciones --target transformaciones_marcos --parallel
+LD_LIBRARY_PATH="$LIBCXX:$LIBROOT/lib/llvm-18/lib:$OPEN3D/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+  ./build-transformaciones/transformaciones_marcos
+```
+
+Para mostrar la transformación en el visor, añade `--visualizar` al último comando. Ambas versiones generan los mismos nombres de archivo y valores; no requieren datasets externos.

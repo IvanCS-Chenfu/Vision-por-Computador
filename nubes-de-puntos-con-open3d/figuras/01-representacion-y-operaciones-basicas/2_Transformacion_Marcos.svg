@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="650" viewBox="0 0 1120 650" role="img" aria-labelledby="title desc">
+  <title id="title">Transformación de puntos entre marcos locales y global</title>
+  <desc id="desc">Tres marcos de coordenadas C, B y A se relacionan mediante T_BC y T_AB. Un punto cambia de coordenadas desde C hasta A. Se muestran composición, transformación rígida e inversa.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#344054"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d92d20"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#039855"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1570ef"/></marker>
+    <style>
+      text { font-family: Inter, Arial, sans-serif; fill: #101828; }
+      .title { font-size: 30px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #475467; }
+      .frame { font-size: 22px; font-weight: 700; }
+      .caption { font-size: 14px; fill: #475467; }
+      .axis-label { font-size: 15px; font-weight: 700; }
+      .formula { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 17px; }
+      .small { font-size: 14px; fill: #344054; }
+    </style>
+  </defs>
+  <rect width="1120" height="650" rx="20" fill="#f8fafc"/>
+  <text x="52" y="58" class="title">Una nube, varios sistemas de coordenadas</text>
+  <text x="52" y="88" class="subtitle">Cada transformación declara el marco de origen y el marco de destino.</text>
+
+  <rect x="42" y="118" width="1036" height="300" rx="16" fill="#ffffff" stroke="#d0d5dd"/>
+  <text x="130" y="157" class="frame">C · sensor</text>
+  <text x="510" y="157" class="frame">B · robot</text>
+  <text x="875" y="157" class="frame">A · mundo</text>
+
+  <!-- Ejes locales de C -->
+  <circle cx="180" cy="315" r="5" fill="#101828"/>
+  <line x1="180" y1="315" x2="270" y2="315" stroke="#d92d20" stroke-width="4" marker-end="url(#arrow-red)"/>
+  <line x1="180" y1="315" x2="145" y2="245" stroke="#039855" stroke-width="4" marker-end="url(#arrow-green)"/>
+  <line x1="180" y1="315" x2="180" y2="220" stroke="#1570ef" stroke-width="4" marker-end="url(#arrow-blue)"/>
+  <text x="277" y="320" class="axis-label" fill="#d92d20">xC</text>
+  <text x="125" y="238" class="axis-label" fill="#039855">yC</text>
+  <text x="187" y="221" class="axis-label" fill="#1570ef">zC</text>
+  <circle cx="224" cy="274" r="8" fill="#7f56d9"/>
+  <text x="235" y="270" class="small">pC</text>
+
+  <!-- Marco B, dibujado con orientación distinta -->
+  <circle cx="565" cy="315" r="5" fill="#101828"/>
+  <line x1="565" y1="315" x2="625" y2="370" stroke="#d92d20" stroke-width="4" marker-end="url(#arrow-red)"/>
+  <line x1="565" y1="315" x2="500" y2="370" stroke="#039855" stroke-width="4" marker-end="url(#arrow-green)"/>
+  <line x1="565" y1="315" x2="565" y2="225" stroke="#1570ef" stroke-width="4" marker-end="url(#arrow-blue)"/>
+  <text x="632" y="381" class="axis-label" fill="#d92d20">xB</text>
+  <text x="476" y="383" class="axis-label" fill="#039855">yB</text>
+  <text x="572" y="226" class="axis-label" fill="#1570ef">zB</text>
+  <circle cx="598" cy="283" r="8" fill="#7f56d9"/>
+  <text x="610" y="280" class="small">pB</text>
+
+  <!-- Marco A -->
+  <circle cx="925" cy="315" r="5" fill="#101828"/>
+  <line x1="925" y1="315" x2="1015" y2="315" stroke="#d92d20" stroke-width="4" marker-end="url(#arrow-red)"/>
+  <line x1="925" y1="315" x2="890" y2="245" stroke="#039855" stroke-width="4" marker-end="url(#arrow-green)"/>
+  <line x1="925" y1="315" x2="925" y2="220" stroke="#1570ef" stroke-width="4" marker-end="url(#arrow-blue)"/>
+  <text x="1022" y="320" class="axis-label" fill="#d92d20">xA</text>
+  <text x="870" y="238" class="axis-label" fill="#039855">yA</text>
+  <text x="932" y="221" class="axis-label" fill="#1570ef">zA</text>
+  <circle cx="963" cy="270" r="8" fill="#7f56d9"/>
+  <text x="975" y="267" class="small">pA</text>
+
+  <line x1="310" y1="287" x2="438" y2="287" stroke="#344054" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="332" y="255" width="90" height="27" rx="7" fill="#eef4ff"/>
+  <text x="346" y="274" class="small">T<tspan baseline-shift="sub" font-size="11">BC</tspan></text>
+  <text x="315" y="313" class="caption">C → B</text>
+
+  <line x1="682" y1="287" x2="810" y2="287" stroke="#344054" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="704" y="255" width="90" height="27" rx="7" fill="#eef4ff"/>
+  <text x="718" y="274" class="small">T<tspan baseline-shift="sub" font-size="11">AB</tspan></text>
+  <text x="687" y="313" class="caption">B → A</text>
+
+  <text x="70" y="390" class="caption">Esquema conceptual: las orientaciones y posiciones ilustran marcos, no una geometría medida.</text>
+
+  <rect x="42" y="440" width="1036" height="166" rx="16" fill="#eef4ff" stroke="#b2ccff"/>
+  <text x="70" y="478" class="frame">Composición con vectores columna</text>
+  <text x="70" y="516" class="formula">pA = T_AB · T_BC · pC</text>
+  <text x="560" y="516" class="formula">T_AC = T_AB · T_BC</text>
+  <text x="70" y="554" class="formula">T = [ R  t ]</text>
+  <text x="70" y="580" class="formula">    [ 0  1 ]</text>
+  <text x="340" y="559" class="small">T_AB lleva coordenadas de B a A; T_BC lleva de C a B.</text>
+  <text x="340" y="584" class="small">Para volver: T_AC⁻¹ = [ Rᵀ  −Rᵀt ; 0  1 ].</text>
+  <text x="766" y="559" class="small">Convención del ejemplo:</text>
+  <text x="766" y="584" class="small">mano derecha · metros · origen/destino explícitos</text>
+</svg>
