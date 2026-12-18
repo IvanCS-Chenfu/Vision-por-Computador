@@ -64,6 +64,16 @@ Se escriben las nubes antes y después de la transformación y la matriz `T_AC` 
 
 El visor requiere una sesión gráfica con OpenGL disponible. Las comprobaciones numéricas y la escritura de archivos funcionan sin abrirlo.
 
+### Render PNG sin ventana interactiva
+
+Para generar una imagen con la nube y los ejes en los marcos C, B y A, sin abrir el visor:
+
+```bash
+../../.venv/bin/python 2_renderizar_transformaciones.py
+```
+
+El script emplea `OffscreenRenderer` y guarda `2_Transformacion_Visualizacion.png` en la carpeta de figuras del apartado. Configura EGL surfaceless antes de importar Open3D; no requiere una sesión X11/Wayland.
+
 ### C++
 
 Desde esta carpeta y con el entorno C++ descrito en el [README de Nubes de puntos](../../README.md):
