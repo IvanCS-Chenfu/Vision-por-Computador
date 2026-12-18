@@ -6,3 +6,7 @@ find_package(OpenCV REQUIRED)
 add_executable(opencv_19_estereo main.cpp)
 target_include_directories(opencv_19_estereo PRIVATE ${OpenCV_INCLUDE_DIRS})
 target_link_libraries(opencv_19_estereo PRIVATE ${OpenCV_LIBS})
+
+add_executable(calibracion_estereo 2_calibracion_estereo.cpp)
+target_include_directories(calibracion_estereo PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(calibracion_estereo PRIVATE ${OpenCV_LIBS})

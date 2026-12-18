@@ -1,0 +1,4 @@
+medicion,pares_de_esquinas,baseline_real_mm,baseline_estimado_mm,roi_comun_pct_imagen,rms_mono_camara_1_px,rms_mono_camara_2_px,rms_estereo_px,residuo_vertical_mediana_px,residuo_vertical_p90_px
+sincro_sin_rectificar_descriptivo,756,120.0833,119.7969,70.5264,0.170153,0.172723,0.175477,1.298859,3.202957
+sincro_rectificado,756,120.0833,119.7969,70.5264,0.170153,0.172723,0.175477,0.088760,0.295952
+desfase_una_pose_rectificado,756,120.0833,119.7969,70.5264,0.170153,0.172723,0.175477,23.318008,86.499657

@@ -1,19 +1,23 @@
-# Rectificación, disparidad y profundidad
+# Estéreo, disparidad y profundidad
 
-Código didáctico asociado al apartado correspondiente de la wiki. Las versiones Python y C++ persiguen el mismo objetivo conceptual; no tienen por qué ser traducciones línea por línea.
+Recursos del apartado de geometría estéreo de la [wiki de Visión 2D](https://github.com/IvanCS-Chenfu/Vision-por-Computador/wiki/Vision-2D-movimiento-y-estereo#82-calibracion-estereo-y-rectificacion).
 
-## Ejecutar Python
+## Calibración estéreo y rectificación (8.2)
 
-```bash
-python3 19_estereo/python/main.py
-```
+El ejemplo genera cámaras y un tablero sintéticos con parámetros conocidos, calibra el par, rectifica una captura sincronizada y mide la alineación epipolar. El [README de 8.2](README_8_2.md) explica el flujo, las salidas y los límites de la demostración.
 
-## Compilar C++
+Desde la raíz del repositorio, ejecuta Python con `opencv-python-headless` y `numpy` instalados:
 
 ```bash
-cmake -S 19_estereo/cpp -B build/19_estereo
-cmake --build build/19_estereo
-./build/19_estereo/opencv_19_estereo
+python3 OpenCV/19_estereo/python/2_calibracion_estereo.py
 ```
 
-> Ajusta los nombres/rutas de entrada descritos en el código. Las imágenes y vídeos seleccionados para la wiki se guardarán en `../assets/19_estereo/` cuando se prepare la fase visual.
+Para compilar el ejemplo C++17:
+
+```bash
+cmake -S OpenCV/19_estereo/cpp -B /tmp/cv-8-2
+cmake --build /tmp/cv-8-2 --target calibracion_estereo
+/tmp/cv-8-2/calibracion_estereo OpenCV/assets/19_estereo
+```
+
+Ambas implementaciones escriben sus resultados en `OpenCV/assets/19_estereo/`; los CSV distinguen el lenguaje y el build de OpenCV.
