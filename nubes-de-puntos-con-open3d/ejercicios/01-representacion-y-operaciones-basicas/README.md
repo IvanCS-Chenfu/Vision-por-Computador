@@ -62,6 +62,8 @@ Se escriben las nubes antes y después de la transformación y la matriz `T_AC` 
 ../../.venv/bin/python 2_transformaciones_marcos.py --visualizar
 ```
 
+El visor requiere una sesión gráfica con OpenGL disponible. Las comprobaciones numéricas y la escritura de archivos funcionan sin abrirlo.
+
 ### C++
 
 Desde esta carpeta y con el entorno C++ descrito en el [README de Nubes de puntos](../../README.md):
@@ -79,3 +81,5 @@ LD_LIBRARY_PATH="$LIBCXX:$LIBROOT/lib/llvm-18/lib:$OPEN3D/lib${LD_LIBRARY_PATH:+
 ```
 
 Para mostrar la transformación en el visor, añade `--visualizar` al último comando. Ambas versiones generan los mismos nombres de archivo y valores; no requieren datasets externos.
+
+El modo gráfico requiere una sesión con OpenGL disponible. Si se ejecuta en un servidor sin pantalla, usa los comandos sin `--visualizar` para realizar las comprobaciones numéricas.
