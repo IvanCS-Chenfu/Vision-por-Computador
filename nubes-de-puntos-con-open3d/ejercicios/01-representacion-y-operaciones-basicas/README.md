@@ -6,16 +6,16 @@ Los programas generan una esfera unitaria muestreada de forma determinista. Cada
 
 ### Python
 
-Requiere Python 3 y Open3D 0.19 o compatible. Desde esta carpeta:
+Requiere Python 3 y Open3D 0.19 o compatible. Crea el entorno según el [README de Nubes de puntos](../../README.md). Desde esta carpeta:
 
 ```bash
-python3 1_inspeccionar_nube.py
+../../.venv/bin/python 1_inspeccionar_nube.py
 ```
 
 Los archivos se crean en `salidas/`. Para abrir la nube coloreada y dibujar sus normales en el visor:
 
 ```bash
-python3 1_inspeccionar_nube.py --visualizar
+../../.venv/bin/python 1_inspeccionar_nube.py --visualizar
 ```
 
 ### C++
@@ -23,12 +23,18 @@ python3 1_inspeccionar_nube.py --visualizar
 Requiere un compilador C++17, CMake 3.24 o posterior y una instalación de desarrollo de Open3D 0.19 o compatible.
 
 ```bash
-cmake -S . -B build
+LIBROOT="$(realpath ../../.deps/libcxx-runtime/usr)"
+LIBCXX="$LIBROOT/lib/x86_64-linux-gnu"
+OPEN3D="$(realpath ../../.deps/open3d-devel-linux-x86_64-cxx11-abi-0.19.0)"
+cmake -S . -B build \
+  -DOpen3D_ROOT="$OPEN3D" \
+  -DCMAKE_EXE_LINKER_FLAGS="-Wl,--no-as-needed -L$LIBCXX -Wl,-rpath,$LIBCXX -lc++ -lc++abi -lunwind -Wl,--as-needed"
 cmake --build build --parallel
-./build/inspeccionar_nube
+LD_LIBRARY_PATH="$LIBCXX:$LIBROOT/lib/llvm-18/lib:$OPEN3D/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+  ./build/inspeccionar_nube
 ```
 
-Si CMake no encuentra Open3D automáticamente, vuelve a configurar indicando su prefijo de instalación: `cmake -S . -B build -DOpen3D_ROOT=/ruta/a/Open3D`.
+El paquete de desarrollo y la ruta de `Open3D_ROOT` se describen en el [README de Nubes de puntos](../../README.md).
 
 Para mostrar la nube y las normales:
 
