@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+  <title id="title">De dos capturas registradas a una nube fusionada y una malla</title>
+  <desc id="desc">Dos capturas parciales se transforman al mismo marco, se acumulan y se reducen por voxeles antes de estimar triángulos mediante Ball Pivoting. En una ruta alternativa, TSDF integra imágenes RGB-D, calibración y poses de cámara.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#526174"/>
+    </marker>
+    <style>
+      .box{fill:#f7f9fc;stroke:#9aa8b8;stroke-width:2;rx:14}
+      .title{font:600 19px sans-serif;fill:#172033}
+      .label{font:15px sans-serif;fill:#344054}
+      .small{font:13px sans-serif;fill:#526174}
+      .arrow{stroke:#526174;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      .blue{fill:#1976c9}.orange{fill:#ee9b24}.green{fill:#36a269}
+    </style>
+  </defs>
+  <rect width="1200" height="380" fill="#fff"/>
+  <text x="600" y="34" text-anchor="middle" class="title">Fusionar conserva muestras; reconstruir añade conectividad estimada</text>
+
+  <rect x="28" y="78" width="205" height="204" class="box"/>
+  <text x="130" y="108" text-anchor="middle" class="title">Capturas parciales</text>
+  <path d="M54 202 Q83 151 113 184 T168 174 T207 196" fill="none" stroke="#1976c9" stroke-width="3"/>
+  <path d="M75 230 Q104 179 134 212 T189 202 T218 224" fill="none" stroke="#ee9b24" stroke-width="3"/>
+  <g class="blue"><circle cx="59" cy="197" r="4"/><circle cx="82" cy="172" r="4"/><circle cx="106" cy="179" r="4"/><circle cx="131" cy="191" r="4"/><circle cx="157" cy="180" r="4"/><circle cx="183" cy="177" r="4"/></g>
+  <g class="orange"><circle cx="80" cy="225" r="4"/><circle cx="103" cy="200" r="4"/><circle cx="127" cy="207" r="4"/><circle cx="152" cy="219" r="4"/><circle cx="178" cy="208" r="4"/><circle cx="204" cy="205" r="4"/></g>
+  <text x="130" y="260" text-anchor="middle" class="small">marcos de cámara distintos</text>
+
+  <path d="M239 180 H280" class="arrow"/>
+  <rect x="290" y="78" width="205" height="204" class="box"/>
+  <text x="392" y="108" text-anchor="middle" class="title">Marco común</text>
+  <path d="M320 199 Q349 154 378 184 T433 174 T468 193" fill="none" stroke="#1976c9" stroke-width="3"/>
+  <path d="M328 209 Q357 164 386 194 T441 184 T476 203" fill="none" stroke="#ee9b24" stroke-width="3"/>
+  <text x="392" y="250" text-anchor="middle" class="small">aplicar poses registradas</text>
+
+  <path d="M501 180 H542" class="arrow"/>
+  <rect x="552" y="78" width="205" height="204" class="box"/>
+  <text x="654" y="108" text-anchor="middle" class="title">Nube acumulada</text>
+  <path d="M581 202 Q610 151 639 184 T694 174 T730 196" fill="none" stroke="#77869a" stroke-width="1.5"/>
+  <g fill="#1976c9"><circle cx="586" cy="197" r="4"/><circle cx="609" cy="172" r="4"/><circle cx="633" cy="179" r="4"/><circle cx="658" cy="191" r="4"/><circle cx="684" cy="180" r="4"/><circle cx="710" cy="177" r="4"/></g>
+  <g fill="#ee9b24"><circle cx="594" cy="205" r="4"/><circle cx="617" cy="180" r="4"/><circle cx="641" cy="187" r="4"/><circle cx="666" cy="199" r="4"/><circle cx="692" cy="188" r="4"/><circle cx="718" cy="185" r="4"/></g>
+  <text x="654" y="246" text-anchor="middle" class="small">puntos duplicados y ruido persisten</text>
+  <text x="654" y="266" text-anchor="middle" class="small">voxelizar reduce densidad</text>
+
+  <path d="M763 180 H804" class="arrow"/>
+  <rect x="814" y="78" width="205" height="204" class="box"/>
+  <text x="916" y="108" text-anchor="middle" class="title">Malla BPA</text>
+  <path d="M844 207 L873 165 L902 194 L931 159 L961 188 L990 170 M844 207 L902 194 L961 188 M873 165 L931 159 L990 170 M873 165 L902 194 M902 194 L931 159 M931 159 L961 188" fill="#36a269" fill-opacity=".23" stroke="#268052" stroke-width="2"/>
+  <g fill="#1976c9"><circle cx="844" cy="207" r="4"/><circle cx="873" cy="165" r="4"/><circle cx="902" cy="194" r="4"/><circle cx="931" cy="159" r="4"/><circle cx="961" cy="188" r="4"/><circle cx="990" cy="170" r="4"/></g>
+  <text x="916" y="246" text-anchor="middle" class="small">vértices conectados con triángulos</text>
+  <text x="916" y="266" text-anchor="middle" class="small">depende de normales y radios</text>
+
+  <rect x="145" y="298" width="910" height="30" fill="#eef7ff" stroke="#9aa8b8" rx="8"/>
+  <text x="600" y="318" text-anchor="middle" class="small">Ruta alternativa: TSDF integra varias imágenes RGB-D con calibración y poses para extraer una superficie.</text>
+  <text x="600" y="354" text-anchor="middle" class="label">Una malla interpola entre muestras: es una hipótesis geométrica, no nueva observación.</text>
+</svg>

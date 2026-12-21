@@ -1,0 +1,9 @@
+cmake_minimum_required(VERSION 3.24)
+project(fusionar_capturas LANGUAGES CXX)
+
+find_package(Open3D REQUIRED)
+
+add_executable(3_fusionar_capturas_y_reconstruir_superficie
+    3_fusionar_capturas_y_reconstruir_superficie.cpp)
+target_compile_features(3_fusionar_capturas_y_reconstruir_superficie PRIVATE cxx_std_17)
+target_link_libraries(3_fusionar_capturas_y_reconstruir_superficie PRIVATE Open3D::Open3D)
