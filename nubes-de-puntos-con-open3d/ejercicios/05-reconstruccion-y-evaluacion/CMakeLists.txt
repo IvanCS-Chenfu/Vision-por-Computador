@@ -7,3 +7,8 @@ add_executable(3_fusionar_capturas_y_reconstruir_superficie
     3_fusionar_capturas_y_reconstruir_superficie.cpp)
 target_compile_features(3_fusionar_capturas_y_reconstruir_superficie PRIVATE cxx_std_17)
 target_link_libraries(3_fusionar_capturas_y_reconstruir_superficie PRIVATE Open3D::Open3D)
+
+add_executable(4_diagnosticar_registro_y_residuos
+    4_diagnosticar_registro_y_residuos.cpp)
+target_compile_features(4_diagnosticar_registro_y_residuos PRIVATE cxx_std_17)
+target_link_libraries(4_diagnosticar_registro_y_residuos PRIVATE Open3D::Open3D)

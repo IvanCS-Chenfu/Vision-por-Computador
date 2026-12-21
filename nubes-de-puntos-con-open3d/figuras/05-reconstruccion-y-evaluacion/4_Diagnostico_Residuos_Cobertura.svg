@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="320" viewBox="0 0 1080 320" role="img" aria-labelledby="title desc">
+  <title id="title">Residuos y cobertura en las dos direcciones</title>
+  <desc id="desc">Tras transformar la nube fuente al marco destino, se mide la distancia de cada punto al vecino más cercano. Un umbral tau define las correspondencias. La operación se repite invirtiendo fuente y destino para revelar cobertura asimétrica.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#526174"/>
+    </marker>
+    <style>
+      .box{fill:#f7f9fc;stroke:#9aa8b8;stroke-width:2;rx:14}
+      .title{font:600 19px sans-serif;fill:#172033}
+      .label{font:15px sans-serif;fill:#344054}
+      .small{font:13px sans-serif;fill:#526174}
+      .arrow{stroke:#526174;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1080" height="320" fill="#fff"/>
+  <text x="540" y="32" text-anchor="middle" class="title">Un residuo bajo en una dirección no garantiza cobertura completa</text>
+
+  <rect x="28" y="66" width="278" height="190" class="box"/>
+  <text x="167" y="96" text-anchor="middle" class="title">Alinea los marcos</text>
+  <text x="167" y="126" text-anchor="middle" class="label">Aplica T a la nube fuente A</text>
+  <g fill="#1976c9"><circle cx="96" cy="171" r="6"/><circle cx="130" cy="159" r="6"/><circle cx="164" cy="174" r="6"/></g>
+  <g fill="#ee9b24"><circle cx="103" cy="198" r="6"/><circle cx="137" cy="184" r="6"/><circle cx="171" cy="199" r="6"/></g>
+  <text x="167" y="231" text-anchor="middle" class="small">Comparar solo en el mismo marco</text>
+
+  <path d="M314 160 H359" class="arrow"/>
+  <rect x="370" y="66" width="330" height="190" class="box"/>
+  <text x="535" y="96" text-anchor="middle" class="title">Mide vecinos más cercanos</text>
+  <circle cx="440" cy="166" r="7" fill="#1976c9"/>
+  <circle cx="583" cy="166" r="7" fill="#ee9b24"/>
+  <path d="M450 166 H571" class="arrow"/>
+  <text x="511" y="153" text-anchor="middle" class="label">dᵢ</text>
+  <path d="M440 197 H583" stroke="#d93f45" stroke-dasharray="6 5" stroke-width="2"/>
+  <text x="511" y="222" text-anchor="middle" class="small">dᵢ &lt; τ: correspondencia; τ cambia el conteo</text>
+
+  <path d="M708 160 H753" class="arrow"/>
+  <rect x="764" y="66" width="288" height="190" class="box"/>
+  <text x="908" y="96" text-anchor="middle" class="title">Invierte dirección</text>
+  <text x="908" y="130" text-anchor="middle" class="label">A → B y B → A</text>
+  <text x="908" y="161" text-anchor="middle" class="small">inliers / puntos consultados</text>
+  <text x="908" y="185" text-anchor="middle" class="small">RMSE solo si hay inliers</text>
+  <text x="908" y="220" text-anchor="middle" class="small">La cobertura puede ser asimétrica</text>
+
+  <text x="540" y="292" text-anchor="middle" class="label">Combina conteos y RMSE con mediana, p90, mapa espacial de residuos y error de pose si hay ground truth.</text>
+</svg>
