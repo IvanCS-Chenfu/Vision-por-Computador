@@ -39,3 +39,33 @@ LD_LIBRARY_PATH="$LIBCXX:$LIBROOT/lib/llvm-18/lib:$OPEN3D/lib${LD_LIBRARY_PATH:+
 ```
 
 El ejecutable escribe los mismos archivos y nombres que Python en `salidas/`. Ambos aceptan `--salida CARPETA` para cambiar el destino.
+
+## Subapartado 2.2 — Filtros de ruido y outliers
+
+Los programas generan una pared con zonas muestreadas a distinta densidad, una estructura lineal fina válida y 24 puntos aislados añadidos como ruido. Aplican dos configuraciones de filtro estadístico, dos de filtro de radio y un recorte de región de interés. El CSV informa cuántos puntos de cada clase se conservaron o rechazaron; así se pueden detectar tanto outliers retenidos como geometría válida descartada. No se necesita un dataset externo.
+
+### Python
+
+Desde esta carpeta:
+
+```bash
+../../.venv/bin/python 2_filtrar_outliers.py --salida salidas-python
+```
+
+### C++
+
+Con el entorno Open3D C++ descrito arriba, configura y compila el nuevo ejecutable:
+
+```bash
+LIBROOT="$(realpath ../../.deps/libcxx-runtime/usr)"
+LIBCXX="$LIBROOT/lib/x86_64-linux-gnu"
+OPEN3D="$(realpath ../../.deps/open3d-devel-linux-x86_64-cxx11-abi-0.19.0)"
+cmake -S . -B build \
+  -DOpen3D_ROOT="$OPEN3D" \
+  -DCMAKE_EXE_LINKER_FLAGS="-Wl,--no-as-needed -L$LIBCXX -Wl,-rpath,$LIBCXX -lc++ -lc++abi -lunwind -Wl,--as-needed"
+cmake --build build --target filtrar_outliers --parallel
+LD_LIBRARY_PATH="$LIBCXX:$LIBROOT/lib/llvm-18/lib:$OPEN3D/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+  ./build/filtrar_outliers --salida salidas-cpp
+```
+
+En cada `*_decision.ply`, los puntos verdes son retenidos por esa configuración y los rojos rechazados. El archivo `*_retenidos.ply` contiene solo la salida filtrada. `2_metricas_filtros.csv` desglosa el resultado por superficie densa, superficie dispersa, estructura fina, outlier inyectado y total. El recorte ROI es una selección espacial explícita, no un detector estadístico de ruido. Los valores elegidos ilustran compromisos de esta escena y no son umbrales universales.
