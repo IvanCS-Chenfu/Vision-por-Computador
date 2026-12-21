@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="670" viewBox="0 0 1200 670" role="img" aria-labelledby="title desc">
+  <title id="title">El vecindario determina la escala de la normal local</title>
+  <desc id="desc">Una esquina con suelo y pared muestra que un radio pequeño ajusta solo una cara, mientras que uno grande mezcla ambas. La PCA encuentra la dirección de menor variación como normal y no decide su signo.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#344054"/></marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1570ef"/></marker>
+    <style>
+      .title{font:700 30px sans-serif;fill:#101828}.subtitle{font:18px sans-serif;fill:#475467}
+      .head{font:700 21px sans-serif;fill:#344054}.body{font:17px sans-serif;fill:#475467}
+      .small{font:15px sans-serif;fill:#667085}.blue{stroke:#1570ef}.orange{stroke:#f79009}
+      .axis{stroke:#98a2b3;stroke-width:3}.point{fill:#475467}.smallCircle{fill:#eff8ff;fill-opacity:.55;stroke:#1570ef;stroke-width:3;stroke-dasharray:8 6}
+      .largeCircle{fill:#fff7ed;fill-opacity:.38;stroke:#f79009;stroke-width:3;stroke-dasharray:9 7}
+    </style>
+  </defs>
+  <rect width="1200" height="670" fill="#fff"/>
+  <text x="48" y="58" class="title">La escala del vecindario cambia la normal</text>
+  <text x="48" y="91" class="subtitle">Cada estimación local responde a los puntos que entran en su búsqueda.</text>
+
+  <rect x="38" y="125" width="710" height="465" rx="16" fill="#f8fafc" stroke="#d0d5dd" stroke-width="2"/>
+  <text x="66" y="164" class="head">Sección de una esquina: suelo y pared</text>
+  <line x1="100" y1="460" x2="500" y2="460" class="axis"/>
+  <line x1="500" y1="460" x2="500" y2="210" class="axis"/>
+  <text x="108" y="493" class="small">suelo</text><text x="516" y="228" class="small">pared</text>
+
+  <!-- Surface samples along both perpendicular faces. -->
+  <g>
+    <circle class="point" cx="130" cy="450" r="5"/><circle class="point" cx="160" cy="451" r="5"/><circle class="point" cx="190" cy="449" r="5"/><circle class="point" cx="220" cy="452" r="5"/>
+    <circle class="point" cx="250" cy="450" r="5"/><circle class="point" cx="280" cy="451" r="5"/><circle class="point" cx="310" cy="449" r="5"/><circle class="point" cx="340" cy="451" r="5"/>
+    <circle class="point" cx="370" cy="450" r="5"/><circle class="point" cx="400" cy="452" r="5"/><circle class="point" cx="430" cy="450" r="5"/><circle class="point" cx="460" cy="451" r="5"/>
+    <circle class="point" cx="499" cy="430" r="5"/><circle class="point" cx="501" cy="400" r="5"/><circle class="point" cx="498" cy="370" r="5"/><circle class="point" cx="502" cy="340" r="5"/>
+    <circle class="point" cx="499" cy="310" r="5"/><circle class="point" cx="501" cy="280" r="5"/><circle class="point" cx="498" cy="250" r="5"/><circle class="point" cx="500" cy="220" r="5"/>
+  </g>
+
+  <!-- Candidate and neighborhood scales. -->
+  <circle cx="425" cy="451" r="75" class="largeCircle"/>
+  <circle cx="425" cy="451" r="38" class="smallCircle"/>
+  <circle cx="425" cy="451" r="9" fill="#d92d20" stroke="#fff" stroke-width="3"/>
+  <line x1="425" y1="451" x2="425" y2="392" stroke="#1570ef" stroke-width="4" marker-end="url(#arrowBlue)"/>
+  <line x1="425" y1="451" x2="466" y2="410" stroke="#f79009" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="90" y="535" class="body" fill="#1570ef">Radio pequeño: usa puntos del suelo;</text>
+  <text x="90" y="560" class="body">el plano local conserva la cara, pero nota más el ruido.</text>
+  <text x="90" y="585" class="small">Radio grande: alcanza la pared y puede inclinar el ajuste hacia la arista.</text>
+  <text x="440" y="385" class="small" fill="#1570ef">normal local</text>
+  <text x="472" y="404" class="small">ajuste mezclado</text>
+  <text x="565" y="305" class="small" fill="#1570ef">radio pequeño</text>
+  <text x="565" y="330" class="small" fill="#f79009">radio grande</text>
+
+  <rect x="772" y="125" width="390" height="465" rx="16" fill="#fff" stroke="#d0d5dd" stroke-width="2"/>
+  <text x="804" y="164" class="head">¿Cómo sale la normal?</text>
+  <text x="804" y="207" class="body">1. Centrar las coordenadas vecinas.</text>
+  <text x="804" y="237" class="body">2. Analizar su covarianza (PCA).</text>
+  <text x="804" y="267" class="body">3. Tomar el eje de menor variación.</text>
+  <path d="M850 360 L1055 360" stroke="#1570ef" stroke-width="5" marker-end="url(#arrowBlue)"/>
+  <path d="M950 430 L950 300" stroke="#344054" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M950 300 L950 430" stroke="#98a2b3" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+  <text x="828" y="395" class="small">direcciones de mayor dispersión</text>
+  <text x="970" y="316" class="small">±n</text>
+  <text x="804" y="490" class="body">PCA obtiene un eje, no su sentido.</text>
+  <text x="804" y="520" class="small">Una cámara o convención debe orientar</text>
+  <text x="804" y="543" class="small">los signos de forma coherente.</text>
+
+  <rect x="38" y="610" width="1124" height="42" rx="10" fill="#fef3f2" stroke="#fecdca"/>
+  <text x="58" y="638" class="small">La densidad, el ruido, el voxel y la escala geométrica ayudan a elegir el radio; no existe un valor universal.</text>
+</svg>
