@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" role="img" aria-labelledby="title desc">
+  <title id="title">Registro global con RANSAC y refinamiento local con ICP</title>
+  <desc id="desc">Dos nubes parcialmente solapadas se alinean primero con una transformación global propuesta por RANSAC a partir de correspondencias y después se refinan con ICP point-to-point o point-to-plane a escalas progresivamente más finas. ICP necesita una inicialización cercana.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#667085"/></marker>
+    <style>
+      .title{font:700 29px sans-serif;fill:#101828}.subtitle{font:17px sans-serif;fill:#475467}
+      .head{font:700 20px sans-serif;fill:#344054}.body{font:15px sans-serif;fill:#475467}
+      .small{font:13px sans-serif;fill:#667085}.panel{fill:#f8fafc;stroke:#d0d5dd;stroke-width:2}
+      .src{fill:#1570ef;stroke:#fff;stroke-width:1}.dst{fill:#f79009;stroke:#fff;stroke-width:1}
+      .good{fill:#12b76a}.bad{fill:#f04438}.arrow{stroke:#667085;stroke-width:3;marker-end:url(#arrow)}
+      .edge{stroke:#12b76a;stroke-width:2;stroke-dasharray:6 4}.plane{stroke:#1570ef;stroke-width:3}
+    </style>
+  </defs>
+  <rect width="1200" height="590" fill="#fff"/>
+  <text x="45" y="50" class="title">RANSAC inicializa; ICP refina cerca de la solución</text>
+  <text x="45" y="80" class="subtitle">La fuente transformada debe explicar una parte coherente de la nube destino.</text>
+
+  <rect x="35" y="118" width="340" height="360" rx="16" class="panel"/>
+  <text x="58" y="158" class="head">1. Nubes y correspondencias</text>
+  <text x="58" y="190" class="small">Origen azul · destino naranja</text>
+  <path d="M73 315 C117 280 160 331 204 294 S272 306 333 272" fill="none" stroke="#98a2b3" stroke-width="3"/>
+  <circle cx="94" cy="303" r="7" class="src"/><circle cx="126" cy="295" r="7" class="src"/><circle cx="158" cy="312" r="7" class="src"/>
+  <circle cx="225" cy="276" r="7" class="dst"/><circle cx="259" cy="284" r="7" class="dst"/><circle cx="291" cy="268" r="7" class="dst"/>
+  <line x1="101" y1="303" x2="218" y2="277" class="edge"/><line x1="133" y1="295" x2="252" y2="284" class="edge"/>
+  <line x1="165" y1="312" x2="285" y2="268" stroke="#f04438" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="58" y="382" class="body">FPFH aporta pares candidatos.</text>
+  <text x="58" y="406" class="small">Algunos son falsos o ambiguos;</text>
+  <text x="58" y="428" class="small">hace falta probar consistencia.</text>
+
+  <line x1="384" y1="295" x2="421" y2="295" class="arrow"/>
+  <rect x="430" y="118" width="340" height="360" rx="16" class="panel"/>
+  <text x="453" y="158" class="head">2. RANSAC global</text>
+  <circle cx="500" cy="264" r="9" class="src"/><circle cx="560" cy="236" r="9" class="src"/><circle cx="624" cy="270" r="9" class="src"/>
+  <circle cx="650" cy="238" r="9" class="dst"/><circle cx="707" cy="209" r="9" class="dst"/><circle cx="735" cy="243" r="9" class="dst"/>
+  <line x1="500" y1="264" x2="650" y2="238" class="edge"/><line x1="560" y1="236" x2="707" y2="209" class="edge"/><line x1="624" y1="270" x2="735" y2="243" class="edge"/>
+  <text x="453" y="318" class="body">Muestrea pares, propone pose y</text>
+  <text x="453" y="342" class="body">cuenta inliers geométricos.</text>
+  <text x="453" y="390" class="small">Los chequeos descartan hipótesis</text>
+  <text x="453" y="412" class="small">incompatibles; no garantizan la</text>
+  <text x="453" y="434" class="small">solución correcta en toda escena.</text>
+
+  <line x1="779" y1="295" x2="816" y2="295" class="arrow"/>
+  <rect x="825" y="118" width="340" height="360" rx="16" class="panel"/>
+  <text x="848" y="158" class="head">3. ICP local</text>
+  <path d="M858 268 C901 243 947 273 989 249 S1060 264 1130 231" fill="none" stroke="#f79009" stroke-width="5"/>
+  <path d="M858 280 C901 255 947 285 989 261 S1060 276 1130 243" fill="none" class="plane"/>
+  <circle cx="899" cy="256" r="6" class="src"/><circle cx="965" cy="267" r="6" class="src"/><circle cx="1044" cy="252" r="6" class="src"/>
+  <line x1="899" y1="256" x2="899" y2="259" stroke="#12b76a" stroke-width="3"/><line x1="965" y1="267" x2="965" y2="270" stroke="#12b76a" stroke-width="3"/><line x1="1044" y1="252" x2="1044" y2="255" stroke="#12b76a" stroke-width="3"/>
+  <text x="848" y="318" class="body">Asocia vecinos y optimiza residuo.</text>
+  <text x="848" y="352" class="small">Point-to-point: distancia entre puntos.</text>
+  <text x="848" y="376" class="small">Point-to-plane: distancia a normales.</text>
+  <text x="848" y="420" class="small">Refina en niveles grueso y fino;</text>
+  <text x="848" y="442" class="small">necesita una pose inicial cercana.</text>
+
+  <rect x="35" y="505" width="1130" height="58" rx="12" fill="#eff8ff" stroke="#b2ddff" stroke-width="2"/>
+  <text x="58" y="540" class="body">Evaluar juntos: fitness, RMSE de inliers, correspondencias y error de pose cuando hay una verdad de terreno.</text>
+</svg>
