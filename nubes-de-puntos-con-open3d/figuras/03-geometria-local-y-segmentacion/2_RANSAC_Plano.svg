@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">RANSAC ajusta un plano mediante consenso</title>
+  <desc id="desc">RANSAC toma una muestra mínima de tres puntos, propone un plano, clasifica como inliers los puntos dentro del umbral y repite para conservar el mayor consenso.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#667085"/></marker>
+    <style>
+      .title{font:700 30px sans-serif;fill:#101828}.subtitle{font:18px sans-serif;fill:#475467}
+      .head{font:700 20px sans-serif;fill:#344054}.body{font:16px sans-serif;fill:#475467}
+      .small{font:14px sans-serif;fill:#667085}.panel{fill:#f8fafc;stroke:#d0d5dd;stroke-width:2}
+      .inlier{fill:#12b76a;stroke:#fff;stroke-width:2}.outlier{fill:#f04438;stroke:#fff;stroke-width:2}
+      .plane{stroke:#1570ef;stroke-width:4}.candidate{stroke:#f79009;stroke-width:4;stroke-dasharray:9 7}
+      .limit{stroke:#f79009;stroke-width:2;stroke-dasharray:6 6}.arrow{stroke:#667085;stroke-width:3;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="650" fill="#fff"/>
+  <text x="48" y="58" class="title">RANSAC propone modelos y compara su consenso</text>
+  <text x="48" y="91" class="subtitle">En un plano, tres puntos no colineales bastan para generar una hipótesis.</text>
+
+  <g>
+    <rect x="38" y="130" width="350" height="405" rx="16" class="panel"/>
+    <text x="64" y="170" class="head">1. Muestrear</text>
+    <line x1="70" y1="420" x2="350" y2="420" stroke="#98a2b3" stroke-width="2"/>
+    <circle cx="110" cy="418" r="8" class="inlier"/><circle cx="190" cy="416" r="8" class="inlier"/><circle cx="285" cy="422" r="8" class="inlier"/>
+    <circle cx="140" cy="402" r="7" fill="#98a2b3"/><circle cx="240" cy="430" r="7" fill="#98a2b3"/><circle cx="320" cy="370" r="7" class="outlier"/><circle cx="85" cy="330" r="7" class="outlier"/>
+    <path d="M110 418 L190 416 L285 422" fill="none" class="candidate"/>
+    <text x="66" y="462" class="body">Elegir puntos al azar y formar</text>
+    <text x="66" y="486" class="body">un modelo candidato.</text>
+
+    <line x1="397" y1="332" x2="438" y2="332" class="arrow"/>
+
+    <rect x="446" y="130" width="350" height="405" rx="16" class="panel"/>
+    <text x="472" y="170" class="head">2. Contar inliers</text>
+    <path d="M478 388 L770 404" class="plane"/>
+    <path d="M478 366 L770 382 M478 410 L770 426" class="limit"/>
+    <circle cx="500" cy="390" r="7" class="inlier"/><circle cx="540" cy="392" r="7" class="inlier"/>
+    <circle cx="580" cy="394" r="7" class="inlier"/><circle cx="620" cy="395" r="7" class="inlier"/>
+    <circle cx="660" cy="398" r="7" class="inlier"/><circle cx="700" cy="400" r="7" class="inlier"/>
+    <circle cx="740" cy="402" r="7" class="inlier"/><circle cx="560" cy="360" r="7" class="outlier"/>
+    <circle cx="718" cy="348" r="7" class="outlier"/><circle cx="492" cy="330" r="7" class="outlier"/>
+    <text x="474" y="462" class="body">Dentro de la banda de distancia:</text>
+    <circle cx="486" cy="490" r="6" class="inlier"/><text x="500" y="496" class="small">inlier</text>
+    <circle cx="585" cy="490" r="6" class="outlier"/><text x="599" y="496" class="small">outlier</text>
+    <text x="673" y="496" class="small">± umbral</text>
+
+    <line x1="805" y1="332" x2="846" y2="332" class="arrow"/>
+
+    <rect x="854" y="130" width="308" height="405" rx="16" class="panel"/>
+    <text x="880" y="170" class="head">3. Repetir</text>
+    <circle cx="904" cy="258" r="6" class="inlier"/><circle cx="930" cy="252" r="6" class="inlier"/>
+    <circle cx="956" cy="260" r="6" class="inlier"/><circle cx="982" cy="255" r="6" class="inlier"/>
+    <circle cx="1008" cy="261" r="6" class="inlier"/><circle cx="1034" cy="254" r="6" class="inlier"/>
+    <circle cx="1060" cy="259" r="6" class="inlier"/><circle cx="1086" cy="253" r="6" class="inlier"/>
+    <circle cx="1112" cy="260" r="6" class="outlier"/><circle cx="936" cy="220" r="6" class="outlier"/>
+    <text x="880" y="315" class="body">Conservar la hipótesis</text>
+    <text x="880" y="339" class="body">con mayor consenso y</text>
+    <text x="880" y="363" class="body">refinar sus parámetros.</text>
+    <text x="880" y="420" class="small">Umbral, muestra e iteraciones</text>
+    <text x="880" y="442" class="small">condicionan el resultado.</text>
+
+    <path d="M88 568 L1110 568" stroke="#d0d5dd" stroke-width="2"/>
+    <text x="68" y="603" class="body">El consenso es geométrico: el plano con más apoyo no queda identificado semánticamente como suelo, mesa u otra superficie.</text>
+  </g>
+</svg>
