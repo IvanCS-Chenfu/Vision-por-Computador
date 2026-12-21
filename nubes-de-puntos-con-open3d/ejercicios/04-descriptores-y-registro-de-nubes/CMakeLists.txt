@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.24)
+project(caracteristicas_correspondencias LANGUAGES CXX)
+
+find_package(Open3D REQUIRED)
+
+add_executable(1_calcular_fpfh_correspondencias 1_calcular_fpfh_correspondencias.cpp)
+target_compile_features(1_calcular_fpfh_correspondencias PRIVATE cxx_std_17)
+target_link_libraries(1_calcular_fpfh_correspondencias PRIVATE Open3D::Open3D)

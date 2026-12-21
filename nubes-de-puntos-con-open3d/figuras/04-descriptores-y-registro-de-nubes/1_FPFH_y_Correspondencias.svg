@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">De la geometría local a las correspondencias FPFH</title>
+  <desc id="desc">Se estima una normal y un descriptor FPFH en cada punto de dos nubes. Los vecinos cercanos de descriptor forman pares candidatos, que se filtran con correspondencia mutua y prueba de razón antes del registro robusto.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#667085"/></marker>
+    <style>
+      .title{font:700 29px sans-serif;fill:#101828}.subtitle{font:17px sans-serif;fill:#475467}
+      .head{font:700 19px sans-serif;fill:#344054}.body{font:15px sans-serif;fill:#475467}
+      .small{font:13px sans-serif;fill:#667085}.panel{fill:#f8fafc;stroke:#d0d5dd;stroke-width:2}
+      .pt{fill:#5b8def;stroke:#fff;stroke-width:1.5}.neighbor{fill:#12b76a;stroke:#fff;stroke-width:1.5}
+      .normal{stroke:#f79009;stroke-width:4;marker-end:url(#arrow)}.axis{stroke:#98a2b3;stroke-width:2}
+      .candidate{stroke:#f04438;stroke-width:2.5;stroke-dasharray:7 5}.good{stroke:#12b76a;stroke-width:3}
+      .filtered{stroke:#1570ef;stroke-width:3}.barA{fill:#1570ef}.barB{fill:#84adff}
+      .arrow{stroke:#667085;stroke-width:3;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="620" fill="#fff"/>
+  <text x="45" y="50" class="title">FPFH compara geometría local para proponer correspondencias</text>
+  <text x="45" y="80" class="subtitle">El descriptor ayuda a encontrar pares parecidos; el filtrado y la estimación de pose son pasos posteriores.</text>
+
+  <rect x="35" y="112" width="250" height="380" rx="15" class="panel"/>
+  <text x="57" y="150" class="head">1. Vecindario y normal</text>
+  <path d="M65 382 C110 354 145 390 188 357 S245 374 260 345" fill="none" stroke="#98a2b3" stroke-width="3"/>
+  <circle cx="157" cy="370" r="9" class="pt"/>
+  <circle cx="127" cy="367" r="7" class="neighbor"/><circle cx="142" cy="350" r="7" class="neighbor"/>
+  <circle cx="176" cy="357" r="7" class="neighbor"/><circle cx="190" cy="378" r="7" class="neighbor"/>
+  <circle cx="122" cy="390" r="7" class="neighbor"/><circle cx="207" cy="355" r="7" class="neighbor"/>
+  <path d="M157 368 L157 270" class="normal"/>
+  <text x="58" y="430" class="body">Vecinos + normales</text>
+  <text x="58" y="454" class="small">describen la forma alrededor</text>
+  <text x="58" y="475" class="small">de cada punto.</text>
+
+  <line x1="294" y1="300" x2="326" y2="300" class="arrow"/>
+  <rect x="335" y="112" width="250" height="380" rx="15" class="panel"/>
+  <text x="357" y="150" class="head">2. Descriptor FPFH</text>
+  <text x="357" y="190" class="body">Un vector de 33 valores</text>
+  <line x1="361" y1="377" x2="560" y2="377" class="axis"/>
+  <line x1="361" y1="230" x2="361" y2="377" class="axis"/>
+  <rect x="374" y="314" width="12" height="63" class="barA"/><rect x="389" y="277" width="12" height="100" class="barA"/>
+  <rect x="404" y="294" width="12" height="83" class="barA"/><rect x="419" y="338" width="12" height="39" class="barA"/>
+  <rect x="434" y="318" width="12" height="59" class="barA"/><rect x="449" y="250" width="12" height="127" class="barA"/>
+  <rect x="464" y="285" width="12" height="92" class="barA"/><rect x="479" y="325" width="12" height="52" class="barA"/>
+  <rect x="494" y="300" width="12" height="77" class="barA"/><rect x="509" y="341" width="12" height="36" class="barA"/>
+  <rect x="524" y="286" width="12" height="91" class="barA"/><rect x="539" y="318" width="12" height="59" class="barA"/>
+  <text x="357" y="414" class="small">Cada punto obtiene su vector</text>
+  <text x="357" y="436" class="small">a partir de relaciones entre</text>
+  <text x="357" y="458" class="small">puntos vecinos y normales.</text>
+
+  <line x1="594" y1="300" x2="626" y2="300" class="arrow"/>
+  <rect x="635" y="112" width="250" height="380" rx="15" class="panel"/>
+  <text x="657" y="150" class="head">3. Comparar descriptores</text>
+  <text x="657" y="194" class="small">Nube origen</text><text x="781" y="194" class="small">Nube destino</text>
+  <circle cx="695" cy="244" r="8" class="pt"/><circle cx="695" cy="302" r="8" class="pt"/><circle cx="695" cy="360" r="8" class="pt"/>
+  <circle cx="827" cy="232" r="8" class="neighbor"/><circle cx="827" cy="290" r="8" class="neighbor"/><circle cx="827" cy="348" r="8" class="neighbor"/><circle cx="827" cy="403" r="8" class="neighbor"/>
+  <line x1="704" y1="244" x2="818" y2="232" class="candidate"/>
+  <line x1="704" y1="302" x2="818" y2="290" class="good"/>
+  <line x1="704" y1="360" x2="818" y2="403" class="candidate"/>
+  <text x="657" y="440" class="body">Vecino más cercano =</text>
+  <text x="657" y="463" class="small">match candidato, no verificado.</text>
+
+  <line x1="894" y1="300" x2="926" y2="300" class="arrow"/>
+  <rect x="935" y="112" width="230" height="380" rx="15" class="panel"/>
+  <text x="957" y="150" class="head">4. Filtrar y verificar</text>
+  <line x1="975" y1="239" x2="1124" y2="239" class="good"/>
+  <line x1="975" y1="290" x2="1124" y2="290" class="candidate"/>
+  <line x1="975" y1="341" x2="1124" y2="341" class="filtered"/>
+  <text x="957" y="387" class="small">Mutualidad y razón pueden</text>
+  <text x="957" y="408" class="small">reducir falsos candidatos,</text>
+  <text x="957" y="429" class="small">a costa de perder algunos</text>
+  <text x="957" y="450" class="small">matches correctos.</text>
+
+  <rect x="35" y="520" width="1130" height="60" rx="12" fill="#eff8ff" stroke="#b2ddff" stroke-width="2"/>
+  <text x="58" y="556" class="body">El filtrado aún no calcula una transformación: el registro robusto usa estos pares en el subapartado 4.2.</text>
+</svg>
