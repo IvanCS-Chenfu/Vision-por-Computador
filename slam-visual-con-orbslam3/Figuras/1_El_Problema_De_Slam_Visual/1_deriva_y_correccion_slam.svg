@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">De la odometría visual al mapa de SLAM</title>
+  <desc id="descripcion">Comparación conceptual entre una trayectoria de odometría visual que se separa de la referencia al acumular errores y un sistema SLAM que relaciona keyframes y landmarks para poder corregir parte de la deriva tras una revisita verificada. No representa una ejecución de ORB-SLAM3.</desc>
+  <defs>
+    <marker id="flecha-cyan" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#087e8b"/>
+    </marker>
+    <marker id="flecha-gris" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#596579"/>
+    </marker>
+    <style>
+      text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #182230; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .room { fill: #f8fafc; stroke: #d7dee8; stroke-width: 2; }
+      .grid { stroke: #e8edf3; stroke-width: 1; }
+      .heading { font-size: 24px; font-weight: 700; }
+      .subtitle { font-size: 15px; fill: #526174; }
+      .label { font-size: 14px; }
+      .small { font-size: 12px; fill: #526174; }
+      .legend { font-size: 13px; }
+      .truth { fill: none; stroke: #17804f; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+      .odom { fill: none; stroke: #cf3f4f; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 11 8; }
+      .corrected { fill: none; stroke: #245fc7; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+      .edge { stroke: #738197; stroke-width: 2; }
+      .observation { stroke: #b98516; stroke-width: 1.8; stroke-dasharray: 4 4; opacity: .8; }
+      .landmark { fill: #f2bf46; stroke: #825c09; stroke-width: 1.5; }
+      .keyframe { fill: #fff; stroke: #263648; stroke-width: 2; }
+      .pose { stroke: #263648; stroke-width: 1.5; stroke-linejoin: round; }
+      .truth-pose { fill: #17804f; }
+      .odom-pose { fill: #cf3f4f; }
+      .corrected-pose { fill: #245fc7; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="700" fill="#eef2f7"/>
+  <text x="40" y="48" font-size="29" font-weight="750">De la odometría visual al mapa de SLAM</text>
+  <text x="40" y="78" class="subtitle">Esquema conceptual en vista superior · las líneas no son datos medidos</text>
+
+  <rect x="30" y="105" width="555" height="505" rx="18" class="panel"/>
+  <rect x="615" y="105" width="555" height="505" rx="18" class="panel"/>
+
+  <text x="55" y="145" class="heading">1 · Odometría visual</text>
+  <text x="55" y="171" class="subtitle">Cada movimiento local hereda el error anterior.</text>
+  <rect x="58" y="194" width="499" height="330" rx="12" class="room"/>
+  <path d="M158 194 V524 M258 194 V524 M358 194 V524 M458 194 V524 M58 294 H557 M58 394 H557 M58 494 H557" class="grid"/>
+  <path d="M105 465 C146 426 180 400 217 368 S285 319 319 287 S384 255 420 224 S467 215 508 211" class="truth"/>
+  <path d="M105 465 C147 428 183 406 219 378 S291 340 324 314 S397 294 431 267 S481 257 523 253" class="odom"/>
+  <circle cx="158" cy="411" r="7" class="landmark"/><circle cx="270" cy="337" r="7" class="landmark"/><circle cx="401" cy="251" r="7" class="landmark"/>
+  <path d="M102 456 l12 6 -10 10 z" class="pose truth-pose"/><path d="M208 359 l12 6 -10 10 z" class="pose truth-pose"/><path d="M310 279 l12 6 -10 10 z" class="pose truth-pose"/><path d="M500 204 l12 6 -10 10 z" class="pose truth-pose"/>
+  <path d="M102 456 l12 6 -10 10 z" class="pose odom-pose"/><path d="M210 369 l12 6 -10 10 z" class="pose odom-pose"/><path d="M315 306 l12 6 -10 10 z" class="pose odom-pose"/><path d="M515 246 l12 6 -10 10 z" class="pose odom-pose"/>
+  <text x="76" y="501" class="small">inicio</text><text x="475" y="285" class="small">error acumulado</text>
+  <path d="M505 291 L520 263" fill="none" stroke="#596579" stroke-width="1.7" marker-end="url(#flecha-gris)"/>
+  <line x1="65" y1="557" x2="102" y2="557" class="truth"/><text x="111" y="562" class="legend">referencia</text>
+  <line x1="245" y1="557" x2="282" y2="557" class="odom"/><text x="291" y="562" class="legend">odometría estimada</text>
+  <circle cx="465" cy="557" r="6" class="landmark"/><text x="478" y="562" class="legend">landmark</text>
+  <text x="58" y="590" class="small">El error de cada tramo cambia la posición estimada de los siguientes.</text>
+
+  <text x="640" y="145" class="heading">2 · SLAM relaciona observaciones</text>
+  <text x="640" y="171" class="subtitle">El mapa aporta restricciones; una revisita puede reducir deriva.</text>
+  <rect x="643" y="194" width="499" height="330" rx="12" class="room"/>
+  <path d="M743 194 V524 M843 194 V524 M943 194 V524 M1043 194 V524 M643 294 H1142 M643 394 H1142 M643 494 H1142" class="grid"/>
+  <path d="M690 468 C727 431 761 403 797 370 S864 319 897 287 S960 254 996 225 S1042 218 1091 210" class="truth"/>
+  <path d="M690 468 C729 433 763 409 800 380 S868 341 902 315 S973 292 1008 265 S1059 257 1100 253" fill="none" stroke="#cf3f4f" stroke-width="3.5" stroke-dasharray="9 7" opacity=".55"/>
+  <path d="M690 468 C727 431 761 403 797 370 S864 319 897 287 S960 254 996 225 S1042 218 1091 210" class="corrected"/>
+  <line x1="704" y1="454" x2="804" y2="367" class="edge"/><line x1="804" y1="367" x2="903" y2="283" class="edge"/><line x1="903" y1="283" x2="1003" y2="221" class="edge"/><line x1="1003" y1="221" x2="1090" y2="210" class="edge"/>
+  <circle cx="757" cy="405" r="7" class="landmark"/><circle cx="870" cy="318" r="7" class="landmark"/><circle cx="1014" cy="251" r="7" class="landmark"/>
+  <line x1="704" y1="454" x2="757" y2="405" class="observation"/><line x1="804" y1="367" x2="757" y2="405" class="observation"/><line x1="804" y1="367" x2="870" y2="318" class="observation"/><line x1="903" y1="283" x2="870" y2="318" class="observation"/><line x1="1003" y1="221" x2="1014" y2="251" class="observation"/>
+  <circle cx="704" cy="454" r="10" class="keyframe"/><circle cx="804" cy="367" r="10" class="keyframe"/><circle cx="903" cy="283" r="10" class="keyframe"/><circle cx="1003" cy="221" r="10" class="keyframe"/><circle cx="1090" cy="210" r="10" class="keyframe"/>
+  <text x="690" y="479" class="small">K0</text><text x="790" y="392" class="small">K1</text><text x="889" y="308" class="small">K2</text><text x="989" y="246" class="small">K3</text><text x="1076" y="235" class="small">K4</text>
+  <path d="M711 448 C768 340 928 235 1081 204" fill="none" stroke="#087e8b" stroke-width="3" marker-end="url(#flecha-cyan)"/>
+  <rect x="817" y="201" width="173" height="28" rx="14" fill="#e6f5f5" stroke="#8ac6c8"/><text x="833" y="220" class="small" fill="#075e67">revisita verificada</text>
+  <line x1="648" y1="557" x2="680" y2="557" class="truth"/><text x="689" y="562" class="legend">referencia</text>
+  <line x1="801" y1="557" x2="833" y2="557" class="corrected"/><text x="842" y="562" class="legend">trayectoria corregida</text>
+  <circle cx="1040" cy="557" r="6" class="keyframe"/><text x="1052" y="562" class="legend">keyframe</text>
+  <text x="643" y="590" class="small">La corrección depende de reconocer y verificar observaciones; no está garantizada.</text>
+
+  <rect x="30" y="625" width="1140" height="48" rx="12" fill="#fff8e6" stroke="#ead7a2"/>
+  <text x="50" y="654" font-size="14" font-weight="650">Esquema conceptual:</text>
+  <text x="190" y="654" font-size="14">no es una captura ni una trayectoria medida de ORB-SLAM3.</text>
+</svg>
