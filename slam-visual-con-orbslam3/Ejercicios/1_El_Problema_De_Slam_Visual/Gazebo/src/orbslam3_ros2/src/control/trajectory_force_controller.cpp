@@ -168,6 +168,7 @@ private:
     hold_yaw_ = target_yaw_;
     trajectory_start_ = get_clock()->now();
     active_ = true;
+    goal_seen_ = true;
     reached_since_.reset();
     PublishReferencePath();
     RCLCPP_INFO(get_logger(), "Nuevo destino (%s): (%.2f, %.2f, %.2f), yaw %.1f deg; tf=20 s.",
@@ -271,7 +272,9 @@ private:
     if (!active_) {
       StartNextMissionGoal();
       if (!active_) {
-        PublishHover();
+        if (goal_seen_) {
+          PublishHover();
+        }
         return;
       }
     }
@@ -322,6 +325,7 @@ private:
   double target_yaw_{0.0};
   double hold_yaw_{0.0};
   bool active_{false};
+  bool goal_seen_{false};
   rclcpp::Time trajectory_start_{0, 0, RCL_ROS_TIME};
   std::optional<rclcpp::Time> reached_since_;
   rclcpp::Subscription<nav_msgs::msg::Odometry>::SharedPtr odom_sub_;
