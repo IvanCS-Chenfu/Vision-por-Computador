@@ -94,17 +94,6 @@
       <motorConstant>8.54858e-06</motorConstant><momentConstant>0.016</momentConstant><commandSubTopic>gazebo/command/motor_speed</commandSubTopic>
       <actuator_number>3</actuator_number><rotorDragCoefficient>8.06428e-05</rotorDragCoefficient><rollingMomentCoefficient>1e-06</rollingMomentCoefficient><rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim><motorType>velocity</motorType>
     </plugin>
-    <plugin filename="gz-sim-multicopter-control-system" name="gz::sim::systems::MulticopterVelocityControl">
-      <robotNamespace>orbslam3_drone</robotNamespace><commandSubTopic>gazebo/command/twist</commandSubTopic><enableSubTopic>enable</enableSubTopic>
-      <comLinkName>base_link</comLinkName><velocityGain>2.7 2.7 3.2</velocityGain><attitudeGain>2 3 0.15</attitudeGain><angularRateGain>0.4 0.52 0.18</angularRateGain>
-      <maximumLinearAcceleration>1.5 1.5 1.2</maximumLinearAcceleration><maximumLinearVelocity>1.2 1.2 0.6</maximumLinearVelocity><maximumAngularVelocity>0.7 0.7 0.5</maximumAngularVelocity>
-      <rotorConfiguration>
-        <rotor><jointName>rotor_0_joint</jointName><forceConstant>8.54858e-06</forceConstant><momentConstant>0.016</momentConstant><direction>1</direction></rotor>
-        <rotor><jointName>rotor_1_joint</jointName><forceConstant>8.54858e-06</forceConstant><momentConstant>0.016</momentConstant><direction>1</direction></rotor>
-        <rotor><jointName>rotor_2_joint</jointName><forceConstant>8.54858e-06</forceConstant><momentConstant>0.016</momentConstant><direction>-1</direction></rotor>
-        <rotor><jointName>rotor_3_joint</jointName><forceConstant>8.54858e-06</forceConstant><momentConstant>0.016</momentConstant><direction>-1</direction></rotor>
-      </rotorConfiguration>
-    </plugin>
     <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
       <odom_frame>casa_orbslam3</odom_frame><robot_base_frame>orbslam3_drone/base_link</robot_base_frame><dimensions>3</dimensions>
       <odom_publish_frequency>50</odom_publish_frequency><odom_topic>/orbslam3_drone/odometry</odom_topic>

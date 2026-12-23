@@ -12,10 +12,12 @@ set(ORB_SLAM3_ROOT "$ENV{ORB_SLAM3_ROOT}")
 set(Pangolin_DIR "$ENV{PANGOLIN_ROOT}/lib/cmake/Pangolin")
 
 find_package(ament_cmake REQUIRED)
+find_package(Eigen3 REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(nav_msgs REQUIRED)
+find_package(actuator_msgs REQUIRED)
 find_package(visualization_msgs REQUIRED)
 find_package(cv_bridge REQUIRED)
 find_package(message_filters REQUIRED)
@@ -38,11 +40,21 @@ target_link_libraries(orbslam3_node
   pangolin
   ${OpenCV_LIBS}
 )
+
+add_library(gen_tray_pol3 src/lib_tray/src/gen_tray_pol3.cpp)
+target_compile_features(gen_tray_pol3 PUBLIC cxx_std_17)
+target_include_directories(gen_tray_pol3 PUBLIC src/lib_tray/include)
+
+add_executable(trajectory_force_controller src/control/trajectory_force_controller.cpp)
+target_compile_features(trajectory_force_controller PRIVATE cxx_std_17)
+target_include_directories(trajectory_force_controller PRIVATE src/lib_tray/include)
+ament_target_dependencies(trajectory_force_controller rclcpp nav_msgs geometry_msgs actuator_msgs)
+target_link_libraries(trajectory_force_controller gen_tray_pol3 Eigen3::Eigen)
 set_target_properties(orbslam3_node PROPERTIES
   BUILD_RPATH "${ORB_SLAM3_ROOT}/lib;$ENV{PANGOLIN_ROOT}/lib"
   INSTALL_RPATH "${ORB_SLAM3_ROOT}/lib;$ENV{PANGOLIN_ROOT}/lib")
 
 install(TARGETS orbslam3_node DESTINATION lib/${PROJECT_NAME})
+install(TARGETS trajectory_force_controller DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY launch config rviz worlds models DESTINATION share/${PROJECT_NAME})
-install(PROGRAMS scripts/trajectory_controller.py DESTINATION lib/${PROJECT_NAME})
 ament_package()

@@ -19,12 +19,14 @@ def generate_launch_description():
     gazebo_gui = LaunchConfiguration("gazebo_gui")
     rviz = LaunchConfiguration("rviz")
     mode = LaunchConfiguration("mode")
+    auto_mission = LaunchConfiguration("auto_mission")
 
     return LaunchDescription([
         DeclareLaunchArgument("mode", default_value="mono"),
         DeclareLaunchArgument("gui", default_value="true"),
         DeclareLaunchArgument("gazebo_gui", default_value="true"),
         DeclareLaunchArgument("rviz", default_value="true"),
+        DeclareLaunchArgument("auto_mission", default_value="false"),
         SetEnvironmentVariable(
             "GZ_SIM_RESOURCE_PATH",
             models + os.pathsep + os.environ.get("GZ_SIM_RESOURCE_PATH", "")),
@@ -53,10 +55,10 @@ def generate_launch_description():
         ),
         Node(
             package="orbslam3_ros2",
-            executable="trajectory_controller.py",
-            name="trajectory_controller",
+            executable="trajectory_force_controller",
+            name="trajectory_force_controller",
             output="screen",
-            parameters=[{"use_sim_time": True}],
+            parameters=[{"use_sim_time": True, "auto_mission": auto_mission}],
         ),
         Node(
             package="rviz2",
