@@ -54,9 +54,15 @@ public:
     path_.header.frame_id = frame_id_;
 
     const auto qos = rclcpp::SensorDataQoS();
-    if (mode == "mono" || mode == "mono_imu") {
+    if (mode == "mono") {
       left_sub_ = create_subscription<sensor_msgs::msg::Image>(
         left_topic_, qos, [this](sensor_msgs::msg::Image::ConstSharedPtr msg) { processMono(msg); });
+    } else if (mode == "mono_imu") {
+      left_sub_ = create_subscription<sensor_msgs::msg::Image>(
+        left_topic_, qos, [this](sensor_msgs::msg::Image::ConstSharedPtr msg) {
+          pushImage(mono_queue_, std::move(msg));
+          processMonoQueue();
+        });
     } else {
       left_sub_ = create_subscription<sensor_msgs::msg::Image>(
         left_topic_, qos, [this](sensor_msgs::msg::Image::ConstSharedPtr msg) {
@@ -72,7 +78,12 @@ public:
     }
     if (isInertial(mode)) {
       imu_sub_ = create_subscription<sensor_msgs::msg::Imu>(
-        imu_topic_, qos, [this](sensor_msgs::msg::Imu::ConstSharedPtr msg) { imu_queue_.push_back(msg); });
+        imu_topic_, qos, [this](sensor_msgs::msg::Imu::ConstSharedPtr msg) {
+          imu_queue_.push_back(msg);
+          while (imu_queue_.size() > 2000) {imu_queue_.pop_front();}
+          processMonoQueue();
+          processPairs();
+        });
     }
     RCLCPP_INFO(get_logger(), "ORB-SLAM3 iniciado en modo %s", mode_.c_str());
   }
@@ -135,6 +146,17 @@ private:
     return samples;
   }
 
+  bool hasImuForImage(const double image_time) const
+  {
+    const auto count = std::count_if(
+      imu_queue_.begin(), imu_queue_.end(), [this, image_time](const auto & msg) {
+      const double time = stamp(msg->header.stamp);
+      return time > last_image_time_ && time <= image_time;
+    });
+    // ORB-SLAM3 preintegrates adjacent IMU samples; one sample produces an empty interval.
+    return count >= 2;
+  }
+
   void processMono(const sensor_msgs::msg::Image::ConstSharedPtr & image)
   {
     try {
@@ -145,6 +167,26 @@ private:
       publish(slam_->TrackMonocular(cv_image->image, time, imu), image->header.stamp);
     } catch (const cv_bridge::Exception & error) {
       RCLCPP_ERROR(get_logger(), "cv_bridge: %s", error.what());
+    }
+  }
+
+  void processMonoQueue()
+  {
+    while (!mono_queue_.empty() && !imu_queue_.empty()) {
+      const auto image = mono_queue_.front();
+      const auto image_time = stamp(image->header.stamp);
+      if (stamp(imu_queue_.back()->header.stamp) < image_time) {break;}
+      if (image_time <= last_image_time_) {
+        mono_queue_.pop_front();
+        RCLCPP_WARN_THROTTLE(
+          get_logger(), *get_clock(), 5000,
+          "Descarto imagen monocular con timestamp no creciente (%.9f <= %.9f)",
+          image_time, last_image_time_);
+        continue;
+      }
+      if (!hasImuForImage(image_time)) {break;}
+      mono_queue_.pop_front();
+      processMono(image);
     }
   }
 
@@ -160,11 +202,25 @@ private:
         (delta < 0.0 ? left_queue_ : right_queue_).pop_front();
         continue;
       }
+      const double time = 0.5 * (left_time + right_time);
+      if (isInertial(mode_) && time <= last_image_time_) {
+        left_queue_.pop_front();
+        right_queue_.pop_front();
+        RCLCPP_WARN_THROTTLE(
+          get_logger(), *get_clock(), 5000,
+          "Descarto par con timestamp no creciente (%.9f <= %.9f)", time, last_image_time_);
+        continue;
+      }
+      if (isInertial(mode_) &&
+        (imu_queue_.empty() || stamp(imu_queue_.back()->header.stamp) < time))
+      {
+        break;
+      }
+      if (isInertial(mode_) && !hasImuForImage(time)) {break;}
       left_queue_.pop_front();
       right_queue_.pop_front();
       try {
         const auto image = cv_bridge::toCvCopy(left);
-        const double time = 0.5 * (left_time + right_time);
         const auto imu = isInertial(mode_) ? collectImu(time) :
           std::vector<ORB_SLAM3::IMU::Point>{};
         if (mode_ == "stereo" || mode_ == "stereo_imu") {
@@ -236,6 +292,7 @@ private:
   double last_image_time_{-1.0};
   std::size_t processed_frames_{0};
   std::deque<sensor_msgs::msg::Image::ConstSharedPtr> left_queue_, right_queue_;
+  std::deque<sensor_msgs::msg::Image::ConstSharedPtr> mono_queue_;
   std::deque<sensor_msgs::msg::Imu::ConstSharedPtr> imu_queue_;
   nav_msgs::msg::Path path_;
   rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr left_sub_, right_sub_;

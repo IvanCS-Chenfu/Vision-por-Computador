@@ -7,6 +7,7 @@ import time
 import rclpy
 from geometry_msgs.msg import PointStamped, PoseStamped, Twist
 from nav_msgs.msg import Odometry, Path
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from std_msgs.msg import Bool
 
@@ -176,12 +177,12 @@ def main() -> None:
     node = TrajectoryController()
     try:
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
         try:
             node.twist_pub.publish(Twist())
-        except rclpy.exceptions.RCLError:
+        except Exception:
             pass
         node.destroy_node()
         rclpy.try_shutdown()

@@ -69,23 +69,24 @@ Las últimas dos salidas aparecen cuando el tracker llega al estado de seguimien
 - `cv_bridge` y `ros_gz_bridge` compilan desde sus fuentes fijadas.
 - El wrapper C++ carga los seis perfiles YAML y el bridge publica entradas de imagen, profundidad, IMU y reloj. También se recibió una muestra en `/tf` con la pose del modelo en el marco `casa_orbslam3`.
 - Los archivos SDF del dron y la casa pasan la comprobación sintáctica local.
-- La ruta manual de 1.3 ya se sustituyó por puntos seleccionados en RViz y movimiento dinámico. Debe repetirse cada modo con la nueva trayectoria; los resultados anteriores no describen este controlador.
-- En `mono_imu`, ORB-SLAM3 llegó antes a `OK (2)`, después perdió el mapa y terminó en `NOT_INITIALIZED (1)`. En `rgbd_imu` reinició el mapa, informó `not enough acceleration` y terminó también en estado 1. Las capturas muestran el estado visible de cada ejecución, incluidos estos dos casos.
+- La ruta manual de 1.3 se sustituyó por puntos seleccionados en RViz y movimiento dinámico. Se probaron los seis modos con el nuevo launch; los tres visuales mantuvieron tracking `OK (2)` y alcanzaron el destino.
+- En las modalidades visual-inerciales ORB-SLAM3 llega a tracking `OK (2)`, pero durante estas pasadas repite reinicios del mapa por movimiento insuficiente y no queda validado de forma estable. En una ejecución `mono_imu` el proceso terminó en estado 1; `rgbd_imu` informó `not enough acceleration`; `stereo_imu` mantuvo tracking durante la ruta, pero también reinició el mapa repetidamente. Por eso las capturas inerciales documentan el comportamiento observado y no se presentan como validación satisfactoria.
+- El wrapper espera ahora que haya dos muestras IMU entre imágenes y descarta pares con timestamps no crecientes antes de llamar a ORB-SLAM3. Esto evita entregar intervalos IMU vacíos al preintegrador durante el arranque; no corrige la excitación insuficiente de la trayectoria.
 - El controlador de posición usa odometría de Gazebo como realimentación. El control de velocidad/actitud de Gazebo usa además el estado interno de simulación. El recorrido físico sigue siendo una referencia de laboratorio y no valida navegación basada en la estimación ORB-SLAM3.
 - Las ejecuciones con `gui:=false gazebo_gui:=false rviz:=false` permiten repetir pruebas de terminal. El mapa XY de la ruta exterior, calculado a partir de la caja envolvente de la malla, está en `../../Figuras/1_El_Problema_De_Slam_Visual/1_ruta_exterior_house_1.svg`.
 
 ## Capturas Pangolin de los seis modos
 
-Cada imagen une las ventanas `Current Frame` y `Map Viewer` de Pangolin capturadas durante una pasada exterior con `gui:=true gazebo_gui:=false rviz:=false`. Las capturas registran la salida observada; no miden precisión ni garantizan que un modo mantenga el tracking con otros movimientos.
+Cada imagen une las ventanas `Current Frame` y `Map Viewer` de Pangolin capturadas con `gui:=true gazebo_gui:=false rviz:=false`. Las capturas registran la salida observada; no miden precisión ni garantizan que un modo mantenga el tracking con otros movimientos.
 
 | Modo | Resultado observado al terminar la pasada |
 |---|---|
 | `mono` | `Tracking::OK` (2). |
 | `stereo` | `Tracking::OK` (2). |
 | `rgbd` | `Tracking::OK` (2). |
-| `mono_imu` | Alcanzó 2 antes de la ruta; después reinició el mapa y terminó en `NOT_INITIALIZED` (1). |
-| `stereo_imu` | `Tracking::OK` (2). |
-| `rgbd_imu` | Reinició el mapa, informó `not enough acceleration` y terminó en estado 1. |
+| `mono_imu` | Llegó a 2, pero perdió el mapa durante la ruta y acabó en estado 1. No validado. |
+| `stereo_imu` | Llegó a 2 durante la ruta; repitió reinicios por movimiento insuficiente. No validado de forma estable. |
+| `rgbd_imu` | Reinició el mapa, informó `not enough acceleration` y acabó en estado 1. No validado. |
 
 Las seis capturas están en `../../Figuras/1_El_Problema_De_Slam_Visual/` con nombres `3_<modo>_pangolin.png`.
 
