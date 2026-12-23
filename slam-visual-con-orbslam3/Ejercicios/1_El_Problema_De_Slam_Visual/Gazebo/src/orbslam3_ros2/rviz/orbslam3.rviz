@@ -7,24 +7,34 @@ Visualization Manager:
     - Class: rviz_default_plugins/Grid
       Name: Grid
       Enabled: true
-      Reference Frame: orbslam3_map
+      Reference Frame: casa_orbslam3
     - Class: rviz_default_plugins/Path
       Name: Trayectoria ORB-SLAM3
-      Enabled: true
+      Enabled: false
       Topic:
         Value: /orbslam3/trajectory
     - Class: rviz_default_plugins/PointCloud2
       Name: MapPoints seguidos
-      Enabled: true
+      Enabled: false
       Topic:
         Value: /orbslam3/tracked_map_points
+    - Class: rviz_default_plugins/Path
+      Name: Ruta cúbica solicitada
+      Enabled: true
+      Color: 35; 190; 255
+      Topic:
+        Value: /drone/commanded_path
   Global Options:
-    Fixed Frame: orbslam3_map
+    Fixed Frame: casa_orbslam3
   Name: root
   Tools:
     - Class: rviz_default_plugins/Interact
     - Class: rviz_default_plugins/MoveCamera
     - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/PublishPoint
+      Single Click: true
+      Topic:
+        Value: /clicked_point
   Views:
     Current:
       Class: rviz_default_plugins/Orbit

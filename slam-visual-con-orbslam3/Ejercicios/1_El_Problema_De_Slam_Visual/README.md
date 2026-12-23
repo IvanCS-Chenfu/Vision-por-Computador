@@ -20,7 +20,7 @@ source activar.sh
 "$COLCON_EXECUTABLE" build --symlink-install
 ```
 
-El paquete `orbslam3_ros2` contiene el wrapper C++ delgado, sus seis configuraciones OpenCV, el launch del laboratorio, el bridge, el mundo de la casa, el dron sensor, el controlador de trayectoria y el perfil RViz2. No depende del wrapper ROS 2 Foxy del proyecto de referencia; se adaptaron solo ideas de la escena, sensores y ruta con ground truth.
+El paquete `orbslam3_ros2` contiene el wrapper C++ delgado, sus seis configuraciones OpenCV, el launch del laboratorio, el bridge, el mundo de la casa, el dron multicóptero y el controlador de trayectoria. No depende del wrapper ROS 2 Foxy del proyecto de referencia; usa los sistemas de multicóptero de Gazebo Harmonic.
 
 ## Lanzar una modalidad
 
@@ -42,9 +42,13 @@ Cambia `mode` por cualquiera de estos valores:
 | `stereo_imu` | estéreo e `/camera/imu` |
 | `rgbd_imu` | RGB-D e `/camera/imu` |
 
+El dron despega y se mantiene a la altura inicial con el control multicóptero de Gazebo. Para moverlo, selecciona **Publish Point** en la barra de herramientas de RViz y haz clic en el punto de destino del plano. El controlador toma sus coordenadas X/Y, conserva la altura y el yaw actuales y genera una referencia cúbica con velocidad inicial/final nula. Después convierte esa referencia en velocidades corporales; Gazebo calcula actitud, empuje, velocidades de rotor y la respuesta física del modelo. Puedes seleccionar otro punto durante el vuelo para sustituir el destino activo.
+
+La referencia se publica en `/drone/commanded_path`. El punto de RViz debe estar en el fixed frame `casa_orbslam3`; la altura seleccionada en la superficie no se usa. La posición y velocidad para el controlador vienen de `/orbslam3_drone/odometry`, es decir, del ground truth de Gazebo. ORB-SLAM3 procesa a la vez las cámaras y la IMU, pero su estimación no cierra el lazo de control.
+
 `gui:=true` abre el viewer de Pangolin; el laboratorio también abre Gazebo y RViz2. En esta primera integración, MapPoints seguidos, pose y trayectoria se exponen como mensajes ROS (`PointCloud2`, `PoseStamped`, `Path`). La GUI interna muestra más estado del mapa, incluidos keyframes. RViz2 no recibe automáticamente la lista completa de keyframes persistentes del core de ORB-SLAM3.
 
-El controlador mueve el modelo una vez por el tramo exterior `(-10, -10, 1, 90°) → (8.5, -10, 1, 90°)` y se detiene en el extremo final. Tarda 18,5 s (1 m/s). Llama al servicio Gazebo `/world/casa_orbslam3/set_pose`; la pose de referencia se mantiene separada de las mediciones del SLAM y no entra al wrapper. Se comprobó que el bridge publica esa pose en `/tf` (`casa_orbslam3 → orbslam3_drone`). Esta transformación sirve como ground truth para comparar; aún queda capturar y revisar la superposición en RViz2.
+El dron ya no recibe órdenes `SetEntityPose`. El modelo es dinámico, tiene cuatro enlaces de rotor, y los sistemas `MulticopterMotorModel` y `MulticopterVelocityControl` de Gazebo Harmonic calculan y aplican fuerzas a través de la simulación física. `OdometryPublisher` expone pose y velocidad de ground truth para el controlador y `/tf`. La ruta de ORB-SLAM3 permanece en su propio frame y no se compara geométricamente con world hasta que se implemente y valide un alineamiento entre ambos marcos.
 
 ## Comprobaciones
 
@@ -65,9 +69,9 @@ Las últimas dos salidas aparecen cuando el tracker llega al estado de seguimien
 - `cv_bridge` y `ros_gz_bridge` compilan desde sus fuentes fijadas.
 - El wrapper C++ carga los seis perfiles YAML y el bridge publica entradas de imagen, profundidad, IMU y reloj. También se recibió una muestra en `/tf` con la pose del modelo en el marco `casa_orbslam3`.
 - Los archivos SDF del dron y la casa pasan la comprobación sintáctica local.
-- En la repetición documentada para 1.3, el controlador confirmó el final de la misma trayectoria `(8.50, -10.00, 1.00), yaw=90.0°` en los seis modos. El último estado observado al terminar fue `OK (2)` para `mono`, `stereo`, `rgbd` y `stereo_imu`.
+- La ruta manual de 1.3 ya se sustituyó por puntos seleccionados en RViz y movimiento dinámico. Debe repetirse cada modo con la nueva trayectoria; los resultados anteriores no describen este controlador.
 - En `mono_imu`, ORB-SLAM3 llegó antes a `OK (2)`, después perdió el mapa y terminó en `NOT_INITIALIZED (1)`. En `rgbd_imu` reinició el mapa, informó `not enough acceleration` y terminó también en estado 1. Las capturas muestran el estado visible de cada ejecución, incluidos estos dos casos.
-- El controlador actual actualiza la pose del modelo mediante el servicio `SetEntityPose`; no integra dinámica de vuelo. La pose en TF es ground truth de simulación, no una segunda estimación SLAM ni una medida de aceleración física.
+- El controlador de posición usa odometría de Gazebo como realimentación. El control de velocidad/actitud de Gazebo usa además el estado interno de simulación. El recorrido físico sigue siendo una referencia de laboratorio y no valida navegación basada en la estimación ORB-SLAM3.
 - Las ejecuciones con `gui:=false gazebo_gui:=false rviz:=false` permiten repetir pruebas de terminal. El mapa XY de la ruta exterior, calculado a partir de la caja envolvente de la malla, está en `../../Figuras/1_El_Problema_De_Slam_Visual/1_ruta_exterior_house_1.svg`.
 
 ## Capturas Pangolin de los seis modos

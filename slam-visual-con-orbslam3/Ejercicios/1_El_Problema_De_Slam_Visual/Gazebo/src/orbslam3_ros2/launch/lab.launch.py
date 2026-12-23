@@ -7,7 +7,6 @@ from launch.conditions import IfCondition, UnlessCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
-from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description():
@@ -47,7 +46,6 @@ def generate_launch_description():
             name="gazebo_ros_bridge",
             output="screen",
             parameters=[{"config_file": bridge}],
-            arguments=["/world/casa_orbslam3/set_pose@ros_gz_interfaces/srv/SetEntityPose"],
         ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(slam_launch),

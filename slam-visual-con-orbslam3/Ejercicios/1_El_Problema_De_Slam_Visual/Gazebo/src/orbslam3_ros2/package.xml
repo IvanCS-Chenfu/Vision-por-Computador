@@ -11,12 +11,12 @@
   <depend>sensor_msgs</depend>
   <depend>geometry_msgs</depend>
   <depend>nav_msgs</depend>
+  <depend>std_msgs</depend>
   <depend>visualization_msgs</depend>
   <depend>cv_bridge</depend>
   <depend>message_filters</depend>
 
   <exec_depend>ros_gz_bridge</exec_depend>
-  <exec_depend>ros_gz_interfaces</exec_depend>
   <exec_depend>rosgraph_msgs</exec_depend>
   <exec_depend>tf2_msgs</exec_depend>
   <exec_depend>rclpy</exec_depend>
