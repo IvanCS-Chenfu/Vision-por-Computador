@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Organización de la instalación de ORB-SLAM3 y el wrapper ROS 2</title>
+  <desc id="descripcion">Diagrama de las dependencias del sistema, las dependencias compartidas compiladas en Ejercicios/Comun y el workspace Gazebo que contiene el wrapper ROS 2. Distingue fuentes, builds y prefijos instalados dentro de .deps, que se ignora en Git.</desc>
+  <defs>
+    <marker id="flecha" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#526174"/>
+    </marker>
+    <style>
+      text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #182230; }
+      .title { font-size: 30px; font-weight: 750; }
+      .subtitle { font-size: 16px; fill: #526174; }
+      .system { fill: #f0f5ff; stroke: #9ab6e8; stroke-width: 2; }
+      .shared { fill: #f1f8f6; stroke: #8ebba9; stroke-width: 2; }
+      .workspace { fill: #fff8eb; stroke: #dfbd78; stroke-width: 2; }
+      .box { fill: #ffffff; stroke: #9aa8b8; stroke-width: 1.5; }
+      .h { font-size: 21px; font-weight: 700; }
+      .label { font-size: 15px; }
+      .small { font-size: 13px; fill: #526174; }
+      .arrow { fill: none; stroke: #526174; stroke-width: 2.5; marker-end: url(#flecha); }
+      .flow { font-size: 13px; font-weight: 650; fill: #435166; }
+    </style>
+  </defs>
+  <rect width="1400" height="760" fill="#eef2f7"/>
+  <text x="45" y="52" class="title">¿Dónde vive cada parte del laboratorio?</text>
+  <text x="45" y="82" class="subtitle">Sistema instalado · dependencias compartidas · workspace del wrapper</text>
+  <rect x="40" y="112" width="1320" height="150" rx="18" class="system"/>
+  <text x="68" y="150" class="h">1 · Software del sistema</text>
+  <text x="68" y="176" class="small">Fuera de este repositorio</text>
+  <rect x="70" y="194" width="330" height="48" rx="10" class="box"/>
+  <text x="92" y="224" class="label">ROS 2 Jazzy</text>
+  <rect x="430" y="194" width="330" height="48" rx="10" class="box"/>
+  <text x="452" y="224" class="label">Gazebo Harmonic</text>
+  <rect x="790" y="194" width="525" height="48" rx="10" class="box"/>
+  <text x="812" y="224" class="label">Compilador y bibliotecas del sistema</text>
+  <path d="M700 262 V304" class="arrow"/>
+  <text x="718" y="290" class="flow">proporcionan herramientas y bibliotecas</text>
+  <rect x="40" y="310" width="1320" height="230" rx="18" class="shared"/>
+  <text x="68" y="350" class="h">2 · Dependencias compartidas</text>
+  <text x="68" y="376" class="small">repo/slam-visual-con-orbslam3/Ejercicios/Comun/ · instalaciones locales en .deps/ (ignorada por Git)</text>
+  <rect x="70" y="398" width="285" height="94" rx="12" class="box"/>
+  <text x="92" y="429" class="label" font-weight="700">Fuentes</text>
+  <text x="92" y="454" class="small">orbslam3-src + vocabulario ORB</text>
+  <text x="92" y="475" class="small">Pangolin · cv_bridge · ros_gz</text>
+  <path d="M355 445 H414" class="arrow"/>
+  <text x="365" y="427" class="flow">compilar</text>
+  <rect x="420" y="398" width="285" height="94" rx="12" class="box"/>
+  <text x="442" y="429" class="label" font-weight="700">Builds</text>
+  <text x="442" y="454" class="small">orbslam3-build · pangolin-build</text>
+  <text x="442" y="475" class="small">cvbridge-build · ros_gz-build</text>
+  <path d="M705 445 H764" class="arrow"/>
+  <text x="715" y="427" class="flow">instalar</text>
+  <rect x="770" y="398" width="545" height="94" rx="12" class="box"/>
+  <text x="792" y="429" class="label" font-weight="700">Prefijos locales</text>
+  <text x="792" y="454" class="small">pangolin-install · cvbridge-install · ros_gz-install</text>
+  <text x="792" y="475" class="small">libORB_SLAM3.so queda en orbslam3-build</text>
+  <text x="70" y="520" class="small">Comun/README.md fija las revisiones y los comandos para reproducir esta preparación.</text>
+  <path d="M700 540 V580" class="arrow"/>
+  <text x="718" y="566" class="flow">activar.sh expone estos prefijos al workspace</text>
+  <rect x="40" y="586" width="1320" height="140" rx="18" class="workspace"/>
+  <text x="68" y="626" class="h">3 · Workspace del laboratorio Gazebo</text>
+  <text x="68" y="652" class="small">repo/slam-visual-con-orbslam3/Ejercicios/1_El_Problema_De_Slam_Visual/Gazebo/</text>
+  <rect x="70" y="670" width="365" height="42" rx="9" class="box"/>
+  <text x="88" y="697" class="label">orbslam3_ros2: nodo y configuración</text>
+  <rect x="465" y="670" width="365" height="42" rx="9" class="box"/>
+  <text x="483" y="697" class="label">launch, bridge y controlador</text>
+  <rect x="860" y="670" width="455" height="42" rx="9" class="box"/>
+  <text x="878" y="697" class="label">mundo, casa y modelo del dron</text>
+</svg>
