@@ -50,11 +50,17 @@ target_compile_features(trajectory_force_controller PRIVATE cxx_std_17)
 target_include_directories(trajectory_force_controller PRIVATE src/lib_tray/include)
 ament_target_dependencies(trajectory_force_controller rclcpp nav_msgs geometry_msgs actuator_msgs)
 target_link_libraries(trajectory_force_controller gen_tray_pol3 Eigen3::Eigen)
+
+add_executable(ground_truth_adapter src/control/ground_truth_adapter.cpp)
+target_compile_features(ground_truth_adapter PRIVATE cxx_std_17)
+ament_target_dependencies(ground_truth_adapter rclcpp nav_msgs geometry_msgs)
+target_link_libraries(ground_truth_adapter Eigen3::Eigen)
 set_target_properties(orbslam3_node PROPERTIES
   BUILD_RPATH "${ORB_SLAM3_ROOT}/lib;$ENV{PANGOLIN_ROOT}/lib"
   INSTALL_RPATH "${ORB_SLAM3_ROOT}/lib;$ENV{PANGOLIN_ROOT}/lib")
 
 install(TARGETS orbslam3_node DESTINATION lib/${PROJECT_NAME})
 install(TARGETS trajectory_force_controller DESTINATION lib/${PROJECT_NAME})
+install(TARGETS ground_truth_adapter DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY launch config rviz worlds models DESTINATION share/${PROJECT_NAME})
 ament_package()

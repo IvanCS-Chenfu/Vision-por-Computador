@@ -35,7 +35,7 @@
     <include>
       <uri>model://orbslam3_drone</uri>
       <name>orbslam3_drone</name>
-      <pose>-10 -10 1 0 0 1.57079632679</pose>
+      <pose>-10 -10 0.026 0 0 1.57079632679</pose>
     </include>
   </world>
 </sdf>

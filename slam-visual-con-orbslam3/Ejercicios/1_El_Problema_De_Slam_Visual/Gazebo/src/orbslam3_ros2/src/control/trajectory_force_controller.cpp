@@ -3,7 +3,7 @@
 #include <actuator_msgs/msg/actuators.hpp>
 #include <geometry_msgs/msg/point_stamped.hpp>
 #include <geometry_msgs/msg/pose_stamped.hpp>
-#include <nav_msgs/msg/odometry.hpp>
+#include <geometry_msgs/msg/twist_stamped.hpp>
 #include <nav_msgs/msg/path.hpp>
 #include <rclcpp/rclcpp.hpp>
 
@@ -14,8 +14,10 @@
 #include <array>
 #include <chrono>
 #include <cmath>
+#include <functional>
 #include <memory>
 #include <optional>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -28,19 +30,7 @@ using namespace std::chrono_literals;
 namespace
 {
 constexpr double kPi = 3.14159265358979323846;
-// La masa total del modelo es 1,4 kg: 1,2 kg del cuerpo y 0,2 kg de los rotores.
-constexpr double kMass = 1.4;
-constexpr double kGravity = 9.81;
-constexpr double kArmX = 0.18;
-constexpr double kArmY = 0.18;
-constexpr double kThrustConstant = 8.54858e-6;
-constexpr double kMomentConstant = 0.016;
-constexpr double kMaxMotorSpeed = 800.0;
 constexpr double kTrajectoryDuration = 20.0;
-constexpr double kPositionKp = 2.5;
-constexpr double kPositionKv = 5.0;
-constexpr double kAttitudeKp = 0.5;
-constexpr double kAttitudeKv = 0.5;
 
 double YawFromQuaternion(const Eigen::Quaterniond & q)
 {
@@ -50,7 +40,8 @@ double YawFromQuaternion(const Eigen::Quaterniond & q)
 
 Eigen::Quaterniond QuaternionFromPose(const geometry_msgs::msg::Quaternion & q)
 {
-  return Eigen::Quaterniond(q.w, q.x, q.y, q.z).normalized();
+  Eigen::Quaterniond result(q.w, q.x, q.y, q.z);
+  return result.norm() > 1e-9 ? result.normalized() : Eigen::Quaterniond::Identity();
 }
 
 Vector3d Vee(const Matrix3d & m)
@@ -67,9 +58,33 @@ public:
   {
     auto_mission_ = declare_parameter<bool>("auto_mission", true);
     world_frame_ = declare_parameter<std::string>("world_frame", "casa_orbslam3");
-    odom_sub_ = create_subscription<nav_msgs::msg::Odometry>(
-      "/orbslam3_drone/odometry", rclcpp::QoS(20),
-      std::bind(&TrajectoryForceController::OnOdometry, this, std::placeholders::_1));
+    mass_ = declare_parameter<double>("mass", 1.4);
+    gravity_ = declare_parameter<double>("gravity", 9.81);
+    inertia_values_ = declare_parameter<std::vector<double>>(
+      "inertia", {0.00803107, 0.00803107, 0.015805, 0.0, 0.0, 0.0});
+    arm_length_ = declare_parameter<double>("arm_length", 0.25);
+    arm_angle_deg_ = declare_parameter<double>("arm_angle_deg", 45.0);
+    moment_constant_ = declare_parameter<double>("moment_constant", 0.02);
+    thrust_constant_ = declare_parameter<double>("thrust_constant", 8.54858e-6);
+    max_motor_speed_ = declare_parameter<double>("max_motor_speed", 800.0);
+    position_kp_ = declare_parameter<double>("position_kp", 2.0);
+    position_kv_ = declare_parameter<double>("position_kv", 7.0);
+    attitude_kr_ = declare_parameter<double>("attitude_kr", 0.1);
+    attitude_kw_ = declare_parameter<double>("attitude_kw", 0.1);
+
+    if (inertia_values_.size() != 6) {
+      throw std::invalid_argument("inertia debe contener [Ixx, Iyy, Izz, Ixy, Ixz, Iyz]");
+    }
+    inertia_ << inertia_values_[0], inertia_values_[3], inertia_values_[4],
+      inertia_values_[3], inertia_values_[1], inertia_values_[5],
+      inertia_values_[4], inertia_values_[5], inertia_values_[2];
+
+    pose_sub_ = create_subscription<geometry_msgs::msg::PoseStamped>(
+      "/sensor/GT/pose", rclcpp::QoS(20),
+      std::bind(&TrajectoryForceController::OnGroundTruthPose, this, std::placeholders::_1));
+    velocity_sub_ = create_subscription<geometry_msgs::msg::TwistStamped>(
+      "/sensor/GT/vel", rclcpp::QoS(20),
+      std::bind(&TrajectoryForceController::OnGroundTruthVelocity, this, std::placeholders::_1));
     point_sub_ = create_subscription<geometry_msgs::msg::PointStamped>(
       "/clicked_point", 10,
       std::bind(&TrajectoryForceController::OnClickedPoint, this, std::placeholders::_1));
@@ -82,35 +97,28 @@ public:
     timer_ = create_wall_timer(20ms, std::bind(&TrajectoryForceController::ControlTick, this));
     mission_ = {{-6.0, -10.0, 1.0, kPi / 2.0}, {6.0, -10.0, 1.0, kPi / 2.0}};
     RCLCPP_INFO(get_logger(),
-      "Control de fuerzas activo: odometría Ground Truth de Gazebo, GenTrayPol3 C++ y tramos de %.0f s.",
+      "Control geométrico activo: Ground Truth pose/velocidad, GenTrayPol3 C++ y tramos de %.0f s.",
       kTrajectoryDuration);
   }
 
 private:
-  void OnOdometry(const nav_msgs::msg::Odometry::SharedPtr msg)
+  void OnGroundTruthPose(const geometry_msgs::msg::PoseStamped::SharedPtr msg)
   {
-    odom_ = *msg;
-    last_odom_ = std::chrono::steady_clock::now();
+    pose_ = *msg;
+    last_pose_receive_ = std::chrono::steady_clock::now();
   }
 
-  void OnClickedPoint(const geometry_msgs::msg::PointStamped::SharedPtr msg)
+  void OnGroundTruthVelocity(const geometry_msgs::msg::TwistStamped::SharedPtr msg)
   {
-    if (!ValidFrame(msg->header.frame_id) || !odom_) {
-      RCLCPP_WARN(get_logger(), "Punto ignorado: frame o Ground Truth no disponible.");
-      return;
-    }
-    const auto p = odom_->pose.pose.position;
-    StartGoal({msg->point.x, msg->point.y, p.z}, Yaw(), "Publish Point");
+    velocity_ = *msg;
+    last_velocity_receive_ = std::chrono::steady_clock::now();
   }
 
-  void OnGoalPose(const geometry_msgs::msg::PoseStamped::SharedPtr msg)
+  bool GroundTruthReady() const
   {
-    if (!ValidFrame(msg->header.frame_id) || !odom_) {
-      RCLCPP_WARN(get_logger(), "Pose ignorada: frame o Ground Truth no disponible.");
-      return;
-    }
-    StartGoal({msg->pose.position.x, msg->pose.position.y, msg->pose.position.z},
-      YawFromQuaternion(QuaternionFromPose(msg->pose.orientation)), "PoseStamped");
+    const auto now = std::chrono::steady_clock::now();
+    return pose_ && velocity_ && now - last_pose_receive_ <= 500ms &&
+      now - last_velocity_receive_ <= 500ms;
   }
 
   bool ValidFrame(const std::string & frame) const
@@ -120,32 +128,49 @@ private:
 
   Vector3d Position() const
   {
-    const auto & p = odom_->pose.pose.position;
+    const auto & p = pose_->pose.position;
     return {p.x, p.y, p.z};
   }
 
   Vector3d VelocityWorld() const
   {
-    const auto & t = odom_->twist.twist.linear;
-    const auto q = QuaternionFromPose(odom_->pose.pose.orientation);
-    return q * Vector3d(t.x, t.y, t.z);
+    const auto & v = velocity_->twist.linear;
+    return {v.x, v.y, v.z};
+  }
+
+  Vector3d AngularVelocityWorld() const
+  {
+    const auto & w = velocity_->twist.angular;
+    return {w.x, w.y, w.z};
+  }
+
+  Matrix3d Rotation() const
+  {
+    return QuaternionFromPose(pose_->pose.orientation).toRotationMatrix();
   }
 
   double Yaw() const
   {
-    return YawFromQuaternion(QuaternionFromPose(odom_->pose.pose.orientation));
+    return YawFromQuaternion(QuaternionFromPose(pose_->pose.orientation));
   }
 
-  Vector3d AngularVelocityBody() const
+  void OnClickedPoint(const geometry_msgs::msg::PointStamped::SharedPtr msg)
   {
-    const auto & w = odom_->twist.twist.angular;
-    return {w.x, w.y, w.z};
+    if (!ValidFrame(msg->header.frame_id) || !GroundTruthReady()) {
+      RCLCPP_WARN(get_logger(), "Punto ignorado: frame o Ground Truth no disponible.");
+      return;
+    }
+    StartGoal({msg->point.x, msg->point.y, Position().z()}, Yaw(), "Publish Point");
   }
 
-  double AngularVelocityWorldZ() const
+  void OnGoalPose(const geometry_msgs::msg::PoseStamped::SharedPtr msg)
   {
-    const auto q = QuaternionFromPose(odom_->pose.pose.orientation);
-    return (q * AngularVelocityBody()).z();
+    if (!ValidFrame(msg->header.frame_id) || !GroundTruthReady()) {
+      RCLCPP_WARN(get_logger(), "Pose ignorada: frame o Ground Truth no disponible.");
+      return;
+    }
+    StartGoal({msg->pose.position.x, msg->pose.position.y, msg->pose.position.z},
+      YawFromQuaternion(QuaternionFromPose(msg->pose.orientation)), "PoseStamped");
   }
 
   void StartGoal(const Vector3d & target, double target_yaw, const std::string & source)
@@ -158,7 +183,7 @@ private:
     trajectory_.calcular_trayectoria(
       {p0.x(), p0.y(), p0.z(), yaw0},
       {target.x(), target.y(), target.z(), yaw0 + yaw_delta},
-      {v0.x(), v0.y(), v0.z(), AngularVelocityWorldZ()},
+      {v0.x(), v0.y(), v0.z(), AngularVelocityWorld().z()},
       {0.0, 0.0, 0.0, 0.0},
       {kTrajectoryDuration, kTrajectoryDuration, kTrajectoryDuration, kTrajectoryDuration},
       {true, true, true, true});
@@ -185,30 +210,88 @@ private:
       std::to_string(mission_index_) + "/" + std::to_string(mission_.size()));
   }
 
-  Matrix3d DesiredRotation(const Vector3d & force_world, double yaw) const
+  Matrix3d DesiredRotation(const Vector3d & force_world, double yaw,
+    double yaw_rate, Matrix3d & desired_rotation_dot) const
   {
-    Vector3d b3 = force_world.normalized();
+    const double force_norm = std::max(force_world.norm(), 1e-8);
+    const Vector3d b3 = force_world / force_norm;
+    const Vector3d b3_dot =
+      (Matrix3d::Identity() - b3 * b3.transpose()) * desired_force_jerk_ / force_norm;
     const Vector3d heading(std::cos(yaw), std::sin(yaw), 0.0);
-    Vector3d b2 = b3.cross(heading);
-    if (b2.norm() < 1e-6) {
-      b2 = b3.cross(Vector3d::UnitY());
-    }
-    b2.normalize();
-    const Vector3d b1 = b2.cross(b3).normalized();
+    const Vector3d heading_dot = yaw_rate * Vector3d(-std::sin(yaw), std::cos(yaw), 0.0);
+    const Vector3d h = b3.cross(heading);
+    const Vector3d h_dot = b3_dot.cross(heading) + b3.cross(heading_dot);
+    const double h_norm = std::max(h.norm(), 1e-8);
+    const Vector3d b2 = h / h_norm;
+    const Vector3d b2_dot = (Matrix3d::Identity() - b2 * b2.transpose()) * h_dot / h_norm;
+    const Vector3d b1 = b2.cross(b3);
+    const Vector3d b1_dot = b2_dot.cross(b3) + b2.cross(b3_dot);
+
     Matrix3d desired;
     desired.col(0) = b1;
     desired.col(1) = b2;
     desired.col(2) = b3;
+    desired_rotation_dot.col(0) = b1_dot;
+    desired_rotation_dot.col(1) = b2_dot;
+    desired_rotation_dot.col(2) = b3_dot;
     return desired;
+  }
+
+  void PublishMotorSpeeds(const Vector3d & force_world, double desired_yaw,
+    double desired_yaw_rate)
+  {
+    const Matrix3d rotation = Rotation();
+    Matrix3d desired_rotation_dot;
+    const Matrix3d desired_rotation = DesiredRotation(
+      force_world, desired_yaw, desired_yaw_rate, desired_rotation_dot);
+    const Vector3d omega_desired = Vee(desired_rotation.transpose() * desired_rotation_dot);
+    const Vector3d omega_body = rotation.transpose() * AngularVelocityWorld();
+    const Matrix3d attitude_skew = 0.5 *
+      (desired_rotation.transpose() * rotation - rotation.transpose() * desired_rotation);
+    const Vector3d attitude_error = Vee(attitude_skew);
+    const Vector3d angular_velocity_error = omega_body -
+      rotation.transpose() * desired_rotation * omega_desired;
+    const Vector3d torque = -attitude_kr_ * attitude_error -
+      attitude_kw_ * angular_velocity_error + omega_body.cross(inertia_ * omega_body);
+    const double collective = std::clamp(force_world.dot(rotation.col(2)), 0.0,
+      4.0 * thrust_constant_ * max_motor_speed_ * max_motor_speed_);
+
+    const double arm_x = arm_length_ * std::cos(arm_angle_deg_ * kPi / 180.0);
+    const double arm_y = arm_length_ * std::sin(arm_angle_deg_ * kPi / 180.0);
+    Matrix4d allocation;
+    allocation << 1.0, 1.0, 1.0, 1.0,
+      arm_y, arm_y, -arm_y, -arm_y,
+      -arm_x, arm_x, arm_x, -arm_x,
+      -moment_constant_, moment_constant_, -moment_constant_, moment_constant_;
+    const Vector4d rotor_thrust = allocation.fullPivLu().solve(
+      Vector4d(collective, torque.x(), torque.y(), torque.z()));
+
+    actuator_msgs::msg::Actuators command;
+    command.velocity.reserve(4);
+    for (Eigen::Index i = 0; i < 4; ++i) {
+      const double thrust = std::clamp(rotor_thrust[i], 0.0,
+        thrust_constant_ * max_motor_speed_ * max_motor_speed_);
+      command.velocity.push_back(std::sqrt(thrust / thrust_constant_));
+    }
+    motor_pub_->publish(command);
+  }
+
+  void PublishHover()
+  {
+    if (!GroundTruthReady()) {
+      return;
+    }
+    const Vector3d force = mass_ * (position_kp_ * (hold_position_ - Position()) -
+      position_kv_ * VelocityWorld() + Vector3d(0.0, 0.0, gravity_));
+    desired_force_jerk_.setZero();
+    PublishMotorSpeeds(force, hold_yaw_, 0.0);
   }
 
   void PublishReferencePath()
   {
     nav_msgs::msg::Path path;
     path.header.frame_id = world_frame_;
-    const auto now_ns = get_clock()->now().nanoseconds();
-    path.header.stamp.sec = static_cast<int32_t>(now_ns / 1000000000LL);
-    path.header.stamp.nanosec = static_cast<uint32_t>(now_ns % 1000000000LL);
+    path.header.stamp = get_clock()->now();
     for (int i = 0; i <= 100; ++i) {
       const auto sample = trajectory_.evaluar(kTrajectoryDuration * i / 100.0);
       geometry_msgs::msg::PoseStamped pose;
@@ -223,50 +306,9 @@ private:
     path_pub_->publish(path);
   }
 
-  void PublishMotorSpeeds(const Vector3d & force_world, double desired_yaw)
-  {
-    const auto q = QuaternionFromPose(odom_->pose.pose.orientation);
-    const Matrix3d rotation = q.toRotationMatrix();
-    const Matrix3d desired_rotation = DesiredRotation(force_world, desired_yaw);
-    const Matrix3d attitude_skew = 0.5 *
-      (desired_rotation.transpose() * rotation - rotation.transpose() * desired_rotation);
-    const Vector3d attitude_error = Vee(attitude_skew);
-    const Vector3d torque = -kAttitudeKp * attitude_error -
-      kAttitudeKv * AngularVelocityBody();
-    const double collective = std::clamp(force_world.dot(rotation.col(2)), 0.0,
-      4.0 * kThrustConstant * kMaxMotorSpeed * kMaxMotorSpeed);
-
-    Matrix4d allocation;
-    allocation << 1.0, 1.0, 1.0, 1.0,
-      kArmY, -kArmY, -kArmY, kArmY,
-      -kArmX, kArmX, -kArmX, kArmX,
-      -kMomentConstant, -kMomentConstant, kMomentConstant, kMomentConstant;
-    const Vector4d rotor_thrust = allocation.fullPivLu().solve(
-      Vector4d(collective, torque.x(), torque.y(), torque.z()));
-
-    actuator_msgs::msg::Actuators command;
-    command.velocity.reserve(4);
-    for (Eigen::Index i = 0; i < 4; ++i) {
-      const double thrust = std::clamp(rotor_thrust[i], 0.0,
-        kThrustConstant * kMaxMotorSpeed * kMaxMotorSpeed);
-      command.velocity.push_back(std::sqrt(thrust / kThrustConstant));
-    }
-    motor_pub_->publish(command);
-  }
-
-  void PublishHover()
-  {
-    if (!odom_) {
-      return;
-    }
-    const Vector3d force = kMass * (kPositionKp * (hold_position_ - Position()) -
-      kPositionKv * VelocityWorld() + Vector3d(0.0, 0.0, kGravity));
-    PublishMotorSpeeds(force, hold_yaw_);
-  }
-
   void ControlTick()
   {
-    if (!odom_ || std::chrono::steady_clock::now() - last_odom_ > 500ms) {
+    if (!GroundTruthReady()) {
       return;
     }
     if (!active_) {
@@ -285,14 +327,15 @@ private:
     const Vector3d desired_position(samples[0][0], samples[1][0], samples[2][0]);
     const Vector3d desired_velocity(samples[0][1], samples[1][1], samples[2][1]);
     const Vector3d desired_acceleration(samples[0][2], samples[1][2], samples[2][2]);
+    const Vector3d desired_jerk(samples[0][3], samples[1][3], samples[2][3]);
     const double desired_yaw = samples[3][0];
-    const double yaw_rate = samples[3][1];
+    const double desired_yaw_rate = samples[3][1];
     const Vector3d position_error = desired_position - Position();
     const Vector3d velocity_error = desired_velocity - VelocityWorld();
-    Vector3d force = kMass * (desired_acceleration + kPositionKp * position_error +
-      kPositionKv * velocity_error + Vector3d(0.0, 0.0, kGravity));
-    force.z() = std::max(force.z(), 0.15 * kMass * kGravity);
-    PublishMotorSpeeds(force, desired_yaw);
+    const Vector3d force = mass_ * (desired_acceleration + position_kp_ * position_error +
+      position_kv_ * velocity_error + Vector3d(0.0, 0.0, gravity_));
+    desired_force_jerk_ = mass_ * desired_jerk;
+    PublishMotorSpeeds(force, desired_yaw, desired_yaw_rate);
 
     const double yaw_error = std::atan2(std::sin(target_yaw_ - Yaw()),
       std::cos(target_yaw_ - Yaw()));
@@ -310,25 +353,41 @@ private:
     } else {
       reached_since_.reset();
     }
-    (void)yaw_rate;
   }
 
   bool auto_mission_{true};
+  bool active_{false};
+  bool goal_seen_{false};
   std::string world_frame_;
-  std::optional<nav_msgs::msg::Odometry> odom_;
-  std::chrono::steady_clock::time_point last_odom_{};
+  double mass_{1.4};
+  double gravity_{9.81};
+  double arm_length_{0.25};
+  double arm_angle_deg_{45.0};
+  double moment_constant_{0.02};
+  double thrust_constant_{8.54858e-6};
+  double max_motor_speed_{800.0};
+  double position_kp_{2.0};
+  double position_kv_{7.0};
+  double attitude_kr_{0.1};
+  double attitude_kw_{0.1};
+  double target_yaw_{0.0};
+  double hold_yaw_{0.0};
+  std::vector<double> inertia_values_;
+  Matrix3d inertia_{Matrix3d::Identity()};
+  Vector3d target_{Vector3d::Zero()};
+  Vector3d hold_position_{Vector3d::Zero()};
+  Vector3d desired_force_jerk_{Vector3d::Zero()};
+  std::optional<geometry_msgs::msg::PoseStamped> pose_;
+  std::optional<geometry_msgs::msg::TwistStamped> velocity_;
+  std::chrono::steady_clock::time_point last_pose_receive_{};
+  std::chrono::steady_clock::time_point last_velocity_receive_{};
   std::vector<std::array<double, 4>> mission_;
   std::size_t mission_index_{0};
   lib_tray::GenTrayPol3 trajectory_;
-  Vector3d target_{Vector3d::Zero()};
-  Vector3d hold_position_{Vector3d::Zero()};
-  double target_yaw_{0.0};
-  double hold_yaw_{0.0};
-  bool active_{false};
-  bool goal_seen_{false};
   rclcpp::Time trajectory_start_{0, 0, RCL_ROS_TIME};
   std::optional<rclcpp::Time> reached_since_;
-  rclcpp::Subscription<nav_msgs::msg::Odometry>::SharedPtr odom_sub_;
+  rclcpp::Subscription<geometry_msgs::msg::PoseStamped>::SharedPtr pose_sub_;
+  rclcpp::Subscription<geometry_msgs::msg::TwistStamped>::SharedPtr velocity_sub_;
   rclcpp::Subscription<geometry_msgs::msg::PointStamped>::SharedPtr point_sub_;
   rclcpp::Subscription<geometry_msgs::msg::PoseStamped>::SharedPtr goal_sub_;
   rclcpp::Publisher<actuator_msgs::msg::Actuators>::SharedPtr motor_pub_;

@@ -55,6 +55,13 @@ def generate_launch_description():
         ),
         Node(
             package="orbslam3_ros2",
+            executable="ground_truth_adapter",
+            name="ground_truth_adapter",
+            output="screen",
+            parameters=[{"use_sim_time": True}],
+        ),
+        Node(
+            package="orbslam3_ros2",
             executable="trajectory_force_controller",
             name="trajectory_force_controller",
             output="screen",
