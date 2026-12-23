@@ -48,7 +48,7 @@ La referencia se publica en `/drone/commanded_path`. El punto de RViz debe estar
 
 `gui:=true` abre el viewer de Pangolin; el laboratorio también abre Gazebo y RViz2. En esta primera integración, MapPoints seguidos, pose y trayectoria se exponen como mensajes ROS (`PointCloud2`, `PoseStamped`, `Path`). La GUI interna muestra más estado del mapa, incluidos keyframes. RViz2 no recibe automáticamente la lista completa de keyframes persistentes del core de ORB-SLAM3.
 
-El dron ya no recibe órdenes `SetEntityPose` ni comandos de velocidad al plugin `MulticopterVelocityControl`. El modelo es dinámico, tiene cuatro enlaces de rotor y conserva los sistemas `MulticopterMotorModel` de Gazebo Harmonic. Su masa total es 1.4 kg; la inercia diagonal agregada es aproximadamente `[0.00803107, 0.00803107, 0.015805] kg·m²`. El controlador adopta los parámetros del proyecto de referencia: `Kp=2`, `Kv=7`, `Kr=0.1`, `Kw=0.1`, brazos de 0.25 m a 45° y constante de momento 0.02. `OdometryPublisher` alimenta la interfaz Ground Truth usada por el control; ORB-SLAM3 procesa las cámaras y la IMU en paralelo sin recibir Ground Truth. La ruta de ORB-SLAM3 permanece en su propio frame y no se compara geométricamente con world hasta que se implemente y valide un alineamiento entre ambos marcos.
+El dron ya no recibe órdenes `SetEntityPose` ni comandos de velocidad al plugin `MulticopterVelocityControl`. El modelo es dinámico y conserva los sistemas `MulticopterMotorModel` de Gazebo Harmonic. Sus cuatro brazos fijos siguen la geometría del URDF de referencia (0,25 m, radio 0,01 m y separación de 45°); los joints de los motores quedan centrados en sus cilindros, de modo que solo giran los rotores. Su masa total es 1.4 kg; la inercia diagonal agregada es aproximadamente `[0.00803107, 0.00803107, 0.015805] kg·m²`. El controlador adopta los parámetros del proyecto de referencia: `Kp=2`, `Kv=7`, `Kr=0.1`, `Kw=0.1`, brazos de 0.25 m a 45° y constante de momento 0.02. `OdometryPublisher` alimenta la interfaz Ground Truth usada por el control; ORB-SLAM3 procesa las cámaras y la IMU en paralelo sin recibir Ground Truth. La ruta de ORB-SLAM3 permanece en su propio frame y no se compara geométricamente con world hasta que se implemente y valide un alineamiento entre ambos marcos.
 
 ## Comprobaciones
 
@@ -69,24 +69,24 @@ Las últimas dos salidas aparecen cuando el tracker llega al estado de seguimien
 - `cv_bridge` y `ros_gz_bridge` compilan desde sus fuentes fijadas.
 - El wrapper C++ carga los seis perfiles YAML y el bridge publica entradas de imagen, profundidad, IMU y reloj. También se recibió una muestra en `/tf` con la pose del modelo en el marco `casa_orbslam3`.
 - Los archivos SDF del dron y la casa pasan la comprobación sintáctica local.
-- La ruta manual de 1.3 se sustituyó por puntos seleccionados en RViz y movimiento dinámico. Se probaron los seis modos con el nuevo launch; los tres visuales mantuvieron tracking `OK (2)` y alcanzaron el destino.
-- En las modalidades visual-inerciales ORB-SLAM3 llega a tracking `OK (2)`, pero durante estas pasadas repite reinicios del mapa por movimiento insuficiente y no queda validado de forma estable. En una ejecución `mono_imu` el proceso terminó en estado 1; `rgbd_imu` informó `not enough acceleration`; `stereo_imu` mantuvo tracking durante la ruta, pero también reinició el mapa repetidamente. Por eso las capturas inerciales documentan el comportamiento observado y no se presentan como validación satisfactoria.
-- El wrapper espera ahora que haya dos muestras IMU entre imágenes y descarta pares con timestamps no crecientes antes de llamar a ORB-SLAM3. Esto evita entregar intervalos IMU vacíos al preintegrador durante el arranque; no corrige la excitación insuficiente de la trayectoria.
-- El controlador C++ realimenta pose y velocidad Ground Truth mediante `/sensor/GT/pose` y `/sensor/GT/vel`, y acciona los motores con `actuator_msgs/msg/Actuators`. En una pasada aislada con `auto_mission:=true`, recorrió desde el suelo hasta `(-6,-10,1,90°)` y después hasta `(6,-10,1,90°)` en dos tramos de 20 s. Los puntos registrados al declararlos alcanzados fueron `(-6.02,-10.00,1.01,90°)` y `(5.97,-10.00,1.01,90°)`; ORB-SLAM3 mantuvo tracking 2 durante toda esa pasada. El recorrido valida el lazo dinámico con Ground Truth, no navegación basada en la estimación de ORB-SLAM3.
+- La ruta manual de 1.3 se sustituyó por puntos seleccionados en RViz y movimiento dinámico. Con los brazos fijos y los joints de rotor centrados se repitieron los seis modos con la trayectoria completa. `mono`, `stereo`, `rgbd` y `stereo_imu` alcanzaron ambos destinos y terminaron con tracking `OK (2)`.
+- `mono_imu` y `rgbd_imu` también movieron el dron hasta ambos destinos, pero no mantuvieron el SLAM: `mono_imu` reinició el mapa varias veces y acabó en estado 1; `rgbd_imu` repitió `not enough acceleration` y acabó en estado 1. El modo `stereo_imu` mantuvo estado 2 durante la ruta. Estos resultados no validan de forma estable todas las combinaciones inerciales.
+- El wrapper descarta imágenes o pares estéreo/RGB-D con timestamps no crecientes antes de llamar a ORB-SLAM3. Para los modos inerciales espera al menos dos muestras IMU entre imágenes, evitando intervalos vacíos en la preintegración. El filtrado estabilizó las modalidades visuales; no resuelve la excitación insuficiente que afecta a `mono_imu` y `rgbd_imu`.
+- El controlador C++ realimenta pose y velocidad Ground Truth mediante `/sensor/GT/pose` y `/sensor/GT/vel`, y acciona los motores con `actuator_msgs/msg/Actuators`. En las pasadas con `auto_mission:=true`, recorrió desde el suelo hasta `(-6,-10,1,90°)` y después hasta `(6,-10,1,90°)` en dos tramos de 20 s. En una pasada registró `(-6.03,-9.98,1.00,90°)` y `(5.90,-9.96,1.00,90°)` al declarar cada destino alcanzado. El recorrido valida el lazo dinámico con Ground Truth, no navegación basada en la estimación de ORB-SLAM3.
 - Las ejecuciones con `gui:=false gazebo_gui:=false rviz:=false` permiten repetir pruebas de terminal. El mapa XY de la ruta exterior, calculado a partir de la caja envolvente de la malla, está en `../../Figuras/1_El_Problema_De_Slam_Visual/1_ruta_exterior_house_1.svg`.
 
 ## Capturas Pangolin de los seis modos
 
-Cada imagen une las ventanas `Current Frame` y `Map Viewer` de Pangolin capturadas con `gui:=true gazebo_gui:=false rviz:=false`. Las capturas registran la salida observada; no miden precisión ni garantizan que un modo mantenga el tracking con otros movimientos.
+Cada imagen une las ventanas `Current Frame` y `Map Viewer` de Pangolin capturadas con `gui:=true gazebo_gui:=false rviz:=false`. Son capturas previas; los resultados de la tabla se actualizaron con las pruebas headless de la trayectoria completa tras corregir el modelo y los timestamps. No miden precisión ni garantizan tracking con otros movimientos.
 
 | Modo | Resultado observado al terminar la pasada |
 |---|---|
-| `mono` | `Tracking::OK` (2). |
-| `stereo` | `Tracking::OK` (2). |
-| `rgbd` | `Tracking::OK` (2). |
-| `mono_imu` | Llegó a 2, pero perdió el mapa durante la ruta y acabó en estado 1. No validado. |
-| `stereo_imu` | Llegó a 2 durante la ruta; repitió reinicios por movimiento insuficiente. No validado de forma estable. |
-| `rgbd_imu` | Reinició el mapa, informó `not enough acceleration` y acabó en estado 1. No validado. |
+| `mono` | Completó la ruta con `Tracking::OK` (2). |
+| `stereo` | Completó la ruta con `Tracking::OK` (2), sin reinicios continuos por timestamps. |
+| `rgbd` | Completó la ruta con `Tracking::OK` (2). |
+| `mono_imu` | Completó la ruta física, pero ORB-SLAM3 reinició mapas varias veces y acabó en estado 1. |
+| `stereo_imu` | Completó la ruta con `Tracking::OK` (2). |
+| `rgbd_imu` | Completó la ruta física, pero repitió `not enough acceleration` y acabó en estado 1. |
 
 Las seis capturas están en `../../Figuras/1_El_Problema_De_Slam_Visual/` con nombres `3_<modo>_pangolin.png`.
 

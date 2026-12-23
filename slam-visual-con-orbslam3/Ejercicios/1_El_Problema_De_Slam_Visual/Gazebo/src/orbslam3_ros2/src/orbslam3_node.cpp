@@ -162,9 +162,19 @@ private:
     try {
       const auto cv_image = cv_bridge::toCvCopy(image);
       const auto time = stamp(image->header.stamp);
+      if (mode_ == "mono" && time <= last_image_time_) {
+        RCLCPP_WARN_THROTTLE(
+          get_logger(), *get_clock(), 5000,
+          "Descarto imagen monocular con timestamp no creciente (%.9f <= %.9f)",
+          time, last_image_time_);
+        return;
+      }
       const auto imu = mode_ == "mono_imu" ? collectImu(time) :
         std::vector<ORB_SLAM3::IMU::Point>{};
       publish(slam_->TrackMonocular(cv_image->image, time, imu), image->header.stamp);
+      if (mode_ == "mono") {
+        last_image_time_ = time;
+      }
     } catch (const cv_bridge::Exception & error) {
       RCLCPP_ERROR(get_logger(), "cv_bridge: %s", error.what());
     }
@@ -203,12 +213,13 @@ private:
         continue;
       }
       const double time = 0.5 * (left_time + right_time);
-      if (isInertial(mode_) && time <= last_image_time_) {
+      if (time <= last_image_time_) {
         left_queue_.pop_front();
         right_queue_.pop_front();
         RCLCPP_WARN_THROTTLE(
           get_logger(), *get_clock(), 5000,
-          "Descarto par con timestamp no creciente (%.9f <= %.9f)", time, last_image_time_);
+          "Descarto par de imágenes con timestamp no creciente (%.9f <= %.9f)",
+          time, last_image_time_);
         continue;
       }
       if (isInertial(mode_) &&
@@ -229,6 +240,9 @@ private:
         } else {
           const auto depth = cv_bridge::toCvCopy(right);
           publish(slam_->TrackRGBD(image->image, depth->image, time, imu), left->header.stamp);
+        }
+        if (!isInertial(mode_)) {
+          last_image_time_ = time;
         }
       } catch (const cv_bridge::Exception & error) {
         RCLCPP_ERROR(get_logger(), "cv_bridge: %s", error.what());
