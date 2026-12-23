@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="orbslam3_drone">
+    <static>false</static>
+    <link name="base_link">
+      <gravity>false</gravity>
+      <kinematic>true</kinematic>
+      <inertial><mass>1.0</mass><inertia><ixx>0.02</ixx><iyy>0.02</iyy><izz>0.03</izz></inertia></inertial>
+      <collision name="body_collision"><geometry><box><size>0.32 0.32 0.08</size></box></geometry></collision>
+      <visual name="body"><geometry><box><size>0.32 0.32 0.08</size></box></geometry><material><ambient>0.12 0.22 0.32 1</ambient><diffuse>0.12 0.22 0.32 1</diffuse></material></visual>
+      <visual name="front_mark"><pose>0.18 0 0.05 0 0 0</pose><geometry><box><size>0.08 0.04 0.01</size></box></geometry><material><ambient>0.9 0.2 0.1 1</ambient><diffuse>0.9 0.2 0.1 1</diffuse></material></visual>
+
+      <sensor name="imu" type="imu">
+        <pose>0.22 0 0.10 0 0 0</pose><always_on>true</always_on><update_rate>200</update_rate><topic>/camera/imu</topic>
+        <imu><angular_velocity><x><noise type="gaussian"><mean>0</mean><stddev>0.001</stddev></noise></x><y><noise type="gaussian"><mean>0</mean><stddev>0.001</stddev></noise></y><z><noise type="gaussian"><mean>0</mean><stddev>0.001</stddev></noise></z></angular_velocity><linear_acceleration><x><noise type="gaussian"><mean>0</mean><stddev>0.01</stddev></noise></x><y><noise type="gaussian"><mean>0</mean><stddev>0.01</stddev></noise></y><z><noise type="gaussian"><mean>0</mean><stddev>0.01</stddev></noise></z></linear_acceleration></imu>
+      </sensor>
+
+      <sensor name="camera_mono" type="camera">
+        <pose>0.22 0 0.10 0 0 0</pose><always_on>true</always_on><update_rate>30</update_rate><topic>/camera/mono/image</topic>
+        <camera><horizontal_fov>1.3962634</horizontal_fov><image><width>640</width><height>480</height><format>R8G8B8</format></image><clip><near>0.1</near><far>40</far></clip></camera>
+      </sensor>
+      <sensor name="camera_left" type="camera">
+        <pose>0.22 0.06 0.10 0 0 0</pose><always_on>true</always_on><update_rate>30</update_rate><topic>/camera/left/image</topic>
+        <camera><horizontal_fov>1.3962634</horizontal_fov><image><width>640</width><height>480</height><format>R8G8B8</format></image><clip><near>0.1</near><far>40</far></clip></camera>
+      </sensor>
+      <sensor name="camera_right" type="camera">
+        <pose>0.22 -0.06 0.10 0 0 0</pose><always_on>true</always_on><update_rate>30</update_rate><topic>/camera/right/image</topic>
+        <camera><horizontal_fov>1.3962634</horizontal_fov><image><width>640</width><height>480</height><format>R8G8B8</format></image><clip><near>0.1</near><far>40</far></clip></camera>
+      </sensor>
+      <sensor name="camera_rgbd" type="depth_camera">
+        <pose>0.22 0 0.10 0 0 0</pose><always_on>true</always_on><update_rate>30</update_rate>
+        <camera><horizontal_fov>1.3962634</horizontal_fov><image><width>640</width><height>480</height><format>R8G8B8</format></image><clip><near>0.1</near><far>20</far></clip></camera>
+      </sensor>
+      <sensor name="camera_rgbd_color" type="camera">
+        <pose>0.22 0 0.10 0 0 0</pose><always_on>true</always_on><update_rate>30</update_rate><topic>/camera/rgbd/image</topic>
+        <camera><horizontal_fov>1.3962634</horizontal_fov><image><width>640</width><height>480</height><format>R8G8B8</format></image><clip><near>0.1</near><far>20</far></clip></camera>
+      </sensor>
+
+    </link>
+    <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+      <publish_model_pose>true</publish_model_pose><publish_link_pose>true</publish_link_pose>
+      <use_pose_vector_msg>true</use_pose_vector_msg><update_frequency>30</update_frequency>
+    </plugin>
+  </model>
+</sdf>

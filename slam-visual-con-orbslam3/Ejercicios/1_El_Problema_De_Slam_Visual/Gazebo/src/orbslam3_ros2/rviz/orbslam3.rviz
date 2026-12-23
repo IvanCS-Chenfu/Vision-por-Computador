@@ -1,0 +1,31 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Reference Frame: orbslam3_map
+    - Class: rviz_default_plugins/Path
+      Name: Trayectoria ORB-SLAM3
+      Enabled: true
+      Topic:
+        Value: /orbslam3/trajectory
+    - Class: rviz_default_plugins/PointCloud2
+      Name: MapPoints seguidos
+      Enabled: true
+      Topic:
+        Value: /orbslam3/tracked_map_points
+  Global Options:
+    Fixed Frame: orbslam3_map
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 8
