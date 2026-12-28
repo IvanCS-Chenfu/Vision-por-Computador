@@ -77,17 +77,17 @@ Las últimas dos salidas aparecen cuando el tracker llega al estado de seguimien
 
 ## Capturas Pangolin de los seis modos
 
-Cada imagen une las ventanas `Current Frame` y `Map Viewer` de Pangolin capturadas con `gui:=true gazebo_gui:=false rviz:=false`. Son capturas previas; los resultados de la tabla se actualizaron con las pruebas headless de la trayectoria completa tras corregir el modelo y los timestamps. No miden precisión ni garantizan tracking con otros movimientos.
+La carpeta `../../Figuras/1_El_Problema_De_Slam_Visual/` conserva las seis capturas Pangolin combinadas y ofrece recortes separados `3_<modo>_camera.png` y `3_<modo>_map.png`. Los recortes proceden de las capturas combinadas previas; documentan la imagen `Current Frame` y el mapa `Map Viewer`, no un instante común entre sensores. Los GUI antiguos de `mono_imu` y `rgbd_imu` muestran inicializaciones incompletas.
 
-| Modo | Resultado observado al terminar la pasada |
-|---|---|
-| `mono` | Completó la ruta con `Tracking::OK` (2). |
-| `stereo` | Completó la ruta con `Tracking::OK` (2), sin reinicios continuos por timestamps. |
-| `rgbd` | Completó la ruta con `Tracking::OK` (2). |
-| `mono_imu` | Completó la ruta física, pero ORB-SLAM3 reinició mapas varias veces y acabó en estado 1. |
-| `stereo_imu` | Completó la ruta con `Tracking::OK` (2). |
-| `rgbd_imu` | Completó la ruta física, pero repitió `not enough acceleration` y acabó en estado 1. |
+| Modo | Resultado de las pruebas observadas | Evidencia separada |
+|---|---|---|
+| `mono` | Tracking 2 y ambos destinos en pruebas anteriores. En una repetición recompilada el 28-12-2026 alcanzó `(-6.12,-9.97,1.00)` y `(5.94,-9.95,1.00)`, con tramos de 10 s y estado 2 hasta 1710 frames. El proceso terminó con `SIGSEGV` al cerrar. | [Current Frame](../../Figuras/1_El_Problema_De_Slam_Visual/3_mono_camera.png) · [Map Viewer](../../Figuras/1_El_Problema_De_Slam_Visual/3_mono_map.png) |
+| `stereo` | Completó la ruta con tracking 2 en la prueba anterior. | [Current Frame](../../Figuras/1_El_Problema_De_Slam_Visual/3_stereo_camera.png) · [Map Viewer](../../Figuras/1_El_Problema_De_Slam_Visual/3_stereo_map.png) |
+| `rgbd` | Completó la ruta con tracking 2 en la prueba anterior. | [Current Frame](../../Figuras/1_El_Problema_De_Slam_Visual/3_rgbd_camera.png) · [Map Viewer](../../Figuras/1_El_Problema_De_Slam_Visual/3_rgbd_map.png) |
+| `mono_imu` | En las ejecuciones anteriores perdió tracking, reinició mapas y acabó en estado 1. | [Current Frame](../../Figuras/1_El_Problema_De_Slam_Visual/3_mono_imu_camera.png) · [Map Viewer](../../Figuras/1_El_Problema_De_Slam_Visual/3_mono_imu_map.png) |
+| `stereo_imu` | Tras corregir la lectura de `IMU.fastInit`, alcanzó ambos destinos con tracking 2 en la prueba observada. | [Current Frame](../../Figuras/1_El_Problema_De_Slam_Visual/3_stereo_imu_camera.png) · [Map Viewer](../../Figuras/1_El_Problema_De_Slam_Visual/3_stereo_imu_map.png) |
+| `rgbd_imu` | Tres repeticiones posteriores con tramos principales de 10 s alcanzaron ambos destinos con tracking 2 y sin reproducir el aborto previo de VIBA. La causa de `SO3::exp failed` continúa sin identificar. | [Current Frame](../../Figuras/1_El_Problema_De_Slam_Visual/3_rgbd_imu_camera.png) · [Map Viewer](../../Figuras/1_El_Problema_De_Slam_Visual/3_rgbd_imu_map.png) |
 
-Las seis capturas están en `../../Figuras/1_El_Problema_De_Slam_Visual/` con nombres `3_<modo>_pangolin.png`.
+Estas pruebas no miden precisión ni garantizan tracking con otros movimientos. El detalle de errores, correcciones y límites está en la [página de pruebas por modalidad de la Wiki](https://github.com/IvanCS-Chenfu/Vision-por-Computador/wiki/ORB-SLAM3-ROS2-Gazebo-Harmonic#51-prueba-monocular).
 
 El modelo de la casa es **House 1**, de Cole Biesemeyer y Nate Koenig, correspondiente a la referencia de Gazebo Fuel indicada en la página del apartado. Se conservan sus recursos de malla y texturas; el SDF se adaptó a la especificación actual y los materiales a PBR para Gazebo Harmonic. Se incluye su licencia CC BY 3.0 en el directorio del modelo.
