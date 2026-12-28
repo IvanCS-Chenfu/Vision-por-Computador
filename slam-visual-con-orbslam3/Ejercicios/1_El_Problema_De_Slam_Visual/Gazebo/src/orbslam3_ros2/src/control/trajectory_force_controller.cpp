@@ -30,7 +30,14 @@ using namespace std::chrono_literals;
 namespace
 {
 constexpr double kPi = 3.14159265358979323846;
-constexpr double kTrajectoryDuration = 20.0;
+constexpr double kTrajectoryDuration = 10.0;
+constexpr double kExcitationDuration = 5.0;
+
+struct MissionGoal
+{
+  std::array<double, 4> pose;
+  double duration;
+};
 
 double YawFromQuaternion(const Eigen::Quaterniond & q)
 {
@@ -57,6 +64,7 @@ public:
   : Node("orbslam3_lab_trajectory_force_controller"), trajectory_(4)
   {
     auto_mission_ = declare_parameter<bool>("auto_mission", true);
+    imu_excitation_ = declare_parameter<bool>("imu_excitation", false);
     world_frame_ = declare_parameter<std::string>("world_frame", "casa_orbslam3");
     mass_ = declare_parameter<double>("mass", 1.4);
     gravity_ = declare_parameter<double>("gravity", 9.81);
@@ -95,7 +103,12 @@ public:
       "/orbslam3_drone/gazebo/command/motor_speed", 10);
     path_pub_ = create_publisher<nav_msgs::msg::Path>("/drone/commanded_path", 10);
     timer_ = create_wall_timer(20ms, std::bind(&TrajectoryForceController::ControlTick, this));
-    mission_ = {{-6.0, -10.0, 1.0, kPi / 2.0}, {6.0, -10.0, 1.0, kPi / 2.0}};
+    initialization_mission_ = {
+      {{{-8.5, -8.5, 0.65, kPi / 2.0}}, kExcitationDuration},
+      {{{-10.0, -10.0, 0.55, kPi / 2.0}}, kExcitationDuration}};
+    mission_ = {
+      {{{-6.0, -10.0, 1.0, kPi / 2.0}}, kTrajectoryDuration},
+      {{{6.0, -10.0, 1.0, kPi / 2.0}}, kTrajectoryDuration}};
     RCLCPP_INFO(get_logger(),
       "Control geométrico activo: Ground Truth pose/velocidad, GenTrayPol3 C++ y tramos de %.0f s.",
       kTrajectoryDuration);
@@ -160,7 +173,7 @@ private:
       RCLCPP_WARN(get_logger(), "Punto ignorado: frame o Ground Truth no disponible.");
       return;
     }
-    StartGoal({msg->point.x, msg->point.y, Position().z()}, Yaw(), "Publish Point");
+    RequestManualGoal({msg->point.x, msg->point.y, Position().z()}, Yaw(), "Publish Point");
   }
 
   void OnGoalPose(const geometry_msgs::msg::PoseStamped::SharedPtr msg)
@@ -169,11 +182,25 @@ private:
       RCLCPP_WARN(get_logger(), "Pose ignorada: frame o Ground Truth no disponible.");
       return;
     }
-    StartGoal({msg->pose.position.x, msg->pose.position.y, msg->pose.position.z},
+    RequestManualGoal({msg->pose.position.x, msg->pose.position.y, msg->pose.position.z},
       YawFromQuaternion(QuaternionFromPose(msg->pose.orientation)), "PoseStamped");
   }
 
-  void StartGoal(const Vector3d & target, double target_yaw, const std::string & source)
+  void RequestManualGoal(const Vector3d & target, double target_yaw, const std::string & source)
+  {
+    if (imu_excitation_ && initialization_index_ < initialization_mission_.size()) {
+      pending_manual_goal_ = MissionGoal{
+        {target.x(), target.y(), target.z(), target_yaw}, kTrajectoryDuration};
+      goal_seen_ = true;
+      RCLCPP_INFO(get_logger(),
+        "Destino manual recibido; primero ejecutaré la excitación IMU y después iré al destino.");
+      return;
+    }
+    StartGoal(target, target_yaw, source);
+  }
+
+  void StartGoal(const Vector3d & target, double target_yaw, const std::string & source,
+    double duration = kTrajectoryDuration)
   {
     const Vector3d p0 = Position();
     const Vector3d v0 = VelocityWorld();
@@ -185,8 +212,9 @@ private:
       {target.x(), target.y(), target.z(), yaw0 + yaw_delta},
       {v0.x(), v0.y(), v0.z(), AngularVelocityWorld().z()},
       {0.0, 0.0, 0.0, 0.0},
-      {kTrajectoryDuration, kTrajectoryDuration, kTrajectoryDuration, kTrajectoryDuration},
+      {duration, duration, duration, duration},
       {true, true, true, true});
+    trajectory_duration_ = duration;
     target_ = target;
     target_yaw_ = yaw0 + yaw_delta;
     hold_position_ = target;
@@ -196,18 +224,35 @@ private:
     goal_seen_ = true;
     reached_since_.reset();
     PublishReferencePath();
-    RCLCPP_INFO(get_logger(), "Nuevo destino (%s): (%.2f, %.2f, %.2f), yaw %.1f deg; tf=20 s.",
-      source.c_str(), target.x(), target.y(), target.z(), target_yaw * 180.0 / kPi);
+    RCLCPP_INFO(get_logger(),
+      "Nuevo destino (%s): (%.2f, %.2f, %.2f), yaw %.1f deg; tf=%.1f s.",
+      source.c_str(), target.x(), target.y(), target.z(), target_yaw * 180.0 / kPi, duration);
   }
 
   void StartNextMissionGoal()
   {
+    if (imu_excitation_ && initialization_index_ < initialization_mission_.size() &&
+      (auto_mission_ || pending_manual_goal_))
+    {
+      const auto & goal = initialization_mission_[initialization_index_++];
+      StartGoal({goal.pose[0], goal.pose[1], goal.pose[2]}, goal.pose[3],
+        "excitación IMU " + std::to_string(initialization_index_) + "/" +
+        std::to_string(initialization_mission_.size()), goal.duration);
+      return;
+    }
+    if (pending_manual_goal_) {
+      const auto goal = *pending_manual_goal_;
+      pending_manual_goal_.reset();
+      StartGoal({goal.pose[0], goal.pose[1], goal.pose[2]}, goal.pose[3],
+        "destino manual", goal.duration);
+      return;
+    }
     if (!auto_mission_ || mission_index_ >= mission_.size()) {
       return;
     }
     const auto & goal = mission_[mission_index_++];
-    StartGoal({goal[0], goal[1], goal[2]}, goal[3], "misión " +
-      std::to_string(mission_index_) + "/" + std::to_string(mission_.size()));
+    StartGoal({goal.pose[0], goal.pose[1], goal.pose[2]}, goal.pose[3], "misión " +
+      std::to_string(mission_index_) + "/" + std::to_string(mission_.size()), goal.duration);
   }
 
   Matrix3d DesiredRotation(const Vector3d & force_world, double yaw,
@@ -293,7 +338,7 @@ private:
     path.header.frame_id = world_frame_;
     path.header.stamp = get_clock()->now();
     for (int i = 0; i <= 100; ++i) {
-      const auto sample = trajectory_.evaluar(kTrajectoryDuration * i / 100.0);
+      const auto sample = trajectory_.evaluar(trajectory_duration_ * i / 100.0);
       geometry_msgs::msg::PoseStamped pose;
       pose.header = path.header;
       pose.pose.position.x = sample[0][0];
@@ -339,7 +384,7 @@ private:
 
     const double yaw_error = std::atan2(std::sin(target_yaw_ - Yaw()),
       std::cos(target_yaw_ - Yaw()));
-    const bool settled = elapsed >= kTrajectoryDuration && position_error.norm() < 0.15 &&
+    const bool settled = elapsed >= trajectory_duration_ && position_error.norm() < 0.15 &&
       VelocityWorld().norm() < 0.15 && std::abs(yaw_error) < 0.07;
     if (settled) {
       if (!reached_since_) {
@@ -356,6 +401,7 @@ private:
   }
 
   bool auto_mission_{true};
+  bool imu_excitation_{false};
   bool active_{false};
   bool goal_seen_{false};
   std::string world_frame_;
@@ -371,6 +417,7 @@ private:
   double attitude_kr_{0.1};
   double attitude_kw_{0.1};
   double target_yaw_{0.0};
+  double trajectory_duration_{kTrajectoryDuration};
   double hold_yaw_{0.0};
   std::vector<double> inertia_values_;
   Matrix3d inertia_{Matrix3d::Identity()};
@@ -381,8 +428,11 @@ private:
   std::optional<geometry_msgs::msg::TwistStamped> velocity_;
   std::chrono::steady_clock::time_point last_pose_receive_{};
   std::chrono::steady_clock::time_point last_velocity_receive_{};
-  std::vector<std::array<double, 4>> mission_;
+  std::vector<MissionGoal> initialization_mission_;
+  std::vector<MissionGoal> mission_;
+  std::size_t initialization_index_{0};
   std::size_t mission_index_{0};
+  std::optional<MissionGoal> pending_manual_goal_;
   lib_tray::GenTrayPol3 trajectory_;
   rclcpp::Time trajectory_start_{0, 0, RCL_ROS_TIME};
   std::optional<rclcpp::Time> reached_since_;
