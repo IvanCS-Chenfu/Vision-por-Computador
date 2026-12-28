@@ -60,6 +60,18 @@ tar -xzf .deps/orbslam3-src/Vocabulary/ORBvoc.txt.tar.gz \
   -C .deps/orbslam3-src/Vocabulary
 ```
 
+## Corrección local de `IMU.fastInit`
+
+En el commit fijado de ORB-SLAM3, el lector nuevo `Settings` carga la calibración IMU, pero no transfiere `IMU.fastInit` a `Tracking`. El parámetro solo se lee en el parser antiguo, que el constructor actual no utiliza. Por eso el YAML puede contener `IMU.fastInit: 1` y el tracker seguir rechazando los frames con `not enough acceleration`.
+
+El parche versionado `patches/orbslam3-fastinit-settings.patch` añade la lectura opcional a `Settings` y conecta su valor con `Tracking`. El valor por defecto sigue siendo `false`; los YAML que definen `IMU.fastInit: 1` activan el modo rápido. Aplícalo una vez, después de descargar y fijar ORB-SLAM3 y antes de compilar:
+
+```bash
+git -C .deps/orbslam3-src apply ../../patches/orbslam3-fastinit-settings.patch
+```
+
+Después, compila ORB-SLAM3 con los comandos siguientes. Este ajuste omite el umbral inicial de aceleración de `StereoInitialization`; no reemplaza la inicialización visual-inercial completa ni demuestra por sí solo que el tracking sea estable.
+
 ## Compilar Pangolin y ORB-SLAM3
 
 Pangolin 0.6 desactiva aquí captura de vídeo, FFmpeg, Python y ejemplos: las imágenes entran por ROS 2 y Pangolin solo aporta su visualizador. El include forzado de `cstdint` evita un error de compilación de esa revisión con GCC 13.
@@ -115,4 +127,4 @@ source activar.sh
 
 La activación exporta las rutas de ROS 2, ORB-SLAM3, Pangolin, `cv_bridge`, `ros_gz` y Gazebo. Después, entra en `../1_El_Problema_De_Slam_Visual/Gazebo`, compila el paquete y lanza las pruebas siguiendo su `README.md`.
 
-En el equipo de desarrollo se compiló Pangolin y ORB-SLAM3 en prefijos locales, junto con `cv_bridge`, `ros_gz` y el wrapper. El paquete contiene seis perfiles de configuración: mono, estéreo, RGB-D y sus tres variantes con IMU. En la prueba exterior actual, con la trayectoria terminada en x=8,5 m, las seis configuraciones llegaron al estado de tracking 2 durante la observación posterior. Mono+IMU tuvo un reinicio inicial y luego recuperó tracking. En los registros consultados mono creó 185 MapPoints y RGB-D 1101; estos recuentos describen esa ejecución y no son métricas de precisión. El controlador teletransporta el modelo mediante `SetEntityPose`, por lo que la prueba no representa dinámica física de vuelo. El estado de tracking no demuestra por sí solo cierre de bucle ni precisión frente a ground truth.
+El paquete contiene seis perfiles de configuración: mono, estéreo, RGB-D y sus tres variantes con IMU. El dron se mueve con dinámica de multicóptero y referencias cúbicas; el controlador usa Ground Truth de Gazebo, mientras ORB-SLAM3 recibe solo imágenes, depth e IMU. Con el parche `orbslam3-fastinit-settings.patch`, estéreo+IMU mantuvo tracking 2 durante ambos destinos. Mono+IMU sigue reiniciando mapas en pruebas observadas. RGB-D+IMU ya reconoce `IMU.fastInit`, pero abortó después en VIBA con una rotación `NaN`; sigue sin validación estable. El estado 2 por sí solo no demuestra cierre de bucle ni precisión frente a Ground Truth.

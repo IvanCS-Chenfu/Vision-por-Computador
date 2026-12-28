@@ -1,0 +1,47 @@
+diff --git a/include/Settings.h b/include/Settings.h
+index 0000000..0000000 100644
+--- a/include/Settings.h
++++ b/include/Settings.h
+@@ -88,6 +88,7 @@ namespace ORB_SLAM3 {
+         float accWalk() {return accWalk_;}
+         float imuFrequency() {return imuFrequency_;}
+         Sophus::SE3f Tbc() {return Tbc_;}
++        bool fastInit() {return fastInit_;}
+         bool insertKFsWhenLost() {return insertKFsWhenLost_;}
+
+         float depthMapFactor() {return depthMapFactor_;}
+@@ -191,6 +192,7 @@ namespace ORB_SLAM3 {
+         float gyroWalk_, accWalk_;
+         float imuFrequency_;
+         Sophus::SE3f Tbc_;
++        bool fastInit_ = false;
+         bool insertKFsWhenLost_;
+
+         /*
+diff --git a/src/Settings.cc b/src/Settings.cc
+index 0000000..0000000 100644
+--- a/src/Settings.cc
++++ b/src/Settings.cc
+@@ -422,6 +422,8 @@ namespace ORB_SLAM3 {
+         cv::Mat cvTbc = readParameter<cv::Mat>(fSettings,"IMU.T_b_c1",found);
+         Tbc_ = Converter::toSophus(cvTbc);
+
++        fastInit_ = (bool) readParameter<int>(fSettings,"IMU.fastInit",found,false);
++
+         readParameter<int>(fSettings,"IMU.InsertKFsWhenLost",found,false);
+         if(found){
+             insertKFsWhenLost_ = (bool) readParameter<int>(fSettings,"IMU.InsertKFsWhenLost",found,false);
+diff --git a/src/Tracking.cc b/src/Tracking.cc
+index 0000000..0000000 100644
+--- a/src/Tracking.cc
++++ b/src/Tracking.cc
+@@ -601,6 +601,9 @@ void Tracking::newParameterLoader(Settings *settings) {
+
+     //IMU parameters
+     Sophus::SE3f Tbc = settings->Tbc();
++    mFastInit = settings->fastInit();
++    if(mFastInit)
++        cout << "Fast IMU initialization. Acceleration is not checked \n";
+     mInsertKFsLost = settings->insertKFsWhenLost();
+     mImuFreq = settings->imuFrequency();
+     mImuPer = 0.001; //1.0 / (double) mImuFreq;     //TODO: ESTO ESTA BIEN?
