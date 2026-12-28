@@ -31,7 +31,7 @@ namespace
 {
 constexpr double kPi = 3.14159265358979323846;
 constexpr double kTrajectoryDuration = 10.0;
-constexpr double kExcitationDuration = 5.0;
+constexpr double kExcitationDuration = 3.0;
 
 struct MissionGoal
 {
@@ -105,6 +105,8 @@ public:
     timer_ = create_wall_timer(20ms, std::bind(&TrajectoryForceController::ControlTick, this));
     initialization_mission_ = {
       {{{-8.5, -8.5, 0.65, kPi / 2.0}}, kExcitationDuration},
+      {{{-9.5, -7.8, 0.95, kPi / 2.0}}, kExcitationDuration},
+      {{{-8.0, -9.0, 0.65, kPi / 2.0}}, kExcitationDuration},
       {{{-10.0, -10.0, 0.55, kPi / 2.0}}, kExcitationDuration}};
     mission_ = {
       {{{-6.0, -10.0, 1.0, kPi / 2.0}}, kTrajectoryDuration},
